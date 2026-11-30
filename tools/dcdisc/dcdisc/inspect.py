@@ -101,10 +101,12 @@ def inspect_image(image: DiscImage, scan_all: bool = True) -> Report:
         if e.name.upper() == boot_name.upper():
             boot_entry = e
         ext = os.path.splitext(e.name)[1].upper()
-        if ext in codescan.STREAMING_EXTS:
+        is_stream = ext in codescan.STREAMING_EXTS
+        if is_stream:
             streaming.append(dict(path=info.path, size=e.size))
             stream_bytes += e.size
-        if scan_all or e.name.upper().endswith(".BIN"):
+        # Streaming containers hold audio and video, never code, and can be close to a gigabyte.
+        if (scan_all and not is_stream) or e.name.upper().endswith(".BIN"):
             sc = codescan.score_code(data)
             info.code_score = asdict(sc)
             info.looks_like_code = sc.looks_like_code

@@ -33,6 +33,21 @@ const std::set<std::string>& keywords() {
     return k;
 }
 
+// Names the C and C++ standard libraries are allowed to define as macros, on at least one of the
+// three hosts. A guest function emitted under one of them is rewritten by the preprocessor before
+// the namespace it lives in can protect it: Seaman links the SDK's _setjmp, which MSVC and glibc
+// both define as a macro, and its translation stopped compiling. Library functions that are only
+// functions are harmless inside dream::gen and are left alone.
+const std::set<std::string>& library_macros() {
+    static const std::set<std::string> k = {
+        "assert",  "errno",      "setjmp",  "sigsetjmp",  "offsetof", "va_start", "va_arg",
+        "va_end",  "va_copy",    "stdin",   "stdout",     "stderr",   "alloca",   "getc",
+        "putc",    "getchar",    "putchar", "isnan",      "isinf",    "isfinite", "isnormal",
+        "signbit", "fpclassify", "NULL",    "EOF",        "min",      "max",      "FD_SET",
+        "FD_CLR",  "FD_ISSET",   "FD_ZERO", "MB_CUR_MAX", "RAND_MAX"};
+    return k;
+}
+
 }  // namespace
 
 std::string identifier_for(const std::string& name) {
@@ -45,7 +60,8 @@ std::string identifier_for(const std::string& name) {
     }
     if (s.empty())
         return "fn";
-    if (std::isdigit(static_cast<unsigned char>(s[0])) || keywords().count(s))
+    if (std::isdigit(static_cast<unsigned char>(s[0])) || keywords().count(s) ||
+        library_macros().count(s))
         s = "f_" + s;
     return s;
 }

@@ -13,6 +13,9 @@
 # Does nothing at all when the title's extracted binary is absent, which is every checkout but the
 # owner's. Nothing from a disc is ever committed, so the configs can live here and the games cannot.
 #
+# The title's own C++, if it has any, lives in games/<id>/native/ and is compiled into this
+# launcher only (runtime/boot/game_extension.h).
+#
 # TITLE      what the build prints while translating; defaults to <id>.
 # BOOT_TEST  register `<id>.boot`, a CTest that boots the title as far as its first display list.
 #            Only with a disc image next to the game directory and DREAM_DEV_INTERPRETER on: until
@@ -93,7 +96,15 @@ function(dream_add_game id)
     COMMENT "Translating ${ARG_TITLE}"
     VERBATIM)
 
-  add_executable(${id}_boot ${DREAM_ROOT}/runtime/boot/boot_main.cpp ${_units})
+  # The title's own native code (runtime/boot/game_extension.h): games/<id>/native/*.cpp, compiled
+  # into this launcher and no other. A title without any gets the empty extension.
+  file(GLOB _native CONFIGURE_DEPENDS ${_dir}/native/*.cpp)
+  if(NOT _native)
+    set(_native ${DREAM_ROOT}/runtime/boot/no_extension.cpp)
+  endif()
+
+  add_executable(${id}_boot ${DREAM_ROOT}/runtime/boot/boot_main.cpp ${_native} ${_units})
+  target_include_directories(${id}_boot PRIVATE ${DREAM_ROOT}/runtime/boot)
   target_link_libraries(${id}_boot PRIVATE dream::runtime dream::translator)
   # --window needs the Vulkan backend, which is optional (render/CMakeLists.txt returns early when
   # Vulkan, SDL3 or glslc are missing). Without it the launcher still builds and runs headless, and
@@ -109,10 +120,11 @@ function(dream_add_game id)
     target_compile_definitions(${id}_boot PRIVATE DREAM_WITH_AUDIO)
   endif()
   dream_target_defaults(${id}_boot)
+  dream_generated_sources(${_units})
   if(NOT MSVC)
     # Tens of megabytes of generated C++: keep the optimiser modest so the edit-build-run loop
     # stays short.
-    set_source_files_properties(${_units} PROPERTIES COMPILE_OPTIONS "-O1")
+    set_property(SOURCE ${_units} APPEND PROPERTY COMPILE_OPTIONS -O1)
   endif()
 
   if(ARG_BOOT_TEST AND DREAM_DEV_INTERPRETER AND EXISTS ${_dir}/../${id}.chd)

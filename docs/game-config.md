@@ -43,6 +43,9 @@ sweep = true                         # linear sweep of gaps (default true)
 "0x0C010000" = "boot"
 ```
 
+`[hle]` and `[hooks]` are schema that nothing implements yet. A title's own native code goes in
+`games/<id>/native/` instead (below).
+
 Rules the loader enforces: `game.id`, `game.title`, `binary.path`, `binary.load_address` and
 `binary.entry` are required; `load_address` and `link_address` must alias the same RAM
 (`addr & 0x1FFFFFFF` equal); addresses are even; `hle`/`hooks` keys are addresses written as strings.
@@ -80,8 +83,26 @@ CMakeLists derives the same unit names from the TOML.
 
 ## Symbols file (`symbols.tsv`)
 
-Tab-separated `address<TAB>name<TAB>source`, `#` comments, hand-editable. Produce it from a Ghidra
-export (`tools/ghidra/ExportFunctions.java` after the FID pass):
+Tab-separated `address<TAB>name<TAB>source`, `#` comments, hand-editable. Two ways to produce it.
+
+**From the SDK's libraries directly** (`tools/symbols/match_libs.py`), which needs only Python and
+an unpacked Katana SDK kept outside the repository:
+
+```sh
+python3 tools/symbols/match_libs.py --binary games/seaman/extracted/fs/1ST_READ.BIN \
+    --sdk "$KATANA_SDK_DIR/unpacked/Libraries/Gnu" --release r9 \
+    --out games/seaman/symbols.tsv               # repeat --sdk to match several releases
+```
+
+It reads the GNU builds of the libraries (ar archives of ELF objects), masks the bytes each
+object's relocations patch, and looks for every object's code in the binary: an object found at
+exactly one place names all its symbols, and one that is not found whole is tried function by
+function for functions of 32 fixed bytes or more. A pattern found twice, or two names for one
+address, names nothing. Rows whose source starts with `sdk-` are rewritten on every run and any
+other row is kept. An older release than the game's leaves gaps rather than wrong names: Seaman
+(June 2000) against R9 (November 1999) gets 1,352 names, Ninja's well and Kamui's not at all.
+
+**From a Ghidra export** (`tools/ghidra/ExportFunctions.java` after the FID pass):
 
 ```sh
 dream-translate symbols --ghidra games/crazytaxi/cache/functions_ghidra_fid.json \
@@ -94,3 +115,28 @@ become C++ identifiers (leading underscores dropped, other characters to `_`, ke
 digit-first names prefixed `f_`); two functions with the same name get the address appended to the
 second (`kmSetFogTable`, `kmSetFogTable_0c075b50`). Aliases match: a symbol at 0x8C010000 names the
 function emitted at 0x0C010000. Crazy Taxi: 365 symbols, 355 functions named.
+
+## Native code (`native/`)
+
+C++ that belongs to one title alone goes in `games/<id>/native/*.cpp`. `dream_add_game` compiles it
+into that title's launcher and no other; a title without the directory gets the empty extension
+(`runtime/boot/no_extension.cpp`). The code defines `dream::boot::make_game_extension()` and returns
+a subclass of `GameExtension` (`runtime/boot/game_extension.h`), which has a few hooks:
+
+| Hook | Called | What it is for |
+|---|---|---|
+| `configure_renderer` | once, when the window opens | a drawing rule only this title's console output justifies so far |
+| `enhancements`, `set_enhancement` | listing the F5 screen; on a switch and at start | changes on top of the original, each off until switched on |
+| `hides_host_cursor` | every frame | the title draws its own pointer |
+| `vblank` | every vertical blank with a window, after the controller is read | reading the pointer, changing what the game is sent, writing game memory |
+
+The interface grows only when a title needs a new hook, and anything that changes how the game plays
+sits behind an enhancement switch. The switches are saved per title as
+`enhancements-<id>.txt` beside the controller bindings. Seaman's is the example
+(`games/seaman/native/seaman_extension.cpp`): its translucent tie rule, and the hand following the
+mouse.
+
+Finding the memory such code needs is the usual job: run the same session twice from one memory
+card with `--rtc-seed`, `--replay-input` and `--dump-ram FILE`, differing in one input, and diff the
+two 16 MB dumps for what changed the way the input did; then `DREAM_WATCH_WRITE=ADDR` names the code
+that writes it.

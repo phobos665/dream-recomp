@@ -68,6 +68,8 @@ public:
     // Textures dropped because the renderer wrote over them: a non-zero count means the title
     // really is rendering to a texture rather than merely double buffering.
     std::uint32_t overwritten = 0;
+    // Textures decoded again because the guest rewrote their bytes in video memory.
+    std::uint32_t reloaded = 0;
     const std::string& error() const noexcept { return error_; }
 
 private:
@@ -86,6 +88,7 @@ private:
         VkDescriptorSet set = VK_NULL_HANDLE;
         HostBuffer staging;
         TextureInfo info;
+        std::uint64_t content = 0;  // texture_content_hash when it was decoded
     };
 
     void free_entry(Entry& e);

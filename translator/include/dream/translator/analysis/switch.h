@@ -21,7 +21,9 @@ struct SwitchTable {
     // an image modelled at 0x0C...). Targets are rebased into the range's segment, so the
     // dispatch rebases the jump register too (rebase_to_segment).
     bool rebased = false;
-    std::vector<std::uint32_t> targets;  // resolved code addresses, in table order
+    // Resolved code addresses, in table order. When an index check bounds the table, entries
+    // outside the range are left out, so this need not be every entry.
+    std::vector<std::uint32_t> targets;
 };
 
 // `a` in the segment of `ref`. P0 to P3 all map the same physical memory, P4 maps none of it.

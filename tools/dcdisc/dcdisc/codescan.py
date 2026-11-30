@@ -82,7 +82,9 @@ def plausible_literal(v: int) -> bool:
 
 def score_code(data: bytes) -> CodeScore:
     n = len(data) // 2
-    words = struct.unpack_from(f"<{n}H", data, 0) if n else ()
+    # A memoryview reads each word on demand. Unpacking to a tuple costs about 30 bytes per word,
+    # which runs out of memory on a large pack file (Seaman's ADXPACK.AFS is 925 MB).
+    words = memoryview(data)[: 2 * n].cast("H") if n else ()
     rts = rts_nop = prologue = epilogue = pcrel = plausible = 0
     prev = None
     for i, w in enumerate(words):

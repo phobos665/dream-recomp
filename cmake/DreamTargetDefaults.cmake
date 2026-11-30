@@ -28,3 +28,19 @@ function(dream_target_defaults tgt)
   endif()
   set_target_properties(${tgt} PROPERTIES CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN ON)
 endfunction()
+
+# Compile settings for C++ that dream-translate emitted, on top of dream_target_defaults. Every
+# target that compiles emitted code calls this on those sources: the game targets, the emitter
+# tests and the SH-4 runner.
+#   - MSVC: one function per guest function passes COFF's 65,279-section limit (C1128) on a large
+#     binary (Seaman's unit is 2.4 million lines), so /bigobj. The emitter ends blocks with a
+#     dispatch after a tail call or an exit, which MSVC 19.5x reports as unreachable (C4702).
+#     Discovery also decodes some data as code, which can come out as a function that calls itself
+#     on every path (C4717); it never runs, and translating it faithfully is right. Both are
+#     expected in emitted code, and /WX would fail on them.
+# Nothing else is silenced: the rest of the warning set stays on emitted code as feedback.
+function(dream_generated_sources)
+  if(MSVC)
+    set_property(SOURCE ${ARGN} APPEND PROPERTY COMPILE_OPTIONS /bigobj /wd4702 /wd4717)
+  endif()
+endfunction()

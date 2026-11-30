@@ -1,0 +1,1355 @@
+# address	name	source  Function names for Ghidra and dream-recomp. Rows whose
+# source starts with sdk- are rewritten by tools/symbols/match_libs.py. Add your own with
+# the source user.
+0x0c010468	__divls	sdk-r9 sh4nlfzz:__divls.obj.elf
+0x0c01051c	__divlu	sdk-r9 sh4nlfzz:__divlu.obj.elf
+0x0c0105c4	__divws	sdk-r9 sh4nlfzz:__divws.obj.elf
+0x0c010614	__modls	sdk-r9 sh4nlfzz:__modls.obj.elf
+0x0c0106dc	__modlu	sdk-r9 sh4nlfzz:__modlu.obj.elf
+0x0c010794	__quick_evn_mvn	sdk-r9 sh4nlfzz:__q_fmvn.obj.elf
+0x0c0107a0	__quick_odd_mvn	sdk-r9 sh4nlfzz:__q_fmvn.obj.elf
+0x0c010838	__quick_mvn	sdk-r9 sh4nlfzz:__q_mvn.obj.elf
+0x0c0108f8	__quick_strcpy	sdk-r9 sh4nlfzz:__q_scpy.obj.elf
+0x0c0108fc	_quick_strcpy1	sdk-r9 sh4nlfzz:__q_scpy.obj.elf
+0x0c010960	__slow_mvn	sdk-r9 sh4nlfzz:__s_mvn.obj.elf
+0x0c010998	__slow_strcpy	sdk-r9 sh4nlfzz:__s_scpy.obj.elf
+0x0c0109e8	__slow_strcmp1	sdk-r9 sh4nlfzz:__strcmp.obj.elf
+0x0c0109f0	__quick_strcmp1	sdk-r9 sh4nlfzz:__strcmp.obj.elf
+0x0c010a90	__app_atans	sdk-r9 sh4nlfzz:_a_atans.obj.elf
+0x0c010ab4	__app_coss	sdk-r9 sh4nlfzz:_a_coss.obj.elf
+0x0c010ad4	__app_sins	sdk-r9 sh4nlfzz:_a_sins.obj.elf
+0x0c010af8	__add	sdk-r9 sh4nlfzz:_add.obj.elf
+0x0c010b40	__allzero	sdk-r9 sh4nlfzz:_allzero.obj.elf
+0x0c010b60	__calcnpw	sdk-r9 sh4nlfzz:_calcnpw.obj.elf
+0x0c010c60	__div64	sdk-r9 sh4nlfzz:_div64.obj.elf
+0x0c010df4	__duchek	sdk-r9 sh4nlfzz:_duchek.obj.elf
+0x0c010e84	__fmtout	sdk-r9 sh4nlfzz:_fmtout.obj.elf
+0x0c011850	__in_acoss	sdk-r9 sh4nlfzz:_i_acoss.obj.elf
+0x0c01186c	__in_asins	sdk-r9 sh4nlfzz:_i_asins.obj.elf
+0x0c011b44	__in_atan2s	sdk-r9 sh4nlfzz:_i_atn2s.obj.elf
+0x0c011d50	__in_ldexps	sdk-r9 sh4nlfzz:_i_ldes.obj.elf
+0x0c012090	__in_logs	sdk-r9 sh4nlfzz:_in_logs.obj.elf
+0x0c01243c	__its	sdk-r9 sh4nlfzz:_its.obj.elf
+0x0c01256c	__log10	sdk-r9 sh4nlfzz:_log10.obj.elf
+0x0c012854	__lsft	sdk-r9 sh4nlfzz:_lsft.obj.elf
+0x0c01289c	__lsfts	sdk-r9 sh4nlfzz:_lsfts.obj.elf
+0x0c0128e8	__mult	sdk-r9 sh4nlfzz:_mult.obj.elf
+0x0c0129b4	__mult64	sdk-r9 sh4nlfzz:_mult64.obj.elf
+0x0c012a24	__mvito4b	sdk-r9 sh4nlfzz:_mvito4b.obj.elf
+0x0c012a40	__mvsto2b	sdk-r9 sh4nlfzz:_mvsto2b.obj.elf
+0x0c012a60	__pow10	sdk-r9 sh4nlfzz:_pow10.obj.elf
+0x0c012af8	__pow5	sdk-r9 sh4nlfzz:_pow5.obj.elf
+0x0c012b1c	__power	sdk-r9 sh4nlfzz:_power.obj.elf
+0x0c012c70	__rnd	sdk-r9 sh4nlfzz:_rnd.obj.elf
+0x0c012d5c	__rsft	sdk-r9 sh4nlfzz:_rsft.obj.elf
+0x0c012da8	__rsfts	sdk-r9 sh4nlfzz:_rsfts.obj.elf
+0x0c012e00	__setsbit	sdk-r9 sh4nlfzz:_setsbit.obj.elf
+0x0c012e84	__strchek	sdk-r9 sh4nlfzz:_strchek.obj.elf
+0x0c012eac	__sub	sdk-r9 sh4nlfzz:_sub.obj.elf
+0x0c012f58	__unpack	sdk-r9 sh4nlfzz:_unpack.obj.elf
+0x0c013060	__xti	sdk-r9 sh4nlfzz:_xti.obj.elf
+0x0c013374	__xtostr	sdk-r9 sh4nlfzz:_xtostr.obj.elf
+0x0c013e4c	_longjmp	sdk-r9 sh4nlfzz:longjmp.obj.elf
+0x0c013ef4	_memcpy	sdk-r9 sh4nlfzz:memcpy.obj.elf
+0x0c013fb4	_memmove	sdk-r9 sh4nlfzz:memmove.obj.elf
+0x0c013ff8	_memset	sdk-r9 sh4nlfzz:memset.obj.elf
+0x0c014010	___dl__FPv	sdk-r9 sh4nlfzz:new_dl.obj.elf
+0x0c014028	___nw__FUl	sdk-r9 sh4nlfzz:new_nw.obj.elf
+0x0c0140b4	_qsort	sdk-r9 sh4nlfzz:qsort.obj.elf
+0x0c0140cc	__qsort	sdk-r9 sh4nlfzz:qsort.obj.elf
+0x0c014200	_rand	sdk-r9 sh4nlfzz:rand.obj.elf
+0x0c01422c	_setjmp	sdk-r9 sh4nlfzz:setjmp.obj.elf
+0x0c01437c	_strcat	sdk-r9 sh4nlfzz:strcat.obj.elf
+0x0c01439c	_strcmp	sdk-r9 sh4nlfzz:strcmp.obj.elf
+0x0c0143b0	_strlen	sdk-r9 sh4nlfzz:strlen.obj.elf
+0x0c0143c0	_strncpy	sdk-r9 sh4nlfzz:strncpy.obj.elf
+0x0c0143f0	_strtol	sdk-r9 sh4nlfzz:strtol.obj.elf
+0x0c0146b4	_toupper	sdk-r9 sh4nlfzz:toupper.obj.elf
+0x0c0146d0	_vsprintf	sdk-r9 sh4nlfzz:vsprintf.obj.elf
+0x0c1efffa	_kdDevGetFD	sdk-r9 profiler:kdapi_.obj.elf (function)
+0x0c1f002a	_kdDevGetControllerInfo	sdk-r9 profiler:kdapi_.obj.elf (function)
+0x0c1f0074	_kdDevGetStorageInfo	sdk-r9 profiler:kdapi_.obj.elf (function)
+0x0c1f00f8	_kdDevGetSIPInfo	sdk-r9 profiler:kdapi_.obj.elf (function)
+0x0c1f0142	_kdDevGetLCDInfo	sdk-r9 profiler:kdapi_.obj.elf (function)
+0x0c1f01ae	_kdDevGetTimerInfo	sdk-r9 profiler:kdapi_.obj.elf (function)
+0x0c1f01e8	_kdDevGetGunInfo	sdk-r9 profiler:kdapi_.obj.elf (function)
+0x0c1f0232	_kdDevGetVibrationInfo	sdk-r9 profiler:kdapi_.obj.elf (function)
+0x0c1f026a	_kdSetDriverMode	sdk-r9 profiler:kdapi_.obj.elf (function)
+0x0c1f0312	_kdGetDriverMode	sdk-r9 profiler:kdapi_.obj.elf (function)
+0x0c1f0420	_kdSetCallback	sdk-r9 profiler:kdapi_.obj.elf (function)
+0x0c1f0d94	_fmMngInit	sdk-r9 profiler:fm_.obj.elf
+0x0c1f0e98	_fmMngFormat	sdk-r9 profiler:fm_.obj.elf
+0x0c1f0f24	_fmMngRead	sdk-r9 profiler:fm_.obj.elf
+0x0c1f0f60	_fmMngWrite	sdk-r9 profiler:fm_.obj.elf
+0x0c1f0fa0	_fmMngExecServer	sdk-r9 profiler:fm_.obj.elf
+0x0c1f1022	_fmMngGetErr	sdk-r9 profiler:fm_.obj.elf
+0x0c1f1034	_fmMngFinish	sdk-r9 profiler:fm_.obj.elf
+0x0c1f103c	_fmMngRefresh	sdk-r9 profiler:fm_.obj.elf
+0x0c1f1080	_fmMngGetFree	sdk-r9 profiler:fm_.obj.elf
+0x0c1f109c	_fmcalccrc	sdk-r9 profiler:fmcrc_.obj.elf
+0x0c1f10d8	_gdGdcReqCmd	sdk-r9 profiler:gdc_lib_.obj.elf
+0x0c1f10ec	_gdGdcGetCmdStat	sdk-r9 profiler:gdc_lib_.obj.elf
+0x0c1f1100	_gdGdcExecServer	sdk-r9 profiler:gdc_lib_.obj.elf
+0x0c1f1114	_gdGdcInitSystem	sdk-r9 profiler:gdc_lib_.obj.elf
+0x0c1f1128	_gdGdcGetDrvStat	sdk-r9 profiler:gdc_lib_.obj.elf
+0x0c1f113c	_gdGdcG1DmaEnd	sdk-r9 profiler:gdc_lib_.obj.elf
+0x0c1f1150	_gdGdcReqDmaTrans	sdk-r9 profiler:gdc_lib_.obj.elf
+0x0c1f1164	_gdGdcCheckDmaTrans	sdk-r9 profiler:gdc_lib_.obj.elf
+0x0c1f1178	_gdGdcReadAbort	sdk-r9 profiler:gdc_lib_.obj.elf
+0x0c1f118c	_gdGdcReset	sdk-r9 profiler:gdc_lib_.obj.elf
+0x0c1f11a0	_gdGdcChangeDataType	sdk-r9 profiler:gdc_lib_.obj.elf
+0x0c1f11b4	_gdBtGdcReInitEntry	sdk-r9 profiler:gdc_lib_.obj.elf
+0x0c1f11c8	_gdBtGdcAddDesc	sdk-r9 profiler:gdc_lib_.obj.elf
+0x0c1f151c	_gdFsGetGdDcf	sdk-r9 profiler:gdctl_.obj.elf
+0x0c1f15f4	_gdDecSubcode	sdk-r9 profiler:gdDec_.obj.elf
+0x0c1f1714	_gdFsGetLE4	sdk-r9 profiler:gdfs_.obj.elf (function)
+0x0c1f1f98	_gdFsFinishG	sdk-r9 profiler:gdfs_.obj.elf (function)
+0x0c1f210a	_gdFsSetDirG	sdk-r9 profiler:gdfs_.obj.elf (function)
+0x0c1f2172	_gdFsGetDirInfoG	sdk-r9 profiler:gdfs_.obj.elf (function)
+0x0c1f21bc	_gdFsCreateHnG	sdk-r9 profiler:gdfs_.obj.elf (function)
+0x0c1f2356	_gdFsGetTocG	sdk-r9 profiler:gdfs_.obj.elf (function)
+0x0c1f23e0	_gdFsGetDrvStatG	sdk-r9 profiler:gdfs_.obj.elf (function)
+0x0c1f2418	_gdFsReqDrvStatG	sdk-r9 profiler:gdfs_.obj.elf (function)
+0x0c1f24a8	_gdFsEntryErrFuncAllG	sdk-r9 profiler:gdfs_.obj.elf (function)
+0x0c1f24e8	_gdFsDaPlayG	sdk-r9 profiler:gdfs_.obj.elf (function)
+0x0c1f25f4	_gdFsDaPlaySctG	sdk-r9 profiler:gdfs_.obj.elf (function)
+0x0c1f26ec	_gdFsDaStopG	sdk-r9 profiler:gdfs_.obj.elf (function)
+0x0c1f2796	_gdFsDaPauseG	sdk-r9 profiler:gdfs_.obj.elf (function)
+0x0c1f2852	_gdFsDaReleaseG	sdk-r9 profiler:gdfs_.obj.elf (function)
+0x0c1f2972	_gdFsDaGetInfoG	sdk-r9 profiler:gdfs_.obj.elf (function)
+0x0c1f2a08	_gdFsIsTrayOpenG	sdk-r9 profiler:gdfs_.obj.elf (function)
+0x0c1f2a5c	_gdFsMemcpy	sdk-r9 profiler:gdfsdir_.obj.elf
+0x0c1f2bfe	_gdFsGetDirEnt	sdk-r9 profiler:gdfsdir_.obj.elf
+0x0c1f2cce	_gdFsSearchName	sdk-r9 profiler:gdfsdir_.obj.elf
+0x0c1f2d3e	_gdFsSearchPath	sdk-r9 profiler:gdfsdir_.obj.elf
+0x0c1f2e3e	_gdFsSearchPath_dds	sdk-r9 profiler:gdfsdir_.obj.elf
+0x0c1f2f98	_gdFsWaitCompleteReq	sdk-r9 profiler:gdfshn_.obj.elf
+0x0c1f302a	_gdFsReopenHn	sdk-r9 profiler:gdfshn_.obj.elf
+0x0c1f3078	_gdFsCreateDirhn	sdk-r9 profiler:gdfshn_.obj.elf
+0x0c1f3084	_gdFsChangeDir	sdk-r9 profiler:gdfshn_.obj.elf
+0x0c1f309c	_gdFsClose	sdk-r9 profiler:gdfshn_.obj.elf
+0x0c1f30d4	_gdFsGetFileSize	sdk-r9 profiler:gdfshn_.obj.elf
+0x0c1f30ee	_gdFsGetFileSctSize	sdk-r9 profiler:gdfshn_.obj.elf
+0x0c1f3108	_gdFsGetFileFad	sdk-r9 profiler:gdfshn_.obj.elf
+0x0c1f3122	_gdFsSeek	sdk-r9 profiler:gdfshn_.obj.elf
+0x0c1f316e	_gdFsTell	sdk-r9 profiler:gdfshn_.obj.elf
+0x0c1f3184	_gdFsCheckEof	sdk-r9 profiler:gdfshn_.obj.elf
+0x0c1f31ac	_gdFsSetTmode	sdk-r9 profiler:gdfshn_.obj.elf
+0x0c1f31c6	_gdFsRead	sdk-r9 profiler:gdfshn_.obj.elf
+0x0c1f332c	_gdFsReqRd32	sdk-r9 profiler:gdfshn_.obj.elf
+0x0c1f3416	_gdFsReqGdRd	sdk-r9 profiler:gdfshn_.obj.elf
+0x0c1f34f4	_gdFsTrans32	sdk-r9 profiler:gdfshn_.obj.elf
+0x0c1f35a0	_gdFsGetTransStat	sdk-r9 profiler:gdfshn_.obj.elf
+0x0c1f35ba	_gdFsMovePickup	sdk-r9 profiler:gdfshn_.obj.elf
+0x0c1f364c	_gdFsGetStat	sdk-r9 profiler:gdfshn_.obj.elf
+0x0c1f3664	_gdFsGetNumRd	sdk-r9 profiler:gdfshn_.obj.elf
+0x0c1f367a	_gdFsStopRd	sdk-r9 profiler:gdfshn_.obj.elf
+0x0c1f37a8	_gdFsGetErrStat	sdk-r9 profiler:gdfshn_.obj.elf
+0x0c1f37d0	_gdFsEntryRdEndFunc	sdk-r9 profiler:gdfshn_.obj.elf
+0x0c1f3808	_gdFsEntryTrEndFunc	sdk-r9 profiler:gdfshn_.obj.elf
+0x0c1f3840	_gdFsEntryErrFunc	sdk-r9 profiler:gdfshn_.obj.elf
+0x0c1f387c	_gdFsReadW	sdk-r9 profiler:gdfsif_.obj.elf
+0x0c1f3892	_gdFsSetGlobalErr	sdk-r9 profiler:gdfsif_.obj.elf
+0x0c1f38a8	_gdFsGetGlobalErr	sdk-r9 profiler:gdfsif_.obj.elf
+0x0c1f38c0	_gdFsInitOvl	sdk-r9 profiler:gdfsif_.obj.elf
+0x0c1f38dc	_gdFsReinit	sdk-r9 profiler:gdfsif_.obj.elf
+0x0c1f38f2	_gdFsFinish	sdk-r9 profiler:gdfsif_.obj.elf
+0x0c1f3910	_gdFsCreateHn	sdk-r9 profiler:gdfsif_.obj.elf
+0x0c1f3926	_gdFsLoadDir	sdk-r9 profiler:gdfsif_.obj.elf
+0x0c1f393c	_gdFsLoadDirFast	sdk-r9 profiler:gdfsif_.obj.elf
+0x0c1f3952	_gdFsSetDir	sdk-r9 profiler:gdfsif_.obj.elf
+0x0c1f3968	_gdFsGetDirInfo	sdk-r9 profiler:gdfsif_.obj.elf
+0x0c1f397e	_gdFsOpen	sdk-r9 profiler:gdfsif_.obj.elf
+0x0c1f3994	_gdFsOpenFast	sdk-r9 profiler:gdfsif_.obj.elf
+0x0c1f39ac	_gdFsOpenRange	sdk-r9 profiler:gdfsif_.obj.elf
+0x0c1f39c4	_gdFsGetWorkHn	sdk-r9 profiler:gdfsif_.obj.elf
+0x0c1f39da	_gdFsGetSysHn	sdk-r9 profiler:gdfsif_.obj.elf
+0x0c1f39f0	_gdFsExecServer	sdk-r9 profiler:gdfsif_.obj.elf
+0x0c1f3a06	_gdFsEntryErrFuncAll	sdk-r9 profiler:gdfsif_.obj.elf
+0x0c1f3a1c	_gdFsGetToc	sdk-r9 profiler:gdfsif_.obj.elf
+0x0c1f3a34	_gdFsGetDrvStat	sdk-r9 profiler:gdfsif_.obj.elf
+0x0c1f3a4c	_gdFsReqDrvStat	sdk-r9 profiler:gdfsif_.obj.elf
+0x0c1f3a64	_gdFsDaPlay	sdk-r9 profiler:gdfsif_.obj.elf
+0x0c1f3a7c	_gdFsDaPlaySct	sdk-r9 profiler:gdfsif_.obj.elf
+0x0c1f3a94	_gdFsDaStop	sdk-r9 profiler:gdfsif_.obj.elf
+0x0c1f3aac	_gdFsDaPause	sdk-r9 profiler:gdfsif_.obj.elf
+0x0c1f3ace	_gdFsDaRelease	sdk-r9 profiler:gdfsif_.obj.elf
+0x0c1f3ae6	_gdFsDaGetInfo	sdk-r9 profiler:gdfsif_.obj.elf
+0x0c1f3afe	_gdFsIsTrayOpen	sdk-r9 profiler:gdfsif_.obj.elf
+0x0c1f3b1c	_kbCfgIni_sub	sdk-r9 profiler:kcfg_.obj.elf
+0x0c1f3b30	_kbCfgGetIcon	sdk-r9 profiler:kcfg_.obj.elf
+0x0c1f3b44	_kbCfgGetId	sdk-r9 profiler:kcfg_.obj.elf
+0x0c1f3b58	_pdLcdInit	sdk-r9 profiler:lcd_.obj.elf
+0x0c1f3b5c	_pdLcdGetDirection	sdk-r9 profiler:lcd_.obj.elf
+0x0c1f3bb6	_pdLcdExit	sdk-r9 profiler:lcd_.obj.elf
+0x0c1f3bc8	_pdVmsLcdBltAsmFlipV	sdk-r9 profiler:lcdasm_.obj.elf
+0x0c1f3bfa	_pdVmsLcdBltAsmFlipH	sdk-r9 profiler:lcdasm_.obj.elf
+0x0c1f3c26	_pdVmsLcdBltAsmFlipHV	sdk-r9 profiler:lcdasm_.obj.elf
+0x0c1f3c52	_pdVmsLcdBltAsm	sdk-r9 profiler:lcdasm_.obj.elf
+0x0c1f3c78	_pdVmsLcdWrite	sdk-r9 profiler:lcdvms_.obj.elf
+0x0c1f3cde	_pdVmsLcdWrite1	sdk-r9 profiler:lcdvms_.obj.elf
+0x0c1f3d28	_pdVmsLcdIsReady	sdk-r9 profiler:lcdvms_.obj.elf
+0x0c1f3d9c	_pdVmsLcdBlt	sdk-r9 profiler:lcdvms_.obj.elf
+0x0c1f3dd8	_mpdrv_init	sdk-r9 profiler:mpapi_.obj.elf (function)
+0x0c1f4202	_mpdrv_frame_send	sdk-r9 profiler:mpapi_.obj.elf (function)
+0x0c1f43d2	_mpdrv_frame_recv_pre	sdk-r9 profiler:mpapi_.obj.elf (function)
+0x0c1f442a	_mpdrv_frame_recv_main	sdk-r9 profiler:mpapi_.obj.elf (function)
+0x0c1f44cc	_mpdrv_exit	sdk-r9 profiler:mpapi_.obj.elf (function)
+0x0c1f4570	_mpdrv_dpf	sdk-r9 profiler:mpapi_.obj.elf (function)
+0x0c1f45da	_mpdrv_get_portstatus	sdk-r9 profiler:mpapi_.obj.elf (function)
+0x0c1f4734	_mpdrv_get_gunmode	sdk-r9 profiler:mpapi_.obj.elf (function)
+0x0c1f4780	_mpdrv_swaplong	sdk-r9 profiler:mpasm_.obj.elf
+0x0c1f4a00	_mpdrv_insertnop	sdk-r9 profiler:mpdrv_.obj.elf (function)
+0x0c1f4a44	_mpdrv_setcmd	sdk-r9 profiler:mpdrv_.obj.elf (function)
+0x0c1f4cb8	_mpdrv_setcmd_force	sdk-r9 profiler:mpdrv_.obj.elf (function)
+0x0c1f4ec6	_mpdrv_hreset	sdk-r9 profiler:mpdrv_.obj.elf (function)
+0x0c1f4f00	_mpdrv_sdckbenable	sdk-r9 profiler:mpdrv_.obj.elf (function)
+0x0c1f4f48	_mpdrv_sdckbdisable	sdk-r9 profiler:mpdrv_.obj.elf (function)
+0x0c1f4f82	_mpdrv_check_port	sdk-r9 profiler:mpdrv_.obj.elf (function)
+0x0c1f5048	_mpdrv_make_devicedata	sdk-r9 profiler:mpdrv_.obj.elf (function)
+0x0c1f5556	_mpdrv_set_getcond	sdk-r9 profiler:mpdrv_.obj.elf (function)
+0x0c1f5582	_mpdrv_set_getcond_ns	sdk-r9 profiler:mpdrv_.obj.elf (function)
+0x0c1f55b8	_mpdrv_set_dreq	sdk-r9 profiler:mpdrv_.obj.elf (function)
+0x0c1f55fc	_mpdrv_set_dkill	sdk-r9 profiler:mpdrv_.obj.elf (function)
+0x0c1f5640	_mpdrv_set_dreset	sdk-r9 profiler:mpdrv_.obj.elf (function)
+0x0c1f5684	_mpdrv_set_allstatreq	sdk-r9 profiler:mpdrv_.obj.elf (function)
+0x0c1f56c8	_mpdrv_set_getminfo	sdk-r9 profiler:mpdrv_.obj.elf (function)
+0x0c1f56f4	_mpdrv_set_getminfo_ns	sdk-r9 profiler:mpdrv_.obj.elf (function)
+0x0c1f571a	_mpdrv_set_bread	sdk-r9 profiler:mpdrv_.obj.elf (function)
+0x0c1f574c	_mpdrv_set_bread_ns	sdk-r9 profiler:mpdrv_.obj.elf (function)
+0x0c1f577a	_mpdrv_set_bwrite	sdk-r9 profiler:mpdrv_.obj.elf (function)
+0x0c1f57b4	_mpdrv_set_bwrite_ns	sdk-r9 profiler:mpdrv_.obj.elf (function)
+0x0c1f57e4	_mpdrv_set_getlerr	sdk-r9 profiler:mpdrv_.obj.elf (function)
+0x0c1f5816	_mpdrv_set_getlerr_ns	sdk-r9 profiler:mpdrv_.obj.elf (function)
+0x0c1f5850	_mpdrv_set_transagain	sdk-r9 profiler:mpdrv_.obj.elf (function)
+0x0c1f5894	_mpdrv_set_arctrl	sdk-r9 profiler:mpdrv_.obj.elf (function)
+0x0c1f58c0	_mpdrv_set_arctrl_ns	sdk-r9 profiler:mpdrv_.obj.elf (function)
+0x0c1f58e4	_mpdrv_set_ft4ctrl	sdk-r9 profiler:mpdrv_.obj.elf (function)
+0x0c1f5910	_mpdrv_set_ft4ctrl_ns	sdk-r9 profiler:mpdrv_.obj.elf (function)
+0x0c1f5934	_mpdrv_set_setcond	sdk-r9 profiler:mpdrv_.obj.elf (function)
+0x0c1f5970	_mpdrv_set_setcond_ns	sdk-r9 profiler:mpdrv_.obj.elf (function)
+0x0c1f599c	_mpdrv_set_end	sdk-r9 profiler:mpdrv_.obj.elf (function)
+0x0c1f59f8	_mpdrv_p2v	sdk-r9 profiler:mpdrv_.obj.elf (function)
+0x0c1f5d6c	_pdTmrAlarm	sdk-r9 profiler:pdalarm_.obj.elf
+0x0c1f5dd0	_pdInitPeripheral	sdk-r9 profiler:pdmain_.obj.elf (function)
+0x0c1f5ea8	_pdInitPeripheralEx	sdk-r9 profiler:pdmain_.obj.elf (function)
+0x0c1f6142	__pd_peripheral_set_id	sdk-r9 profiler:pdmain_.obj.elf (function)
+0x0c1f6192	__pd_peripheral_error	sdk-r9 profiler:pdmain_.obj.elf (function)
+0x0c1f61c6	_pdExecPeripheralServer	sdk-r9 profiler:pdmain_.obj.elf (function)
+0x0c1f6382	_pdGunEnter	sdk-r9 profiler:pdmain_.obj.elf (function)
+0x0c1f63a6	_pdGunLeave	sdk-r9 profiler:pdmain_.obj.elf (function)
+0x0c1f6450	_pdGunSetTrigger	sdk-r9 profiler:pdmain_.obj.elf (function)
+0x0c1f6494	_pdTmrIsReady	sdk-r9 profiler:pdtmr_.obj.elf
+0x0c1f64b6	_pdTmrSetTimeCallback	sdk-r9 profiler:pdtmr_.obj.elf
+0x0c1f6516	_pdTmrSetTime	sdk-r9 profiler:pdtmr_.obj.elf
+0x0c1f65e8	_pdTmrGetTimeCallback	sdk-r9 profiler:pdtmr_.obj.elf
+0x0c1f667e	_pdTmrGetTime	sdk-r9 profiler:pdtmr_.obj.elf
+0x0c1f68ec	_buFbrDestroyServer	sdk-r9 profiler:rfiber_.obj.elf (function)
+0x0c1f6964	_buFbrKillFiber	sdk-r9 profiler:rfiber_.obj.elf (function)
+0x0c1f6992	_buFbrKillFiberLevel	sdk-r9 profiler:rfiber_.obj.elf (function)
+0x0c1f69f2	_buFbrSleepFiber	sdk-r9 profiler:rfiber_.obj.elf (function)
+0x0c1f6b14	_fhSafeRefresh	sdk-r9 profiler:sg_fhref_.obj.elf
+0x0c1f6ce2	_fhSetStatus	sdk-r9 profiler:sg_fhref_.obj.elf
+0x0c1f6d3e	_fhPacketNeed	sdk-r9 profiler:sg_fhref_.obj.elf
+0x0c1f6dcc	_ufSetBank	sdk-r9 profiler:sg_flcommon_.obj.elf
+0x0c1f6e0c	_ufLoadPacket	sdk-r9 profiler:sg_flcommon_.obj.elf
+0x0c1f6e5e	_ufSavePacket	sdk-r9 profiler:sg_flcommon_.obj.elf
+0x0c1f6f06	_ufGetFreeBlock	sdk-r9 profiler:sg_flcommon_.obj.elf
+0x0c1f6f20	_ufInitSystem	sdk-r9 profiler:sg_flcommon_.obj.elf
+0x0c1f6f7a	_ufChangeWorkBuffer	sdk-r9 profiler:sg_flcommon_.obj.elf
+0x0c1f6fc8	_ufFindTitleIdx	sdk-r9 profiler:sg_flcommon_.obj.elf
+0x0c1f70be	_ufSafeRefresh	sdk-r9 profiler:sg_flcommon_.obj.elf
+0x0c1f710c	_ufExitSystem	sdk-r9 profiler:sg_flcommon_.obj.elf
+0x0c1f74b0	_ufSaveAction	sdk-r9 profiler:sg_playtime_.obj.elf
+0x0c1f7540	_SaveNetworkEndian	sdk-r9 profiler:sg_playtime_.obj.elf
+0x0c1f7558	_ufPlayInit	sdk-r9 profiler:sg_playtime_.obj.elf
+0x0c1f7902	_ufPlayTime	sdk-r9 profiler:sg_playtime_.obj.elf
+0x0c1f79d8	_ufSynch	sdk-r9 profiler:sg_playtime_.obj.elf
+0x0c1f79fa	_ufAutoSynch	sdk-r9 profiler:sg_playtime_.obj.elf
+0x0c1f7a50	_ufChangeAutoSave	sdk-r9 profiler:sg_playtime_.obj.elf
+0x0c1f7aac	_ufTitleDelete	sdk-r9 profiler:sg_playtime_.obj.elf
+0x0c1f7ad4	_ufConnect	sdk-r9 profiler:sg_playtime_.obj.elf
+0x0c1f7b04	_ufDisConnect	sdk-r9 profiler:sg_playtime_.obj.elf
+0x0c1f7c40	_ufReadAllProduct	sdk-r9 profiler:sg_rdalprd_.obj.elf
+0x0c1f7d04	_syBtGetBootSystemID	sdk-r9 profiler:sg_syb2_.obj.elf
+0x0c1f7d1a	_syBtGetCurrentSystemID	sdk-r9 profiler:sg_syb2_.obj.elf
+0x0c1f7e2c	_syBtGetSystemIDAddress	sdk-r9 profiler:sg_syb2_.obj.elf
+0x0c1f7ea8	_syCblCheckCable	sdk-r9 profiler:sg_syCbl.obj.elf
+0x0c1f7eba	_syCblCheckCableType	sdk-r9 profiler:sg_syCbl.obj.elf
+0x0c1f7ee8	_syCfgSetSoundMode	sdk-r9 profiler:sg_sycf_.obj.elf (function)
+0x0c1f7f1e	_syCfgGetSoundMode	sdk-r9 profiler:sg_sycf_.obj.elf (function)
+0x0c1f7f6c	_syCfgGetCountryCode	sdk-r9 profiler:sg_sycf_.obj.elf (function)
+0x0c1f7f9c	_syCfgGetLanguage	sdk-r9 profiler:sg_sycf_.obj.elf (function)
+0x0c1f7ffa	_syCfgGetDefaultLanguage	sdk-r9 profiler:sg_sycf_.obj.elf (function)
+0x0c1f8024	_syCfgGetBroadcastType	sdk-r9 profiler:sg_sycf_.obj.elf (function)
+0x0c1f804e	_syCfgGetIndividualID	sdk-r9 profiler:sg_sycf_.obj.elf (function)
+0x0c1f8094	_syCfgGetIDAddress	sdk-r9 profiler:sg_sycf_.obj.elf (function)
+0x0c1f8114	_syRtcInit	sdk-r9 profiler:sg_syRtc.obj.elf
+0x0c1f813e	_syRtcFinish	sdk-r9 profiler:sg_syRtc.obj.elf
+0x0c1f814c	_syRtcExecServer	sdk-r9 profiler:sg_syRtc.obj.elf
+0x0c1f8176	_syRtcGetDate	sdk-r9 profiler:sg_syRtc.obj.elf
+0x0c1f81dc	_syRtcSetDate	sdk-r9 profiler:sg_syRtc.obj.elf
+0x0c1f822e	_syRtcSetServerMode	sdk-r9 profiler:sg_syRtc.obj.elf
+0x0c1f8234	_syRtcGetStat	sdk-r9 profiler:sg_syRtc.obj.elf
+0x0c1f823a	_syRtcCompareDate	sdk-r9 profiler:sg_syRtc.obj.elf
+0x0c1f826c	_syRtcDateToCount	sdk-r9 profiler:sg_syRtc.obj.elf
+0x0c1f8300	_syRtcCountToDate	sdk-r9 profiler:sg_syRtc.obj.elf
+0x0c1f8462	_syRtcGetAndCheckCount	sdk-r9 profiler:sg_syRtc.obj.elf
+0x0c1f84d8	_syRtcGetCountForce	sdk-r9 profiler:sg_syRtc.obj.elf
+0x0c1f8544	_syRtcAicaGetCount	sdk-r9 profiler:sg_syRtc.obj.elf
+0x0c1f85a0	_syRtcAicaSetWriteFlag	sdk-r9 profiler:sg_syRtc.obj.elf
+0x0c1f85c8	_syRtcAicaSetDateLo	sdk-r9 profiler:sg_syRtc.obj.elf
+0x0c1f85ee	_syRtcAicaSetDateHi	sdk-r9 profiler:sg_syRtc.obj.elf
+0x0c1f8614	_syRtcMakeDayOfWeek	sdk-r9 profiler:sg_syRtc.obj.elf
+0x0c1f8650	_syRtcMakeAgeOfMoon	sdk-r9 profiler:sg_syRtc.obj.elf
+0x0c1f86d0	_syRtcDbgSetLogAddr	sdk-r9 profiler:sg_syRtc.obj.elf
+0x0c1f86e4	_syRtcDbgWriteLog	sdk-r9 profiler:sg_syRtc.obj.elf
+0x0c1f875c	_ufLoadUserFlag	sdk-r9 profiler:sg_userflag_.obj.elf
+0x0c1f87ae	_ufSaveUserFlag	sdk-r9 profiler:sg_userflag_.obj.elf
+0x0c1f87ca	_ufGetUserState	sdk-r9 profiler:sg_userflag_.obj.elf
+0x0c1f87d6	_ufSetAutoSaveFlag	sdk-r9 profiler:sg_userflag_.obj.elf
+0x0c1f87dc	_ufSetVersion	sdk-r9 profiler:sg_userflag_.obj.elf
+0x0c1f87e2	_ufSetNetuseFlag	sdk-r9 profiler:sg_userflag_.obj.elf
+0x0c1f87e8	_ufSetData	sdk-r9 profiler:sg_userflag_.obj.elf
+0x0c1f881c	_fhFmReadExec	sdk-r9 profiler:sg_userhis_.obj.elf
+0x0c1f884c	_fhFmWriteExec	sdk-r9 profiler:sg_userhis_.obj.elf
+0x0c1f88c0	_syTmrInit	sdk-r9 profiler:sh4tmr_.obj.elf
+0x0c1f88e6	_syTmrGetCount	sdk-r9 profiler:sh4tmr_.obj.elf
+0x0c1f88f0	_syTmrDiffCount	sdk-r9 profiler:sh4tmr_.obj.elf
+0x0c1f88f6	_syTmrCountToMicro	sdk-r9 profiler:sh4tmr_.obj.elf
+0x0c1f892a	_syTmrMicroToCount	sdk-r9 profiler:sh4tmr_.obj.elf
+0x0c1f8944	_syTmrInt1Set	sdk-r9 profiler:sh4tmr_.obj.elf
+0x0c1f8948	_syTmrInt1SetEx	sdk-r9 profiler:sh4tmr_.obj.elf
+0x0c1f89c6	_syTmrInt1Cancel	sdk-r9 profiler:sh4tmr_.obj.elf
+0x0c1f8a64	_syTmrGenStart	sdk-r9 profiler:sh4tmr_.obj.elf
+0x0c1f8a74	_syTmrGenStop	sdk-r9 profiler:sh4tmr_.obj.elf
+0x0c1f8a7e	_syTmrGenSetInt	sdk-r9 profiler:sh4tmr_.obj.elf
+0x0c1f8aea	_syTmrGenCancelInt	sdk-r9 profiler:sh4tmr_.obj.elf
+0x0c1f8b34	_syTmrGenSetClock	sdk-r9 profiler:sh4tmr_.obj.elf
+0x0c1f8b6e	_syTmrGenSetCount	sdk-r9 profiler:sh4tmr_.obj.elf
+0x0c1f8b88	_syTmrGenGetCount	sdk-r9 profiler:sh4tmr_.obj.elf
+0x0c1f8b92	_syTmrGenCountToMicro	sdk-r9 profiler:sh4tmr_.obj.elf
+0x0c1f8be8	_syTmrGenMicroToCount	sdk-r9 profiler:sh4tmr_.obj.elf
+0x0c1f8c5c	_syTmrGenDiffCount	sdk-r9 profiler:sh4tmr_.obj.elf
+0x0c1f8c6c	_syG2AicaFifoIsEmpty	sdk-r9 profiler:sy_g2_aica_fifo_is_empty_.obj.elf
+0x0c1f8c80	_syG2AicaFifoWaitEmpty	sdk-r9 profiler:sy_g2_aica_fifo_wait_empty_.obj.elf
+0x0c1f8fc8	_syG2DmaResumeAll	sdk-r9 profiler:sy_g2_dma_resume_all_.obj.elf
+0x0c1f9150	_syG2DmaSuspendAll	sdk-r9 profiler:sy_g2_dma_suspend_all_.obj.elf
+0x0c1f9284	_syG2FifoWaitEmpty	sdk-r9 profiler:sy_g2_fifo_wait_empty_.obj.elf
+0x0c1f97b4	_syBtCfgSet	sdk-r9 profiler:sybtcfg_.obj.elf
+0x0c1f98b0	_syBtFlGetInfo	sdk-r9 profiler:sybtfl_.obj.elf
+0x0c1f98c4	_syBtFlRead	sdk-r9 profiler:sybtfl_.obj.elf
+0x0c1f98d8	_syBtFlWrite	sdk-r9 profiler:sybtfl_.obj.elf
+0x0c1f98ec	_syBtFlDeleteSct	sdk-r9 profiler:sybtfl_.obj.elf
+0x0c1f9900	_syCachePREF_s	sdk-r9 profiler:syCache_.obj.elf
+0x0c1f9914	_syCacheInit_P2_	sdk-r9 profiler:syCache_.obj.elf
+0x0c1f996a	_syCacheICI_P2_	sdk-r9 profiler:syCache_.obj.elf
+0x0c1f9976	_syCacheOCI_P2_	sdk-r9 profiler:syCache_.obj.elf
+0x0c1f9980	_syCacheOCBI	sdk-r9 profiler:syCache_.obj.elf
+0x0c1f9bde	_syCacheOCBP	sdk-r9 profiler:syCache_.obj.elf
+0x0c1f9e32	_syCacheOCWB	sdk-r9 profiler:syCache_.obj.elf
+0x0c1fa086	_syCachePREF	sdk-r9 profiler:syCache_.obj.elf
+0x0c1fa0b8	_syCacheMOVCAL	sdk-r9 profiler:syCache_.obj.elf
+0x0c1fa0c4	_syCachePurgeAll	sdk-r9 profiler:syCache_.obj.elf
+0x0c1fa174	_syCacheAllocCacheRAM	sdk-r9 profiler:syCache_.obj.elf
+0x0c1fa1b4	_syCacheFreeCacheRAM	sdk-r9 profiler:syCache_.obj.elf
+0x0c1fa1f4	_syChainInit	sdk-r9 profiler:syChain_.obj.elf
+0x0c1fa244	_syChainAddHandler	sdk-r9 profiler:syChain_.obj.elf
+0x0c1fa3f2	_syChainMasterHandler	sdk-r9 profiler:syChain_.obj.elf
+0x0c1fa416	_syChainMasterHandlerPVR_V	sdk-r9 profiler:syChain_.obj.elf
+0x0c1fa460	_syChainMasterHandlerPVR_H	sdk-r9 profiler:syChain_.obj.elf
+0x0c1fa486	_syChainClx1Handler	sdk-r9 profiler:syChain_.obj.elf
+0x0c1fa54c	_syChainDeleteHandler	sdk-r9 profiler:syChain_.obj.elf
+0x0c1fa6b8	_syHwInit	sdk-r9 profiler:syhw_.obj.elf
+0x0c1fa6e2	_syHwInit2	sdk-r9 profiler:syhw_.obj.elf
+0x0c1fa6f2	_syHwFinish	sdk-r9 profiler:syhw_.obj.elf
+0x0c1fa72e	_syHwCacheFinish	sdk-r9 profiler:syhw_.obj.elf
+0x0c1fae0c	_syIntEnableInt	sdk-r9 profiler:syIntCtrl_.obj.elf (function)
+0x0c1fb004	_syIntExpISRTop	sdk-r9 profiler:syIntIsr_.obj.elf (function)
+0x0c1fb03c	_syIntISRTop	sdk-r9 profiler:syIntIsr_.obj.elf (function)
+0x0c1fb098	_syIntISRBottom	sdk-r9 profiler:syIntIsr_.obj.elf (function)
+0x0c1fba90	_vmsfs_setretry	sdk-r9 profiler:vms_rw_.obj.elf
+0x0c1fba98	_vmsfs_mediainfo_retry	sdk-r9 profiler:vms_rw_.obj.elf
+0x0c1fbb6c	_vmsfs_read_retry	sdk-r9 profiler:vms_rw_.obj.elf
+0x0c1fbc44	_vmsfs_write_retry	sdk-r9 profiler:vms_rw_.obj.elf
+0x0c1fc13c	_buGetDiskInfo	sdk-r9 profiler:vmsapi_.obj.elf (function)
+0x0c1fc16a	_buGetDiskFree	sdk-r9 profiler:vmsapi_.obj.elf (function)
+0x0c1fc198	_buFindFirstFile	sdk-r9 profiler:vmsapi_.obj.elf (function)
+0x0c1fc1c6	_buFindNextFile	sdk-r9 profiler:vmsapi_.obj.elf (function)
+0x0c1fc1f4	_buFindFirstFileEx	sdk-r9 profiler:vmsapi_.obj.elf (function)
+0x0c1fc226	_buFindNextFileEx	sdk-r9 profiler:vmsapi_.obj.elf (function)
+0x0c1fc258	_buFindExecFile	sdk-r9 profiler:vmsapi_.obj.elf (function)
+0x0c1fc286	_buOpenFile	sdk-r9 profiler:vmsapi_.obj.elf (function)
+0x0c1fc2b8	_buCreateFile	sdk-r9 profiler:vmsapi_.obj.elf (function)
+0x0c1fc2ee	_buCreateExecFile	sdk-r9 profiler:vmsapi_.obj.elf (function)
+0x0c1fc324	_buSetFileParam	sdk-r9 profiler:vmsapi_.obj.elf (function)
+0x0c1fc360	_buCloseFile	sdk-r9 profiler:vmsapi_.obj.elf (function)
+0x0c1fc3a6	_buReadFile	sdk-r9 profiler:vmsapi_.obj.elf (function)
+0x0c1fc428	_buWriteFile	sdk-r9 profiler:vmsapi_.obj.elf (function)
+0x0c1fc472	_buDeleteFile	sdk-r9 profiler:vmsapi_.obj.elf (function)
+0x0c1fc4be	_buDeleteFileEx	sdk-r9 profiler:vmsapi_.obj.elf (function)
+0x0c1fc504	_buSetFileAttr	sdk-r9 profiler:vmsapi_.obj.elf (function)
+0x0c1fc564	_buIsExistFile	sdk-r9 profiler:vmsapi_.obj.elf (function)
+0x0c1fc592	_buGetFileInfo	sdk-r9 profiler:vmsapi_.obj.elf (function)
+0x0c1fc5de	_buGetLastError	sdk-r9 profiler:vmsapi_.obj.elf (function)
+0x0c1fc604	_buRenameFile	sdk-r9 profiler:vmsapi_.obj.elf (function)
+0x0c1fc654	_buGetFileSize	sdk-r9 profiler:vmsapi_.obj.elf (function)
+0x0c1fc682	_buDefragDisk	sdk-r9 profiler:vmsapi_.obj.elf (function)
+0x0c1fc6e8	_buLoadFile	sdk-r9 profiler:vmsapi_.obj.elf (function)
+0x0c1fc740	_buSaveFile	sdk-r9 profiler:vmsapi_.obj.elf (function)
+0x0c1fc79e	_buSaveExecFile	sdk-r9 profiler:vmsapi_.obj.elf (function)
+0x0c1fc7fc	_buLoadFileEx	sdk-r9 profiler:vmsapi_.obj.elf (function)
+0x0c1fc852	_buRewriteExecFile	sdk-r9 profiler:vmsapi_.obj.elf (function)
+0x0c1fc8a8	_buReadDiskImage	sdk-r9 profiler:vmsapi_.obj.elf (function)
+0x0c1fc8ec	_buWriteDiskImage	sdk-r9 profiler:vmsapi_.obj.elf (function)
+0x0c1fc980	_vmsfs_memcpyl	sdk-r9 profiler:vmsasm_.obj.elf
+0x0c1fc990	_vmsfs_getword_big	sdk-r9 profiler:vmsasm_.obj.elf
+0x0c1fc99a	_vmsfs_getword_little	sdk-r9 profiler:vmsasm_.obj.elf
+0x0c1fc9a2	_vmsfs_setword_big	sdk-r9 profiler:vmsasm_.obj.elf
+0x0c1fc9aa	_vmsfs_setword_little	sdk-r9 profiler:vmsasm_.obj.elf
+0x0c1fcb66	_vmsfs_c_dispatch	sdk-r9 profiler:vmscmd_.obj.elf (function)
+0x0c1fcd9c	_vmsfs_c_execcallback	sdk-r9 profiler:vmscmd_.obj.elf (function)
+0x0c1fcdc2	_vmsfs_c_progress	sdk-r9 profiler:vmscmd_.obj.elf (function)
+0x0c1fcea8	_vmsfs_c_setparam	sdk-r9 profiler:vmscmd_.obj.elf (function)
+0x0c1fcecc	_vmsfs_c_setvolume	sdk-r9 profiler:vmscmd_.obj.elf (function)
+0x0c1fcef8	_vmsfs_c_setfname	sdk-r9 profiler:vmscmd_.obj.elf (function)
+0x0c1fcf90	_vmsfb_init	sdk-r9 profiler:vmsfib_.obj.elf
+0x0c1fcfa6	_vmsfb_create	sdk-r9 profiler:vmsfib_.obj.elf
+0x0c1fcfbe	_vmsfb_exec	sdk-r9 profiler:vmsfib_.obj.elf
+0x0c1fcfc6	_vmsfb_exit	sdk-r9 profiler:vmsfib_.obj.elf
+0x0c1fcfce	_vmsfb_sleep	sdk-r9 profiler:vmsfib_.obj.elf
+0x0c1fcfd4	_vmsfb_end	sdk-r9 profiler:vmsfib_.obj.elf
+0x0c1fcffc	_vmsio_init	sdk-r9 profiler:vmsio_.obj.elf
+0x0c1fd004	_vmsio_exit	sdk-r9 profiler:vmsio_.obj.elf
+0x0c1fd008	_vmsio_get_media_info	sdk-r9 profiler:vmsio_.obj.elf
+0x0c1fd1e2	_vmsio_block_read	sdk-r9 profiler:vmsio_.obj.elf
+0x0c1fd312	_vmsio_block_write	sdk-r9 profiler:vmsio_.obj.elf
+0x0c1fd4f0	_vmsfs_memcmp	sdk-r9 profiler:vmsio_.obj.elf
+0x0c1fd510	_vmsio_isready	sdk-r9 profiler:vmsio_.obj.elf
+0x0c1fd550	_vmsio_ismount	sdk-r9 profiler:vmsio_.obj.elf
+0x0c1fd5bc	_vmsfs_dpf	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1fd5f8	_vmsfs_setdevicetype	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1fd626	_vmsfs_init	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1fd720	_vmsfs_init_work_new	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1fd75c	_vmsfs_init_work_normal	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1fd8b2	_vmsfs_resetwork	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1fd8fc	_vmsfs_setwork	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1fda04	_vmsfs_exit	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1fda44	_vmsfs_isready	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1fda7e	_vmsfs_ismount	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1fdab0	_vmsfs_mount	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1fdbaa	_vmsfs_connect	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1fdc80	_vmsfs_mount2	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1fdd1a	_vmsfs_unmount	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1fdd44	_vmsfs_fgetinfo	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1fde30	_vmsfs_format	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1fe236	_vmsfs_getinfo	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1fe350	_vmsfs_diskfree	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1fe466	_vmsfs_sysdiskfree	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1fe534	_vmsfs_fopen	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1fe646	_vmsfs_xcreate	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1fe7aa	_vmsfs_fcreate	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1fe8f2	_vmsfs_fsetparam	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1fe9ae	_vmsfs_fclose	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1feb16	_vmsfs_fwrite	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1febd6	_vmsfs_fwrite1	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1fecf2	_vmsfs_xwrite1	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1fedfa	_vmsfs_fread	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1fee6c	_vmsfs_fread1	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1fef5a	_vmsfs_fisexist	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1ff018	_vmsfs_findfirst	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1ff110	_vmsfs_findnext	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1ff1f8	_vmsfs_findfirst_ex	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1ff336	_vmsfs_findnext_ex	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1ff530	_vmsfs_fdelete	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1ff610	_vmsfs_fdelete_ex	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1ff72e	_vmsfs_frename	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1ff844	_vmsfs_fsettime	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1ff95a	_vmsfs_fgettime	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1ffa54	_vmsfs_fsetattr	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1ffb70	_vmsfs_fgetsize	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1ffc0a	_vmsfs_xfind	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1ffcc2	_vmsfs_isformat	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1ffd6c	_vmsfs_getvolume	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1ffdfa	_vmsfs_setvolume	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c1ffeba	_vmsfs_stat	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c200d94	_vmsfs_read_disk_image	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c200e1e	_vmsfs_write_disk_image	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c200e8a	_vmsfs_load_file	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c200f2c	_vmsfs_save_file	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c20103c	_vmsfs_save_file_verify	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c20112c	_vmsfs_save_exec_file	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c201240	_vmsfs_save_exec_file_verify	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c20135c	_vmsfs_fseek	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c2013c2	_vmsfs_load_file_ex	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c20147c	_vmsfs_scanfile	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c2014e6	_vmsfs_rewrite_exec_file	sdk-r9 profiler:vmsphys_.obj.elf (function)
+0x0c2015b0	_buMakeBackupFileImage	sdk-r9 profiler:vmsutil_.obj.elf
+0x0c2017a8	_buCalcBackupFileSize	sdk-r9 profiler:vmsutil_.obj.elf
+0x0c2017fc	_buAnalyzeBackupFileImage	sdk-r9 profiler:vmsutil_.obj.elf
+0x0c201948	_buCalcCRC	sdk-r9 profiler:vmsutil_.obj.elf
+0x0c20200c	_wsCheckRestart	sdk-r9 profiler:wssip.obj.elf (function)
+0x0c202a80	_kmCreateFrameBufferSurface	sdk-r9 ninja:kmframe_kamui_lib_.obj.elf
+0x0c202c60	_kmiGetDisplayData	sdk-r9 ninja:kmframe_kamui_lib_.obj.elf
+0x0c202e20	_kmiInitializeDMA	sdk-r9 ninja:dma_kamui_lib_.obj.elf
+0x0c202e82	_kmiDMAHazardReset	sdk-r9 ninja:dma_kamui_lib_.obj.elf
+0x0c202f40	_kmiDMAtoTARequest	sdk-r9 ninja:dma_kamui_lib_.obj.elf
+0x0c203160	_kmiExecuteDMAChain	sdk-r9 ninja:dma_kamui_lib_.obj.elf
+0x0c203298	_kmiQueryFinishDMA	sdk-r9 ninja:dma_kamui_lib_.obj.elf
+0x0c203320	_kmiWaitForFinishDMA	sdk-r9 ninja:dma_kamui_lib_.obj.elf
+0x0c203336	_kmiCh2DMAtoTA	sdk-r9 ninja:dma_kamui_lib_.obj.elf
+0x0c2033c0	_strupr	sdk-r9 ninja:dummy_.obj.elf
+0x0c203400	_kmiFBreset	sdk-r9 ninja:fballoc_kamui_lib_.obj.elf
+0x0c2034c0	_kmiFBinit	sdk-r9 ninja:fballoc_kamui_lib_.obj.elf
+0x0c2036a0	_kmiFBalloc	sdk-r9 ninja:fballoc_kamui_lib_.obj.elf
+0x0c20374e	_kmiFBallocEx	sdk-r9 ninja:fballoc_kamui_lib_.obj.elf
+0x0c203820	_kmiTAallocEx	sdk-r9 ninja:fballoc_kamui_lib_.obj.elf
+0x0c2038c0	_kmiTXalloc	sdk-r9 ninja:fballoc_kamui_lib_.obj.elf
+0x0c203914	_kmiCBalloc	sdk-r9 ninja:fballoc_kamui_lib_.obj.elf
+0x0c203980	_kmiABSalloc	sdk-r9 ninja:fballoc_kamui_lib_.obj.elf
+0x0c2039e0	_kmiMIPalloc	sdk-r9 ninja:fballoc_kamui_lib_.obj.elf
+0x0c203a92	_kmiVQalloc	sdk-r9 ninja:fballoc_kamui_lib_.obj.elf
+0x0c203bda	_kmiFBfree	sdk-r9 ninja:fballoc_kamui_lib_.obj.elf
+0x0c203ca0	_kmiFBfreeEx	sdk-r9 ninja:fballoc_kamui_lib_.obj.elf
+0x0c203cd0	_kmiVQFBfree	sdk-r9 ninja:fballoc_kamui_lib_.obj.elf
+0x0c203de0	_kmiFBgetfreemem	sdk-r9 ninja:fballoc_kamui_lib_.obj.elf
+0x0c204006	_kmiFBgetfreememEx	sdk-r9 ninja:fballoc_kamui_lib_.obj.elf
+0x0c20408e	_kmiFBSortQueue	sdk-r9 ninja:fballoc_kamui_lib_.obj.elf
+0x0c2040ce	_kmiFBGarbageCollect	sdk-r9 ninja:fballoc_kamui_lib_.obj.elf
+0x0c205a40	_kmiResetBoard	sdk-r9 ninja:hwinit_kamui_lib_.obj.elf
+0x0c205a5e	_kmiCheckRenderer	sdk-r9 ninja:hwinit_kamui_lib_.obj.elf
+0x0c205a62	_kmiInitializeDevice	sdk-r9 ninja:hwinit_kamui_lib_.obj.elf
+0x0c205d80	_kmiInitializeFog	sdk-r9 ninja:hwinit_kamui_lib_.obj.elf
+0x0c205dd4	_kmiUnloadDevice	sdk-r9 ninja:hwinit_kamui_lib_.obj.elf
+0x0c205e00	_kmiGetProfileInt	sdk-r9 ninja:inifile_kamui_lib_.obj.elf
+0x0c2062a0	_kmiWaitAccurate	sdk-r9 ninja:internal_kamui_lib_.obj.elf (function)
+0x0c2062c8	_kmiFatalErrorEntry	sdk-r9 ninja:internal_kamui_lib_.obj.elf (function)
+0x0c206300	_kmiInitInterrupt	sdk-r9 ninja:interupt_kamui_lib_.obj.elf
+0x0c206cfe	_kmiFinalizeRender	sdk-r9 ninja:interupt_kamui_lib_.obj.elf
+0x0c206ff0	_kmiInterruptHandlerSH	sdk-r9 ninja:interupt_kamui_lib_.obj.elf
+0x0c2072b2	_kmiDefaultInterruptHandler	sdk-r9 ninja:interupt_kamui_lib_.obj.elf
+0x0c20732e	_kmiPurgeCache	sdk-r9 ninja:kmasm_kamui_lib_.obj.elf
+0x0c207334	_kmiExCallBackFunc	sdk-r9 ninja:kmasm_kamui_lib_.obj.elf
+0x0c2073a0	_kmiInitCallback	sdk-r9 ninja:kmcalbac_kamui_lib_.obj.elf
+0x0c207502	_kmiRegisterCallback	sdk-r9 ninja:kmcalbac_kamui_lib_.obj.elf
+0x0c20757e	_kmSetEORCallback	sdk-r9 ninja:kmcalbac_kamui_lib_.obj.elf
+0x0c20759a	_kmSetVSyncCallback	sdk-r9 ninja:kmcalbac_kamui_lib_.obj.elf
+0x0c2075bc	_kmSetHSyncCallback	sdk-r9 ninja:kmcalbac_kamui_lib_.obj.elf
+0x0c207620	_kmSetHSyncLine	sdk-r9 ninja:kmcalbac_kamui_lib_.obj.elf
+0x0c2076f6	_kmGetCurrentScanline	sdk-r9 ninja:kmcalbac_kamui_lib_.obj.elf
+0x0c207832	_kmSetTexOverflowCallback	sdk-r9 ninja:kmcalbac_kamui_lib_.obj.elf
+0x0c20784e	_kmSetStripOverRunCallback	sdk-r9 ninja:kmcalbac_kamui_lib_.obj.elf
+0x0c20786a	_kmSetEndOfVertexCallback	sdk-r9 ninja:kmcalbac_kamui_lib_.obj.elf
+0x0c207886	_kmSetEndOfYUVCallback	sdk-r9 ninja:kmcalbac_kamui_lib_.obj.elf
+0x0c2078a2	_kmSetWaitVsyncCallback	sdk-r9 ninja:kmcalbac_kamui_lib_.obj.elf
+0x0c2078be	_kmfSetFatalErrorCallback	sdk-r9 ninja:kmcalbac_kamui_lib_.obj.elf
+0x0c2078d8	_kmSetPALEXTCallback	sdk-r9 ninja:kmcalbac_kamui_lib_.obj.elf
+0x0c2079fc	_kmiWaitVlank	sdk-r9 ninja:kmdevice_kamui_lib_.obj.elf
+0x0c207a0c	_kmInitDevice	sdk-r9 ninja:kmdevice_kamui_lib_.obj.elf
+0x0c207a9c	_kmSetDisplayMode	sdk-r9 ninja:kmdevice_kamui_lib_.obj.elf
+0x0c207d2e	_kmBlankScreen	sdk-r9 ninja:kmdevice_kamui_lib_.obj.elf
+0x0c207da0	_kmChangeDisplayFilterMode	sdk-r9 ninja:kmdevice_kamui_lib_.obj.elf
+0x0c207f80	_kmStopDisplayFrameBuffer	sdk-r9 ninja:kmdevice_kamui_lib_.obj.elf
+0x0c207fdc	_kmAdjustDisplayCenter	sdk-r9 ninja:kmdevice_kamui_lib_.obj.elf
+0x0c20828c	_kmiInitializeBackGroundPlane	sdk-r9 ninja:bgplane_kamui_lib_.obj.elf
+0x0c208380	_kmiProcessVertex_00	sdk-r9 ninja:bgplane_kamui_lib_.obj.elf
+0x0c208484	_kmiProcessVertex_01	sdk-r9 ninja:bgplane_kamui_lib_.obj.elf
+0x0c208680	_kmiProcessVertex_02	sdk-r9 ninja:bgplane_kamui_lib_.obj.elf
+0x0c2087e4	_kmiProcessVertex_03	sdk-r9 ninja:bgplane_kamui_lib_.obj.elf
+0x0c208980	_kmiProcessVertex_04	sdk-r9 ninja:bgplane_kamui_lib_.obj.elf
+0x0c208b00	_kmiProcessVertex_05	sdk-r9 ninja:bgplane_kamui_lib_.obj.elf
+0x0c208e00	_kmiProcessVertex_06	sdk-r9 ninja:bgplane_kamui_lib_.obj.elf
+0x0c2090e0	_kmiProcessVertex_07	sdk-r9 ninja:bgplane_kamui_lib_.obj.elf
+0x0c209380	_kmiProcessVertex_08	sdk-r9 ninja:bgplane_kamui_lib_.obj.elf
+0x0c209600	_kmiProcessVertex_09	sdk-r9 ninja:bgplane_kamui_lib_.obj.elf
+0x0c209708	_kmiProcessVertex_10	sdk-r9 ninja:bgplane_kamui_lib_.obj.elf
+0x0c2098c0	_kmiProcessVertex_11	sdk-r9 ninja:bgplane_kamui_lib_.obj.elf
+0x0c209a40	_kmiProcessVertex_12	sdk-r9 ninja:bgplane_kamui_lib_.obj.elf
+0x0c209c00	_kmiProcessVertex_13	sdk-r9 ninja:bgplane_kamui_lib_.obj.elf
+0x0c209e80	_kmiProcessVertex_14	sdk-r9 ninja:bgplane_kamui_lib_.obj.elf
+0x0c20a0a6	_kmiProcessVertex_15	sdk-r9 ninja:bgplane_kamui_lib_.obj.elf
+0x0c20a0aa	_kmiProcessVertex_16	sdk-r9 ninja:bgplane_kamui_lib_.obj.elf
+0x0c20a0ae	_kmiProcessVertex_17	sdk-r9 ninja:bgplane_kamui_lib_.obj.elf
+0x0c20a100	_kmSetAlphaThreshold	sdk-r9 ninja:kmglobal_kamui_lib_.obj.elf
+0x0c20a13a	_kmSetCullingRegister	sdk-r9 ninja:kmglobal_kamui_lib_.obj.elf
+0x0c20a156	_kmSetColorClampValue	sdk-r9 ninja:kmglobal_kamui_lib_.obj.elf
+0x0c20a16e	_kmSetFogTableColor	sdk-r9 ninja:kmglobal_kamui_lib_.obj.elf
+0x0c20a1c0	_kmSetFogVertexColor	sdk-r9 ninja:kmglobal_kamui_lib_.obj.elf
+0x0c20a1d0	_kmSetFogTable	sdk-r9 ninja:kmglobal_kamui_lib_.obj.elf
+0x0c20a238	_kmSetFogDensity	sdk-r9 ninja:kmglobal_kamui_lib_.obj.elf
+0x0c20a280	_kmSetPaletteMode	sdk-r9 ninja:kmglobal_kamui_lib_.obj.elf
+0x0c20a2a0	_kmSetPaletteData	sdk-r9 ninja:kmglobal_kamui_lib_.obj.elf
+0x0c20a2d4	_kmSetPaletteBankData	sdk-r9 ninja:kmglobal_kamui_lib_.obj.elf
+0x0c20a356	_kmSetBorderColor	sdk-r9 ninja:kmglobal_kamui_lib_.obj.elf
+0x0c20a366	_kmSetBackGroundRenderState	sdk-r9 ninja:kmglobal_kamui_lib_.obj.elf
+0x0c20a420	_kmSetBackGroundPlane	sdk-r9 ninja:kmglobal_kamui_lib_.obj.elf
+0x0c20a444	_kmSetAutoSortMode	sdk-r9 ninja:kmglobal_kamui_lib_.obj.elf
+0x0c20a46a	_kmSetGlobalClipping	sdk-r9 ninja:kmglobal_kamui_lib_.obj.elf
+0x0c20a482	_kmSetPixelClipping	sdk-r9 ninja:kmglobal_kamui_lib_.obj.elf
+0x0c20a52c	_kmSetUserClipLevelAdjust	sdk-r9 ninja:kmglobal_kamui_lib_.obj.elf
+0x0c20a6ee	_kmSetForwardClipping	sdk-r9 ninja:kmglobal_kamui_lib_.obj.elf
+0x0c20a6f2	_kmResetRenderer	sdk-r9 ninja:kmglobal_kamui_lib_.obj.elf
+0x0c20a760	_kmUseAnotherModifier	sdk-r9 ninja:kmglobal_kamui_lib_.obj.elf
+0x0c20a786	_kmSetWaitVsyncCount	sdk-r9 ninja:kmglobal_kamui_lib_.obj.elf
+0x0c20a790	_kmGetGunTriggerPos	sdk-r9 ninja:kmglobal_kamui_lib_.obj.elf
+0x0c20a7e0	_kmQueryFinishLastTextureDMA	sdk-r9 ninja:kmglobal_kamui_lib_.obj.elf
+0x0c20a840	_kmiModuleInitialize	sdk-r9 ninja:kmimem_kamui_lib_.obj.elf
+0x0c20a844	_kmiWriteRegister	sdk-r9 ninja:kmimem_kamui_lib_.obj.elf
+0x0c20a84e	_kmiPurgeMemory	sdk-r9 ninja:kmimem_kamui_lib_.obj.elf
+0x0c20a876	_kmiReadRegister	sdk-r9 ninja:kmimem_kamui_lib_.obj.elf
+0x0c20a87c	_kmiCopyToPVRMemory	sdk-r9 ninja:kmimem_kamui_lib_.obj.elf
+0x0c20a892	_kmiCopyFromPVRMemory	sdk-r9 ninja:kmimem_kamui_lib_.obj.elf
+0x0c20a8e0	_kmiCopyToFrameBuffer	sdk-r9 ninja:kmimem_kamui_lib_.obj.elf
+0x0c20a9c2	_kmiCopyFromFrameBuffer	sdk-r9 ninja:kmimem_kamui_lib_.obj.elf
+0x0c20a9e6	_kmiWriteRegisters	sdk-r9 ninja:kmimem_kamui_lib_.obj.elf
+0x0c20aa06	_kmiCopyTextureToTexture	sdk-r9 ninja:kmimem_kamui_lib_.obj.elf
+0x0c20aa40	_kmiRegisterPhIntHandler	sdk-r9 ninja:kmimem_kamui_lib_.obj.elf
+0x0c20aacc	_kmfGetInternalSystemMetrics	sdk-r9 ninja:kmsrvice_kamui_lib_.obj.elf (function)
+0x0c20ac48	_kmfSetTimeOutCount	sdk-r9 ninja:kmsrvice_kamui_lib_.obj.elf (function)
+0x0c20ad04	_kmfInitializeYUVConverter	sdk-r9 ninja:kmsrvice_kamui_lib_.obj.elf (function)
+0x0c20ad7e	_kmfSetCommonModifier	sdk-r9 ninja:kmsrvice_kamui_lib_.obj.elf (function)
+0x0c20af20	_kmiSetOpaqueDummy	sdk-r9 ninja:kmsurfac_kamui_lib_.obj.elf (function)
+0x0c20af76	_kmActivateFrameBuffer	sdk-r9 ninja:kmsurfac_kamui_lib_.obj.elf (function)
+0x0c20b160	_kmiReqRestOfDMA	sdk-r9 ninja:kmsurfac_kamui_lib_.obj.elf (function)
+0x0c20b260	_kmFlipFrameBuffer	sdk-r9 ninja:kmsurfac_kamui_lib_.obj.elf (function)
+0x0c20b5a0	_kmiStartRenderTextureEntry	sdk-r9 ninja:kmsurfac_kamui_lib_.obj.elf (function)
+0x0c20c6e0	_kmSetFramebufferTexture	sdk-r9 ninja:kmsurfac_kamui_lib_.obj.elf (function)
+0x0c20c7e0	_kmResetPointer	sdk-r9 ninja:kmsurfac_kamui_lib_.obj.elf (function)
+0x0c20c8e0	_kmSetStrideWidth	sdk-r9 ninja:kmtex_kamui_lib_.obj.elf
+0x0c20c90c	_kmCreateTextureSurface	sdk-r9 ninja:kmtex_kamui_lib_.obj.elf
+0x0c20c980	_kmCreateCombinedTextureSurface	sdk-r9 ninja:kmtex_kamui_lib_.obj.elf
+0x0c20ca32	_kmCreateContiguousTextureSurface	sdk-r9 ninja:kmtex_kamui_lib_.obj.elf
+0x0c20cb5a	_kmLoadTexture	sdk-r9 ninja:kmtex_kamui_lib_.obj.elf
+0x0c20cbbc	_kmLoadTextureBlock	sdk-r9 ninja:kmtex_kamui_lib_.obj.elf
+0x0c20cc56	_kmLoadTexturePart	sdk-r9 ninja:kmtex_kamui_lib_.obj.elf
+0x0c20ccc6	_kmLoadRectangleTexturePart	sdk-r9 ninja:kmtex_kamui_lib_.obj.elf
+0x0c20cd92	_kmLoadYUVTexture	sdk-r9 ninja:kmtex_kamui_lib_.obj.elf
+0x0c20cefe	_kmLoadVQCodebook	sdk-r9 ninja:kmtex_kamui_lib_.obj.elf
+0x0c20cf88	_kmFreeTexture	sdk-r9 ninja:kmtex_kamui_lib_.obj.elf
+0x0c20cfe0	_kmGetFreeTextureMem	sdk-r9 ninja:kmtex_kamui_lib_.obj.elf
+0x0c20d018	_kmReLoadMipmap	sdk-r9 ninja:kmtex_kamui_lib_.obj.elf
+0x0c20d082	_kmGetTexture	sdk-r9 ninja:kmtex_kamui_lib_.obj.elf
+0x0c20d114	_kmGarbageCollectTexture	sdk-r9 ninja:kmtex_kamui_lib_.obj.elf
+0x0c20dd80	_kmuCreateTwiddledTexture	sdk-r9 ninja:kmutil_kmutil_lib_.obj.elf
+0x0c20de80	_kmuConvertFBtoBMP	sdk-r9 km2util:kmuConvertFBtoBMP_kmutil_lib_.obj.elf
+0x0c20df72	_kmuSetTarget	sdk-r9 ninja:kmutil_kmutil_lib_.obj.elf
+0x0c20df7a	_kmuGeneratePassTable	sdk-r9 ninja:kmutil_kmutil_lib_.obj.elf
+0x0c20e01e	_kmuCheckPassTable	sdk-r9 ninja:kmutil_kmutil_lib_.obj.elf
+0x0c20e608	_kmuiChkSpriteSetting	sdk-r9 km2util:kmuContextsubs_kmutil_lib_.obj.elf (function)
+0x0c20e664	_kmuiChkBlendingModeSetting	sdk-r9 km2util:kmuContextsubs_kmutil_lib_.obj.elf (function)
+0x0c20e6c0	_kmuiChkModifierSetting	sdk-r9 km2util:kmuContextsubs_kmutil_lib_.obj.elf (function)
+0x0c20e9ae	_kmutex_DitherMap	sdk-r9 km2util:kmuTexsubs_kmutil_lib_.obj.elf (function)
+0x0c20f340	_kmiConvertUVnum	sdk-r9 ninja:kmvertex_kamui_lib_.obj.elf
+0x0c20f3e0	_kmiCreateGlobalParameter	sdk-r9 ninja:kmvertex_kamui_lib_.obj.elf
+0x0c20f640	_kmProcessVertexRenderState	sdk-r9 ninja:kmvertex_kamui_lib_.obj.elf
+0x0c20fe00	_kmSetVertexRenderState	sdk-r9 ninja:kmvertex_kamui_lib_.obj.elf
+0x0c2100e0	_kmSetModifierRenderState	sdk-r9 ninja:kmvertex_kamui_lib_.obj.elf
+0x0c210354	_kmSetStripLength	sdk-r9 ninja:kmvertex_kamui_lib_.obj.elf
+0x0c21035c	_kmSetCheapShadowMode	sdk-r9 ninja:kmvertex_kamui_lib_.obj.elf
+0x0c2103bc	_kmiPutGlobalParam	sdk-r9 ninja:kmvertex_kamui_lib_.obj.elf
+0x0c2103f6	_kmChangeContextColorType	sdk-r9 ninja:kmvertex_kamui_lib_.obj.elf
+0x0c21040e	_kmChangeContextDepthMode	sdk-r9 ninja:kmvertex_kamui_lib_.obj.elf
+0x0c21042c	_kmChangeContextCullingMode	sdk-r9 ninja:kmvertex_kamui_lib_.obj.elf
+0x0c21044a	_kmChangeContextZWriteDisable	sdk-r9 ninja:kmvertex_kamui_lib_.obj.elf
+0x0c2104c0	_kmChangeContextSRCBlendMode	sdk-r9 ninja:kmvertex_kamui_lib_.obj.elf
+0x0c2105e0	_kmChangeContextDSTBlendMode	sdk-r9 ninja:kmvertex_kamui_lib_.obj.elf
+0x0c2106ae	_kmChangeContextFogMode	sdk-r9 ninja:kmvertex_kamui_lib_.obj.elf
+0x0c210720	_kmChangeContextFlipUV	sdk-r9 ninja:kmvertex_kamui_lib_.obj.elf
+0x0c21073e	_kmChangeContextClampUV	sdk-r9 ninja:kmvertex_kamui_lib_.obj.elf
+0x0c21075c	_kmChangeContextFilterMode	sdk-r9 ninja:kmvertex_kamui_lib_.obj.elf
+0x0c21079a	_kmChangeContextSuperSample	sdk-r9 ninja:kmvertex_kamui_lib_.obj.elf
+0x0c2107f2	_kmChangeContextTextureShadingMode	sdk-r9 ninja:kmvertex_kamui_lib_.obj.elf
+0x0c210812	_kmChangeContextColorClamp	sdk-r9 ninja:kmvertex_kamui_lib_.obj.elf
+0x0c210860	_kmChangeContextPaletteBank	sdk-r9 ninja:kmvertex_kamui_lib_.obj.elf
+0x0c210898	_kmChangeContextStripLength	sdk-r9 ninja:kmvertex_kamui_lib_.obj.elf
+0x0c2108b6	_kmChangeContextUserClipMode	sdk-r9 ninja:kmvertex_kamui_lib_.obj.elf
+0x0c210920	_kmiGetDstVertexBuffer	sdk-r9 ninja:kmvtxbuf_kamui_lib_.obj.elf
+0x0c21092e	_kmCreateVertexBuffer	sdk-r9 ninja:kmvtxbuf_kamui_lib_.obj.elf
+0x0c210cc0	_kmiFlipVertexBuffer	sdk-r9 ninja:kmvtxbuf_kamui_lib_.obj.elf
+0x0c210d80	_kmFlushVertexBuffer	sdk-r9 ninja:kmvtxbuf_kamui_lib_.obj.elf
+0x0c210dfc	_kmQueryFinishFlushVertexBuffer	sdk-r9 ninja:kmvtxbuf_kamui_lib_.obj.elf
+0x0c210e40	_kmCreateTABuffer	sdk-r9 ninja:kmvtxbuf_kamui_lib_.obj.elf
+0x0c210fd2	_kmDiscardVertexBuffer	sdk-r9 ninja:kmvtxbuf_kamui_lib_.obj.elf
+0x0c211040	_kmChangeLatencyModel	sdk-r9 ninja:kmvtxbuf_kamui_lib_.obj.elf
+0x0c2110b2	_kmGetCurrentVertexOffset	sdk-r9 ninja:kmvtxbuf_kamui_lib_.obj.elf
+0x0c2110d0	_kmChangeVertexOffset	sdk-r9 ninja:kmvtxbuf_kamui_lib_.obj.elf
+0x0c2110e8	_kmChangeVertexPCW	sdk-r9 ninja:kmvtxbuf_kamui_lib_.obj.elf
+0x0c211120	_kmSetSystemConfiguration	sdk-r9 ninja:kmvtxbuf_kamui_lib_.obj.elf
+0x0c211730	_kmiChkActiveListType	sdk-r9 ninja:kmvtxbuf_kamui_lib_.obj.elf
+0x0c211876	_kmiGetPackOBPParam	sdk-r9 ninja:kmvtxbuf_kamui_lib_.obj.elf
+0x0c211a20	_kmiCopyDummyGlobalData	sdk-r9 ninja:kmvtxbuf_kamui_lib_.obj.elf
+0x0c211ba4	_kmiGetNativeRegOBPSize	sdk-r9 ninja:kmvtxbuf_kamui_lib_.obj.elf
+0x0c211c98	_kmiGetVertexBasePointer	sdk-r9 ninja:kmvtxbuf_kamui_lib_.obj.elf
+0x0c211f40	_kmiAllocSysConfig	sdk-r9 ninja:kmvtxbuf_kamui_lib_.obj.elf
+0x0c2120c0	_kmiAddSysConfigFlag	sdk-r9 ninja:kmvtxbuf_kamui_lib_.obj.elf
+0x0c212140	_kmiSetSysConfigFlag	sdk-r9 ninja:kmvtxbuf_kamui_lib_.obj.elf
+0x0c212148	_kmiGetSysConfigFlag	sdk-r9 ninja:kmvtxbuf_kamui_lib_.obj.elf
+0x0c21214e	_kmiDiscardRenderPipeline	sdk-r9 ninja:kmvtxbuf_kamui_lib_.obj.elf
+0x0c212220	_kmStartVertexStrip	sdk-r9 ninja:kmvtxlst_kamui_lib_.obj.elf
+0x0c212284	_kmSetVertex	sdk-r9 ninja:kmvtxlst_kamui_lib_.obj.elf
+0x0c2122ea	_kmSetUserClipping	sdk-r9 ninja:kmvtxlst_kamui_lib_.obj.elf
+0x0c2124aa	_njSwapCNK	sdk-r9 ninja:njBinary_.obj.elf (function)
+0x0c2124d0	_njReadBinary	sdk-r9 ninja:njBinary_.obj.elf (function)
+0x0c212740	_njCalcPoint	sdk-r9 ninja:njCalcPoint_.obj.elf
+0x0c21279c	_njCalcVector	sdk-r9 ninja:njCalcVector_.obj.elf
+0x0c212808	_njCheckBBox	sdk-r9 ninja:njCheckBBox_.obj.elf
+0x0c212898	__CalcTriArea	sdk-r9 ninja:njCheckOverlappedRect_.obj.elf (function)
+0x0c213e2c	_njClearMatrix	sdk-r9 ninja:njClearMatrix_.obj.elf
+0x0c213ee4	_njClipZ	sdk-r9 ninja:njClipZ_.obj.elf
+0x0c21423c	_njCnkEasyMultiPolygon	sdk-r9 ninja:njCnkEasyMultiPolygon_.obj.elf
+0x0c214358	_njCnkEasyMultiPolygonClip	sdk-r9 ninja:njCnkEasyMultiPolygonClip_.obj.elf
+0x0c214554	_njCnkEasyMultiPolygonNearClip	sdk-r9 ninja:njCnkEasyMultiPolygonNearClip_.obj.elf
+0x0c21496c	_njCnkEasyMultiTexture	sdk-r9 ninja:njCnkEasyMultiTexture_.obj.elf
+0x0c214aec	_njCnkEasyMultiTextureClip	sdk-r9 ninja:njCnkEasyMultiTextureClip_.obj.elf
+0x0c214d6c	_njCnkEasyMultiTextureNearClip	sdk-r9 ninja:njCnkEasyMultiTextureNearClip_.obj.elf
+0x0c215c48	_njCnkEasyPolygonClip	sdk-r9 ninja:njCnkEasyPolygonClip_.obj.elf
+0x0c215e10	_njCnkEasyPolygonNearClip	sdk-r9 ninja:njCnkEasyPolygonClip_.obj.elf
+0x0c2162bc	_njCnkEasyTexture	sdk-r9 ninja:njCnkEasyTexture_.obj.elf
+0x0c2163d4	_njCnkEasyTextureBump	sdk-r9 ninja:njCnkEasyTextureBump_.obj.elf
+0x0c2166e8	_njCnkEasyTextureBumpClip	sdk-r9 ninja:njCnkEasyTextureBumpClip_.obj.elf
+0x0c216b84	_njCnkEasyTextureBumpNearClip	sdk-r9 ninja:njCnkEasyTextureBumpClip_.obj.elf
+0x0c216ed0	_njCnkEasyTextureClip	sdk-r9 ninja:njCnkEasyTextureClip_.obj.elf
+0x0c2170f4	_njCnkEasyTextureNearClip	sdk-r9 ninja:njCnkEasyTextureClip_.obj.elf
+0x0c217618	_njCnkEasyVertexSHV	sdk-r9 ninja:njCnkEasyVertexSHV_.obj.elf
+0x0c21768c	_njCnkEasyVertexSHVN	sdk-r9 ninja:njCnkEasyVertexSHVN_.obj.elf
+0x0c217744	_njCnkEasyVertexV	sdk-r9 ninja:njCnkEasyVertexV_.obj.elf
+0x0c2177b8	_njCnkEasyVertexV1	sdk-r9 ninja:njCnkEasyVertexV1_.obj.elf
+0x0c21782c	_njCnkEasyVertexVD8	sdk-r9 ninja:njCnkEasyVertexVD8_.obj.elf
+0x0c217924	_njCnkEasyVertexVN	sdk-r9 ninja:njCnkEasyVertexVN_.obj.elf
+0x0c2179e4	_njCnkEasyVertexVN1	sdk-r9 ninja:njCnkEasyVertexVN1_.obj.elf
+0x0c217aa4	_njCnkEasyVertexVND8	sdk-r9 ninja:njCnkEasyVertexVND8_.obj.elf
+0x0c217c20	_njCnkEasyVertexVNX	sdk-r9 ninja:njCnkEasyVertexVNX_.obj.elf
+0x0c217d1c	_njCnkEasyVertexVNX1	sdk-r9 ninja:njCnkEasyVertexVNX1_.obj.elf
+0x0c217e18	_njCnkModelClip	sdk-r9 ninja:njCnkModelClip_.obj.elf
+0x0c217ebc	_njCnkSetEasyLight	sdk-r9 ninja:njCnkModelE_.obj.elf (function)
+0x0c217f12	_njCnkEasyPlist	sdk-r9 ninja:njCnkModelE_.obj.elf (function)
+0x0c21869c	__njCnkEasyDrawModel	sdk-r9 ninja:njCnkModelE_.obj.elf (function)
+0x0c2186f8	__njCnkEasyDrawObject	sdk-r9 ninja:njCnkModelE_.obj.elf (function)
+0x0c218e00	__njCnkEasyMultiDrawModel	sdk-r9 ninja:njCnkModelEM_.obj.elf (function)
+0x0c219038	_njCnkSetSimpleLight	sdk-r9 ninja:njCnkModelS_.obj.elf (function)
+0x0c21908e	_njCnkSimplePlist	sdk-r9 ninja:njCnkModelS_.obj.elf (function)
+0x0c219954	__njCnkSimpleDrawModel	sdk-r9 ninja:njCnkModelS_.obj.elf (function)
+0x0c2199aa	__njCnkSimpleDrawObject	sdk-r9 ninja:njCnkModelS_.obj.elf (function)
+0x0c21a678	__njCnkSimpleMultiDrawModel	sdk-r9 ninja:njCnkModelSM_.obj.elf (function)
+0x0c21aa10	_njCnkEasyMultiDrawMotion	sdk-r9 ninja:njCnkMotionEM_.obj.elf
+0x0c21ab6a	_njCnkEasyMultiDrawShapeMotion	sdk-r9 ninja:njCnkMotionEM_.obj.elf
+0x0c21ada6	_njCnkSimpleMultiDrawMotion	sdk-r9 ninja:njCnkMotionEM_.obj.elf
+0x0c21af26	_njCnkSimpleMultiDrawShapeMotion	sdk-r9 ninja:njCnkMotionEM_.obj.elf
+0x0c21b162	_njCnkEasyMultiDrawMotionOld	sdk-r9 ninja:njCnkMotionEM_.obj.elf
+0x0c21b2e2	_njCnkEasyMultiDrawShapeMotionOld	sdk-r9 ninja:njCnkMotionEM_.obj.elf
+0x0c21b51e	_njCnkSimpleMultiDrawMotionOld	sdk-r9 ninja:njCnkMotionEM_.obj.elf
+0x0c21b69e	_njCnkSimpleMultiDrawShapeMotionOld	sdk-r9 ninja:njCnkMotionEM_.obj.elf
+0x0c21ba62	_njCnkSimpleDrawMotion	sdk-r9 ninja:njCnkMotionS_.obj.elf
+0x0c21bbb0	_njCnkSimpleDrawShapeMotion	sdk-r9 ninja:njCnkMotionS_.obj.elf
+0x0c21bdce	_njCnkSimpleDrawMotionOld	sdk-r9 ninja:njCnkMotionS_.obj.elf
+0x0c21bf3a	_njCnkSimpleDrawShapeMotionOld	sdk-r9 ninja:njCnkMotionS_.obj.elf
+0x0c21c1b0	_njCnkLinearMotionQ	sdk-r9 ninja:njCnkMotSrc_.obj.elf (function)
+0x0c21c2ea	_njCnkLinearMotionF	sdk-r9 ninja:njCnkMotSrc_.obj.elf (function)
+0x0c21c398	_njCnkLinearMotionA	sdk-r9 ninja:njCnkMotSrc_.obj.elf (function)
+0x0c21c47c	_njCnkOverhauserMotionF	sdk-r9 ninja:njCnkMotSrc_.obj.elf (function)
+0x0c21c5ca	_njCnkOverhauserMotionA	sdk-r9 ninja:njCnkMotSrc_.obj.elf (function)
+0x0c21ce02	_njCnkMotionIntTranslate	sdk-r9 ninja:njCnkMotSrc_.obj.elf (function)
+0x0c21ce92	_njCnkMotionIntScale	sdk-r9 ninja:njCnkMotSrc_.obj.elf (function)
+0x0c21cf22	_njCnkMotionIntRotateXYZ	sdk-r9 ninja:njCnkMotSrc_.obj.elf (function)
+0x0c21d146	_njCnkMotionData0	sdk-r9 ninja:njCnkMotSrc_.obj.elf (function)
+0x0c21d29c	_njCnkLinearMotionAOld	sdk-r9 ninja:njCnkMotSrc_.obj.elf (function)
+0x0c21d7d4	_njCnkSetMaterial	sdk-r9 ninja:njCnkSetMaterial_.obj.elf
+0x0c22123c	_njCnkGetSplineKFdata	sdk-r9 ninja:njCnkShapeSrc_.obj.elf
+0x0c221300	_njCnkGetLinearKFdata	sdk-r9 ninja:njCnkShapeSrc_.obj.elf
+0x0c22138a	_njCnkGetLinearKFdataU	sdk-r9 ninja:njCnkShapeSrc_.obj.elf
+0x0c221414	_njCnkInterpolatesColor	sdk-r9 ninja:njCnkShapeSrc_.obj.elf
+0x0c22158a	_njCnkInterpolatesF3	sdk-r9 ninja:njCnkShapeSrc_.obj.elf
+0x0c2215b4	_njCnkInterpolatesNormal	sdk-r9 ninja:njCnkShapeSrc_.obj.elf
+0x0c221622	_njCnkInterpolatesSF3	sdk-r9 ninja:njCnkShapeSrc_.obj.elf
+0x0c2216b8	_njCnkShapeData0	sdk-r9 ninja:njCnkShapeSrc_.obj.elf
+0x0c2216d6	_njCnkShapeData1	sdk-r9 ninja:njCnkShapeSrc_.obj.elf
+0x0c221700	_njCnkShapeData2	sdk-r9 ninja:njCnkShapeSrc_.obj.elf
+0x0c22172a	_njCnkShapeData3	sdk-r9 ninja:njCnkShapeSrc_.obj.elf
+0x0c221a8c	_njCnkSimpleMultiPolygon	sdk-r9 ninja:njCnkSimpleMultiPolygon_.obj.elf
+0x0c221c68	_njCnkSimpleMultiPolygonClip	sdk-r9 ninja:njCnkSimpleMultiPolygonClip_.obj.elf
+0x0c221fbc	_njCnkSimpleMultiPolygonDiffEnv	sdk-r9 ninja:njCnkSimpleMultiPolygonDiffEnv_.obj.elf
+0x0c22233c	_njCnkSimpleMultiPolygonDiffEnvClip	sdk-r9 ninja:njCnkSimpleMultiPolygonDiffEnvClip_.obj.elf
+0x0c222ab4	__njCnkSimpleMultiPolygonEnv	sdk-r9 ninja:njCnkSimpleMultiPolygonEnv_.obj.elf (function)
+0x0c222cec	_njCnkSimpleMultiPolygonEnvClip	sdk-r9 ninja:njCnkSimpleMultiPolygonEnvClip_.obj.elf
+0x0c2230f0	_njCnkSimpleMultiPolygonNearClip	sdk-r9 ninja:njCnkSimpleMultiPolygonNearClip_.obj.elf
+0x0c2234a4	_njCnkSimpleMultiTexture	sdk-r9 ninja:njCnkSimpleMultiTexture_.obj.elf
+0x0c223708	_njCnkSimpleMultiTextureClip	sdk-r9 ninja:njCnkSimpleMultiTextureClip_.obj.elf
+0x0c223b34	_njCnkSimpleMultiTextureDiff	sdk-r9 ninja:njCnkSimpleMultiTextureDiff_.obj.elf
+0x0c223eb8	_njCnkSimpleMultiTextureDiffClip	sdk-r9 ninja:njCnkSimpleMultiTextureDiffClip_.obj.elf
+0x0c224330	_njCnkSimpleMultiTextureDiffEnv	sdk-r9 ninja:njCnkSimpleMultiTextureDiffEnv_.obj.elf
+0x0c2246a0	_njCnkSimpleMultiTextureDiffEnvClip	sdk-r9 ninja:njCnkSimpleMultiTextureDiffEnvClip_.obj.elf
+0x0c224b00	_njCnkSimpleMultiTextureDiffEnvNearClip	sdk-r9 ninja:njCnkSimpleMultiTextureDiffEnvNearClip_.obj.elf
+0x0c225098	_njCnkSimpleMultiTextureDiffNearClip	sdk-r9 ninja:njCnkSimpleMultiTextureDiffNearClip_.obj.elf
+0x0c2255e8	_njCnkSimpleMultiTextureEnv	sdk-r9 ninja:njCnkSimpleMultiTextureEnv_.obj.elf
+0x0c225918	__njCnkSimpleMultiTextureEnv	sdk-r9 ninja:njCnkSimpleMultiTextureEnv_.obj.elf
+0x0c225b54	_njCnkSimpleMultiTextureEnvClip	sdk-r9 ninja:njCnkSimpleMultiTextureEnvClip_.obj.elf
+0x0c225f68	_njCnkSimpleMultiTextureEnvNearClip	sdk-r9 ninja:njCnkSimpleMultiTextureEnvNearClip_.obj.elf
+0x0c226474	_njCnkSimpleMultiTextureNearClip	sdk-r9 ninja:njCnkSimpleMultiTextureNearClip_.obj.elf
+0x0c227348	_njCnkSimplePolygon	sdk-r9 ninja:njCnkSimplePolygon_.obj.elf
+0x0c2274f8	_njCnkSimplePolygonClip	sdk-r9 ninja:njCnkSimplePolygonClip_.obj.elf
+0x0c22770c	_njCnkSimplePolygonD8	sdk-r9 ninja:njCnkSimplePolygonD8_.obj.elf
+0x0c22789c	_njCnkSimplePolygonD8Clip	sdk-r9 ninja:njCnkSimplePolygonD8Clip_.obj.elf
+0x0c227ac8	_njCnkSimplePolygonD8Db	sdk-r9 ninja:njCnkSimplePolygonD8Db_.obj.elf
+0x0c227bc4	_njCnkSimplePolygonD8DbClip	sdk-r9 ninja:njCnkSimplePolygonD8DbClip_.obj.elf
+0x0c227d94	_njCnkSimplePolygonD8DbNearClip	sdk-r9 ninja:njCnkSimplePolygonD8DbNearClip_.obj.elf
+0x0c2281ac	_njCnkSimplePolygonD8Env	sdk-r9 ninja:njCnkSimplePolygonD8Env_.obj.elf
+0x0c2283cc	_njCnkSimplePolygonD8EnvClip	sdk-r9 ninja:njCnkSimplePolygonD8EnvClip_.obj.elf
+0x0c228688	_njCnkSimplePolygonD8EnvDb	sdk-r9 ninja:njCnkSimplePolygonD8EnvDb_.obj.elf
+0x0c2287f8	_njCnkSimplePolygonD8EnvDbClip	sdk-r9 ninja:njCnkSimplePolygonD8EnvDbClip_.obj.elf
+0x0c228a5c	_njCnkSimplePolygonD8NearClip	sdk-r9 ninja:njCnkSimplePolygonD8NearClip_.obj.elf
+0x0c228ec4	_njCnkSimplePolygonDb	sdk-r9 ninja:njCnkSimplePolygonDb_.obj.elf
+0x0c229150	_njCnkSimplePolygonDbClip	sdk-r9 ninja:njCnkSimplePolygonDbClip_.obj.elf
+0x0c2294a4	_njCnkSimplePolygonDbNearClip	sdk-r9 ninja:njCnkSimplePolygonDbNearClip_.obj.elf
+0x0c229818	_njCnkSimplePolygonEnv	sdk-r9 ninja:njCnkSimplePolygonEnv_.obj.elf
+0x0c229a7c	__njCnkSimplePolygonEnv	sdk-r9 ninja:njCnkSimplePolygonEnv_.obj.elf
+0x0c229c68	_njCnkSimplePolygonEnvClip	sdk-r9 ninja:njCnkSimplePolygonEnvClip_.obj.elf
+0x0c229f74	__njCnkSimplePolygonEnvClip	sdk-r9 ninja:njCnkSimplePolygonEnvClip_.obj.elf
+0x0c22a1e0	_njCnkSimplePolygonEnvDb	sdk-r9 ninja:njCnkSimplePolygonEnvDb_.obj.elf
+0x0c22a564	__njCnkSimplePolygonEnvDb	sdk-r9 ninja:njCnkSimplePolygonEnvDb_.obj.elf
+0x0c22a828	_njCnkSimplePolygonEnvDbClip	sdk-r9 ninja:njCnkSimplePolygonEnvDbClip_.obj.elf (function)
+0x0c22b26c	_njCnkSimplePolygonNearClip	sdk-r9 ninja:njCnkSimplePolygonNearClip_.obj.elf
+0x0c22b5b0	_njCnkSimpleTexture	sdk-r9 ninja:njCnkSimpleTexture_.obj.elf
+0x0c22b7a8	_njCnkSimpleTextureBump	sdk-r9 ninja:njCnkSimpleTextureBump_.obj.elf
+0x0c22bb70	_njCnkSimpleTextureBumpClip	sdk-r9 ninja:njCnkSimpleTextureBumpClip_.obj.elf
+0x0c22c058	_njCnkSimpleTextureBumpNearClip	sdk-r9 ninja:njCnkSimpleTextureBumpClip_.obj.elf
+0x0c22c3f4	_njCnkSimpleTextureClip	sdk-r9 ninja:njCnkSimpleTextureClip_.obj.elf
+0x0c22c678	_njCnkSimpleTextureD8	sdk-r9 ninja:njCnkSimpleTextureD8_.obj.elf
+0x0c22c838	_njCnkSimpleTextureD8Clip	sdk-r9 ninja:njCnkSimpleTextureD8Clip_.obj.elf
+0x0c22cb20	_njCnkSimpleTextureD8Db	sdk-r9 ninja:njCnkSimpleTextureD8Db_.obj.elf
+0x0c22cc6c	_njCnkSimpleTextureD8DbClip	sdk-r9 ninja:njCnkSimpleTextureD8DbClip_.obj.elf
+0x0c22cef0	_njCnkSimpleTextureD8DbNearClip	sdk-r9 ninja:njCnkSimpleTextureD8DbNearClip_.obj.elf
+0x0c22d534	_njCnkSimpleTextureD8Env	sdk-r9 ninja:njCnkSimpleTextureD8Env_.obj.elf
+0x0c22d770	__njCnkSimpleTextureD8Env	sdk-r9 ninja:njCnkSimpleTextureD8Env_.obj.elf
+0x0c22d944	_njCnkSimpleTextureD8EnvClip	sdk-r9 ninja:njCnkSimpleTextureD8EnvClip_.obj.elf
+0x0c22dc10	_njCnkSimpleTextureD8EnvDb	sdk-r9 ninja:njCnkSimpleTextureD8EnvDb_.obj.elf
+0x0c22dd84	_njCnkSimpleTextureD8EnvDbClip	sdk-r9 ninja:njCnkSimpleTextureD8EnvDbClip_.obj.elf
+0x0c22dff8	_njCnkSimpleTextureD8EnvDbNearClip	sdk-r9 ninja:njCnkSimpleTextureD8EnvDbNearClip_.obj.elf
+0x0c22e684	_njCnkSimpleTextureD8EnvNearClip	sdk-r9 ninja:njCnkSimpleTextureD8EnvNearClip_.obj.elf
+0x0c22ed60	_njCnkSimpleTextureD8NearClip	sdk-r9 ninja:njCnkSimpleTextureD8NearClip_.obj.elf
+0x0c22f3f0	_njCnkSimpleTextureDb	sdk-r9 ninja:njCnkSimpleTextureDb_.obj.elf
+0x0c22f6c0	_njCnkSimpleTextureDbClip	sdk-r9 ninja:njCnkSimpleTextureDbClip_.obj.elf
+0x0c22fa7c	_njCnkSimpleTextureDbNearClip	sdk-r9 ninja:njCnkSimpleTextureDbNearClip_.obj.elf
+0x0c22ff20	_njCnkSimpleTextureEnv	sdk-r9 ninja:njCnkSimpleTextureEnv_.obj.elf
+0x0c23018c	__njCnkSimpleTextureEnv	sdk-r9 ninja:njCnkSimpleTextureEnv_.obj.elf
+0x0c230384	_njCnkSimpleTextureEnvClip	sdk-r9 ninja:njCnkSimpleTextureEnvClip_.obj.elf
+0x0c2306a0	__njCnkSimpleTextureEnvClip	sdk-r9 ninja:njCnkSimpleTextureEnvClip_.obj.elf
+0x0c230910	_njCnkSimpleTextureEnvDb	sdk-r9 ninja:njCnkSimpleTextureEnvDb_.obj.elf
+0x0c230ca4	__njCnkSimpleTextureEnvDb	sdk-r9 ninja:njCnkSimpleTextureEnvDb_.obj.elf
+0x0c230f70	_njCnkSimpleTextureEnvDbClip	sdk-r9 ninja:njCnkSimpleTextureEnvDbClip_.obj.elf
+0x0c231624	__njCnkSimpleTextureEnvDbClip	sdk-r9 ninja:njCnkSimpleTextureEnvDbClip_.obj.elf
+0x0c2319cc	_njCnkSimpleTextureEnvDbNearClip	sdk-r9 ninja:njCnkSimpleTextureEnvDbNearClip_.obj.elf
+0x0c231eac	_njCnkSimpleTextureEnvNearClip	sdk-r9 ninja:njCnkSimpleTextureEnvNearClip_.obj.elf
+0x0c23231c	_njCnkSimpleTextureNearClip	sdk-r9 ninja:njCnkSimpleTextureNearClip_.obj.elf
+0x0c232748	_njCnkSimpleVertexSHV	sdk-r9 ninja:njCnkSimpleVertexSHV_.obj.elf
+0x0c2327b4	_njCnkSimpleVertexSHVN	sdk-r9 ninja:njCnkSimpleVertexSHVN_.obj.elf
+0x0c232854	_njCnkSimpleVertexV	sdk-r9 ninja:njCnkSimpleVertexV_.obj.elf
+0x0c2328c0	_njCnkSimpleVertexV1	sdk-r9 ninja:njCnkSimpleVertexV1_.obj.elf
+0x0c23292c	_njCnkSimpleVertexVD8	sdk-r9 ninja:njCnkSimpleVertexVD8_.obj.elf
+0x0c232a30	_njCnkSimpleVertexVN	sdk-r9 ninja:njCnkSimpleVertexVN_.obj.elf
+0x0c232ad4	_njCnkSimpleVertexVN1	sdk-r9 ninja:njCnkSimpleVertexVN1_.obj.elf
+0x0c232b7c	_njCnkSimpleVertexVND8	sdk-r9 ninja:njCnkSimpleVertexVND8_.obj.elf
+0x0c232c10	_njCnkSimpleVertexVNI	sdk-r9 ninja:njCnkSimpleVertexVNI_.obj.elf
+0x0c232cd0	_njCnkSimpleVertexVNNF	sdk-r9 ninja:njCnkSimpleVertexVNNF_.obj.elf
+0x0c232e10	_njCnkSimpleVertexVNS4	sdk-r9 ninja:njCnkSimpleVertexVNS4_.obj.elf
+0x0c232f10	_njCnkSimpleVertexVNS5	sdk-r9 ninja:njCnkSimpleVertexVNS5_.obj.elf
+0x0c232ff0	_njCnkSimpleVertexVNX	sdk-r9 ninja:njCnkSimpleVertexVNX_.obj.elf
+0x0c2330d4	_njCnkSimpleVertexVNX1	sdk-r9 ninja:njCnkSimpleVertexVNX1_.obj.elf
+0x0c2331b8	_njCnkSimpleVertexVNXD8	sdk-r9 ninja:njCnkSimpleVertexVNXD8_.obj.elf
+0x0c23329c	_njCnkSimpleVertexVS4	sdk-r9 ninja:njCnkSimpleVertexVS4_.obj.elf
+0x0c233364	_njCnkSimpleVertexVS5	sdk-r9 ninja:njCnkSimpleVertexVS5_.obj.elf
+0x0c23340c	_njCollisionCheckBB	sdk-r9 ninja:njCollisionCheckBB_.obj.elf
+0x0c233d14	_njCollisionCheckSS	sdk-r9 ninja:njCollisionCheckSS_.obj.elf
+0x0c233d6c	_njInit3D	sdk-r9 ninja:njControl_.obj.elf
+0x0c233d9c	_njControl3D	sdk-r9 ninja:njControl_.obj.elf
+0x0c233da2	_njSetConstantAttr	sdk-r9 ninja:njControl_.obj.elf
+0x0c233dac	_njSetConstantMaterial	sdk-r9 ninja:njControl_.obj.elf
+0x0c233dc6	_njSetDepthQueue	sdk-r9 ninja:njControl_.obj.elf
+0x0c233e70	_njDCalcPoint3DT2	sdk-r9 ninja:njDCalcPoint3D2_.obj.elf
+0x0c233f1c	_njDCalcPoint3DP2	sdk-r9 ninja:njDCalcPoint3D2_.obj.elf
+0x0c234a68	_njDistanceP2PL	sdk-r9 ninja:njDistanceP2PL_.obj.elf
+0x0c234b10	_njDrawPolygon	sdk-r9 ninja:njDraw_.obj.elf
+0x0c234bc0	_njDrawTexture	sdk-r9 ninja:njDraw_.obj.elf
+0x0c234c94	_njDrawTextureMemList	sdk-r9 ninja:njDraw_.obj.elf
+0x0c234d68	_njDrawLine3D	sdk-r9 ninja:njDrawLine3D_.obj.elf
+0x0c234fd0	_njDrawPoint3D	sdk-r9 ninja:njDrawPoint3D_.obj.elf
+0x0c235b6c	_njDrawPolygon2D	sdk-r9 ninja:njDrawPolygon2D_.obj.elf
+0x0c235bfc	_njDrawPolygon3D	sdk-r9 ninja:njDrawPolygon3D_.obj.elf
+0x0c235d8c	_njDCalcPoint3DT	sdk-r9 ninja:njDrawPolygon3D_.obj.elf
+0x0c235e1c	_njDCalcPoint3DP	sdk-r9 ninja:njDrawPolygon3D_.obj.elf
+0x0c235e84	_njExecuteFade	sdk-r9 ninja:njExecuteFade_.obj.elf
+0x0c235f44	_njForwardViewRelative	sdk-r9 ninja:njForwardViewRelative_.obj.elf
+0x0c2360b0	_njGetBoxMinMax	sdk-r9 ninja:njGetBoxMinMax_.obj.elf
+0x0c23617c	_njGetMatrix	sdk-r9 ninja:njGetMatrix_.obj.elf
+0x0c2361a8	_njGetPlaneNormal2	sdk-r9 ninja:njGetPlaneNormal2_.obj.elf
+0x0c23620c	_njGetSphereMinMax	sdk-r9 ninja:njGetSphereMinMax_.obj.elf
+0x0c236250	_njInitCacheTextureBuffer	sdk-r9 ninja:njInitCacheTexture_.obj.elf
+0x0c236278	_njCacheTextureMalloc	sdk-r9 ninja:njInitCacheTexture_.obj.elf
+0x0c2362de	_njCacheTextureFree	sdk-r9 ninja:njInitCacheTexture_.obj.elf
+0x0c23633c	_njInitMatrix	sdk-r9 ninja:njInitMatrix_.obj.elf
+0x0c2363e8	_njInitView	sdk-r9 ninja:njInitView_.obj.elf
+0x0c237630	_njSetLightMaterials	sdk-r9 ninja:njLight_.obj.elf
+0x0c2376c4	_njCalcLightMatrices	sdk-r9 ninja:njLight_.obj.elf
+0x0c237760	_njResetQueue	sdk-r9 ninja:njLight_.obj.elf
+0x0c237768	_njSetLightSystem	sdk-r9 ninja:njLight_.obj.elf
+0x0c237770	_njLightSystemInit	sdk-r9 ninja:njLightSystemInit_.obj.elf
+0x0c2377e4	_njLoadCacheTexture	sdk-r9 ninja:njLoadCacheTexture_.obj.elf
+0x0c238f02	_njCalcPvmStatusSize	sdk-r9 ninja:njLoadTexturePvmFile_.obj.elf (function)
+0x0c239150	_njSearchEntryCount	sdk-r9 ninja:njLoadTexturePvmFile_.obj.elf (function)
+0x0c239170	_njSetPvmTextureList	sdk-r9 ninja:njLoadTexturePvmFile_.obj.elf (function)
+0x0c23a8a4	_njLookAtView	sdk-r9 ninja:njLookAtView_.obj.elf
+0x0c23a948	_njLightPower	sdk-r9 ninja:njltsrcs_.obj.elf
+0x0c23a97c	_njLightSqrt	sdk-r9 ninja:njltsrcs_.obj.elf
+0x0c23bae2	_njCalculateLightsRGB	sdk-r9 ninja:njltsrcs_.obj.elf
+0x0c23bbac	_njCalculateLightsRGBVertex	sdk-r9 ninja:njltsrcs_.obj.elf
+0x0c23bcc8	_njCalculateLightsRGBPacked	sdk-r9 ninja:njltsrcs_.obj.elf
+0x0c23be0c	_njCalculateLightsRGBPackedVertex	sdk-r9 ninja:njltsrcs_.obj.elf
+0x0c23bfee	_njSetLightQueue	sdk-r9 ninja:njltsrcs_.obj.elf
+0x0c23c2a0	_njGetLightDistance	sdk-r9 ninja:njltsrcs_.obj.elf
+0x0c23c4ba	_njCalcLightMaterials	sdk-r9 ninja:njltsrcs_.obj.elf
+0x0c23c5ec	_njCheckLightMaterials	sdk-r9 ninja:njltsrcs_.obj.elf
+0x0c23c70c	_njSetQueue	sdk-r9 ninja:njltsrcs_.obj.elf
+0x0c23c758	_njMemCopySQ	sdk-r9 ninja:njMem_.obj.elf
+0x0c23c7a4	_njMemCopy32	sdk-r9 ninja:njMem_.obj.elf
+0x0c23c7c8	_njMemCopy16	sdk-r9 ninja:njMem_.obj.elf
+0x0c23c7e0	_njMemCopy8	sdk-r9 ninja:njMem_.obj.elf
+0x0c23c7f4	_njMemCopy4	sdk-r9 ninja:njMem_.obj.elf
+0x0c23c804	_njMemCopy2	sdk-r9 ninja:njMem_.obj.elf
+0x0c23c814	_njMemCopy	sdk-r9 ninja:njMem_.obj.elf
+0x0c23c824	_njCalcModel_Loop1	sdk-r9 ninja:njModel_.obj.elf (function)
+0x0c23c940	_njCalcModel_Loop2	sdk-r9 ninja:njModel_.obj.elf (function)
+0x0c23ca50	_njCalcModel_Loop3	sdk-r9 ninja:njModel_.obj.elf (function)
+0x0c23cb50	_njCalcModel_Loop4	sdk-r9 ninja:njModel_.obj.elf (function)
+0x0c23cc40	_njCalcModel_Loop5	sdk-r9 ninja:njModel_.obj.elf (function)
+0x0c23cd0c	_njCalcModel_Loop6	sdk-r9 ninja:njModel_.obj.elf (function)
+0x0c23ce74	_njCalcModel_Loop7	sdk-r9 ninja:njModel_.obj.elf (function)
+0x0c23cfd0	_njCalcModel_Loop8	sdk-r9 ninja:njModel_.obj.elf (function)
+0x0c23d118	_njCalcModel_Loop9	sdk-r9 ninja:njModel_.obj.elf (function)
+0x0c23d254	_njCalcModel_LoopA	sdk-r9 ninja:njModel_.obj.elf (function)
+0x0c23d386	__njCalcModel	sdk-r9 ninja:njModel_.obj.elf (function)
+0x0c2540a0	_njSetCurrentMotion	sdk-r9 ninja:njMotInt_.obj.elf
+0x0c254142	_njMotionTransform	sdk-r9 ninja:njMotInt_.obj.elf
+0x0c254266	_njMotionTransformZXY	sdk-r9 ninja:njMotInt_.obj.elf
+0x0c2543e8	_njMotionTranslate	sdk-r9 ninja:njMotInt_.obj.elf
+0x0c25444e	_njMotionRotateXYZ	sdk-r9 ninja:njMotInt_.obj.elf
+0x0c2544c4	_njMotionRotateZXY	sdk-r9 ninja:njMotInt_.obj.elf
+0x0c254568	_njMotionScale	sdk-r9 ninja:njMotInt_.obj.elf
+0x0c2545ec	_njGetMotionTranslate	sdk-r9 ninja:njMotInt_.obj.elf
+0x0c254698	_njGetMotionRotate	sdk-r9 ninja:njMotInt_.obj.elf
+0x0c254780	_njGetMotionScale	sdk-r9 ninja:njMotInt_.obj.elf
+0x0c25484c	_njSetNextMotionNode	sdk-r9 ninja:njMotInt_.obj.elf
+0x0c254d1a	_njMotionIntTranslate	sdk-r9 ninja:njMotSrc_.obj.elf
+0x0c254db0	_njMotionIntScale	sdk-r9 ninja:njMotSrc_.obj.elf
+0x0c254e80	_njMotionIntRotateXYZ	sdk-r9 ninja:njMotSrc_.obj.elf
+0x0c254f1e	_njMotionIntRotateZXY	sdk-r9 ninja:njMotSrc_.obj.elf
+0x0c2559bc	_njMotionObjTranslate	sdk-r9 ninja:njMotSrc_.obj.elf
+0x0c2559da	_njMotionObjRotateXYZ	sdk-r9 ninja:njMotSrc_.obj.elf
+0x0c2559f4	_njMotionObjRotateZXY	sdk-r9 ninja:njMotSrc_.obj.elf
+0x0c255a0e	_njMotionObjScale	sdk-r9 ninja:njMotSrc_.obj.elf
+0x0c255bea	_njInitShape	sdk-r9 ninja:njMotSrc_.obj.elf
+0x0c255bf0	_njSetMotionCallback	sdk-r9 ninja:njMotSrc_.obj.elf
+0x0c255d6c	_njMultiMatrix	sdk-r9 ninja:njMultiMatrix_.obj.elf
+0x0c255f3c	_njMultiMatrix_old	sdk-r9 ninja:njMultiMatrix_.obj.elf
+0x0c255f40	_njOuterProduct	sdk-r9 ninja:njOuterProduct_.obj.elf
+0x0c255f88	_njSetPaletteBank	sdk-r9 ninja:njPalette_.obj.elf
+0x0c255f96	_njSetPaletteBankLN	sdk-r9 ninja:njPalette_.obj.elf
+0x0c255fdc	_njSetPaletteBankNum	sdk-r9 ninja:njPalette_.obj.elf
+0x0c255ff8	_njSetPaletteBankNumG	sdk-r9 ninja:njPalette_.obj.elf
+0x0c25603a	_njSetPaletteMode	sdk-r9 ninja:njPalette_.obj.elf
+0x0c256078	_njGetPaletteMode	sdk-r9 ninja:njPalette_.obj.elf
+0x0c2560b4	_njSetPaletteData	sdk-r9 ninja:njPalette_.obj.elf
+0x0c256114	_njGetPaletteData	sdk-r9 ninja:njPalette_.obj.elf
+0x0c256164	_njLoadPaletteFile	sdk-r9 ninja:njPalette_.obj.elf
+0x0c256210	_njPopMatrix	sdk-r9 ninja:njPopMatrix_.obj.elf
+0x0c256254	_njPopMatrixEx	sdk-r9 ninja:njPopMatrixEx_.obj.elf
+0x0c256294	_njProjectScreen	sdk-r9 ninja:njProjectScreen_.obj.elf
+0x0c256328	_njPushMatrix	sdk-r9 ninja:njPushMatrix_.obj.elf
+0x0c2563ac	_njPushMatrixEx	sdk-r9 ninja:njPushMatrixEx_.obj.elf
+0x0c2563f8	_njQuaternionEx	sdk-r9 ninja:njQuaternionEx_.obj.elf
+0x0c256670	_njReleaseTexture	sdk-r9 ninja:njReleaseTexture_.obj.elf
+0x0c25699c	_njReturn2BaseView	sdk-r9 ninja:njReturn2BaseView_.obj.elf
+0x0c2569e0	_njRotateEx	sdk-r9 ninja:njRotateEx_.obj.elf
+0x0c256a78	_njRotateX	sdk-r9 ninja:njRotateX_.obj.elf
+0x0c256b0c	_njRotateXYZ	sdk-r9 ninja:njRotateXYZ_.obj.elf
+0x0c256ce0	_njRotateY	sdk-r9 ninja:njRotateY_.obj.elf
+0x0c256d7c	_njRotateZ	sdk-r9 ninja:njRotateZ_.obj.elf
+0x0c256e18	_njRotateZXY	sdk-r9 ninja:njRotateZXY_.obj.elf
+0x0c256fec	_njScale	sdk-r9 ninja:njScale_.obj.elf
+0x0c257098	_njScaleEx	sdk-r9 ninja:njScaleEx_.obj.elf
+0x0c2570d8	_njScalor	sdk-r9 ninja:njScalor_.obj.elf
+0x0c2570ec	_njSetAspect	sdk-r9 ninja:njSetAspect_.obj.elf
+0x0c257148	_njSetPerspective	sdk-r9 ninja:njSetPerspective_.obj.elf
+0x0c257170	_njSetScreen	sdk-r9 ninja:njSetScreen_.obj.elf
+0x0c257188	_njSetTextureInfo	sdk-r9 ninja:njSetTextureInfo_.obj.elf
+0x0c257196	_njSetTextureName	sdk-r9 ninja:njSetTextureInfo_.obj.elf
+0x0c2571a8	_ConvertUVnum	sdk-r9 ninja:njSetTextureParam_.obj.elf
+0x0c2571fe	_njSetTextureParam	sdk-r9 ninja:njSetTextureParam_.obj.elf
+0x0c257488	_njInitSprite	sdk-r9 ninja:njSprite_.obj.elf
+0x0c25748c	_njDrawSprite2D	sdk-r9 ninja:njSprite_.obj.elf
+0x0c25754c	_njDrawSprite3D	sdk-r9 ninja:njSprite_.obj.elf
+0x0c258030	_njSqrt	sdk-r9 ninja:njSqrt_.obj.elf
+0x0c258048	_njInvertSqrt	sdk-r9 ninja:njSqrt_.obj.elf
+0x0c258066	_njChangeTextureMemorySize	sdk-r9 ninja:njSystem_.obj.elf (function)
+0x0c258096	_njSetEORflag	sdk-r9 ninja:njSystem_.obj.elf (function)
+0x0c258ac0	_njChangeGlobal	sdk-r9 ninja:njSystem_.obj.elf (function)
+0x0c259408	_njColorBlendingMode	sdk-r9 ninja:njSystem_.obj.elf (function)
+0x0c259496	_njSpecularMode	sdk-r9 ninja:njSystem_.obj.elf (function)
+0x0c2594d0	_njAlphaMode	sdk-r9 ninja:njSystem_.obj.elf (function)
+0x0c25951c	_njIgnoreTextureAlphaMode	sdk-r9 ninja:njSystem_.obj.elf (function)
+0x0c259556	_njTextureShadingMode	sdk-r9 ninja:njSystem_.obj.elf (function)
+0x0c259a70	_njGetSystemInfo	sdk-r9 ninja:njSystem_.obj.elf (function)
+0x0c259b7e	_njSetWaitVsyncCount	sdk-r9 ninja:njSystem_.obj.elf (function)
+0x0c259bd8	_njTan	sdk-r9 ninja:njTan_.obj.elf
+0x0c259be8	_njTexFopen	sdk-r9 ninja:njTexFile_.obj.elf
+0x0c259c40	_njTexFclose	sdk-r9 ninja:njTexFile_.obj.elf
+0x0c259c48	_njTexFread	sdk-r9 ninja:njTexFile_.obj.elf
+0x0c259e80	_njTexFread2	sdk-r9 ninja:njTexFile_.obj.elf
+0x0c25a122	_njTexFseek	sdk-r9 ninja:njTexFile_.obj.elf
+0x0c25a536	_njSearchTexList	sdk-r9 ninja:njTexList_.obj.elf (function)
+0x0c25a5c0	_njSearchTexList3	sdk-r9 ninja:njTexList_.obj.elf (function)
+0x0c25ae38	__njLoadPvrHeader	sdk-r9 ninja:njTexpvr_.obj.elf (function)
+0x0c25af3c	_njGetSurfacePvr	sdk-r9 ninja:njTexpvr_.obj.elf (function)
+0x0c25b34a	_njInitTexture	sdk-r9 ninja:njTexture_.obj.elf (function)
+0x0c25b37c	_njExitTexture	sdk-r9 ninja:njTexture_.obj.elf (function)
+0x0c25b5d0	_njTranslate	sdk-r9 ninja:njTranslate_.obj.elf
+0x0c25b638	_njTranslateEx	sdk-r9 ninja:njTranslateEx_.obj.elf
+0x0c25b650	_njTri_Filled	sdk-r9 ninja:njTri_Filled_.obj.elf
+0x0c25b6c6	_njDPolygonClip3DP	sdk-r9 ninja:njTri_Filled_.obj.elf
+0x0c25b858	_njDPolygonNearClip3DP	sdk-r9 ninja:njTri_Filled_.obj.elf
+0x0c25bc88	_njTri_Filled_With_Tex	sdk-r9 ninja:njTri_Filled_With_Tex_.obj.elf
+0x0c25bd0a	_njDTextureClip3D	sdk-r9 ninja:njTri_Filled_With_Tex_.obj.elf
+0x0c25bed8	_njDTextureNearClip3D	sdk-r9 ninja:njTri_Filled_With_Tex_.obj.elf
+0x0c25c3a4	_njTri_Wired	sdk-r9 ninja:njTri_Wired_.obj.elf
+0x0c25c4d2	_njDPolygonLineNearClip3DP	sdk-r9 ninja:njTri_Wired_.obj.elf
+0x0c25c868	_njTri_Wired_With_Tex	sdk-r9 ninja:njTri_Wired_With_Tex_.obj.elf
+0x0c25c9d8	_njDTextureLineNearClip3DP	sdk-r9 ninja:njTri_Wired_With_Tex_.obj.elf
+0x0c25cddc	_njUnitMatrix	sdk-r9 ninja:njUnitMatrix_.obj.elf
+0x0c25ce48	_njUnitVector	sdk-r9 ninja:njUnitVector_.obj.elf
+0x0c25cfc2	_kmiCreateDummyTranslucentObject	sdk-r9 ninja:tactrl_kamui_lib_.obj.elf (function)
+0x0c25d0a0	_kmiCreateRegionArray	sdk-r9 ninja:tactrl_kamui_lib_.obj.elf (function)
+0x0c25d780	_kmiInitializeTA	sdk-r9 ninja:tactrl_kamui_lib_.obj.elf (function)
+0x0c25d7c6	_kmiSetTAEnvironment	sdk-r9 ninja:tactrl_kamui_lib_.obj.elf (function)
+0x0c25da68	_kmiVertexTransferTADirect	sdk-r9 ninja:tactrl_kamui_lib_.obj.elf (function)
+0x0c25dc60	_kmiFBControl	sdk-r9 ninja:video_kamui_lib_.obj.elf (function)
+0x0c25e540	_kmiInitPAL	sdk-r9 ninja:video_kamui_lib_.obj.elf (function)
+0x0c25e884	_kmiInitNTSC	sdk-r9 ninja:video_kamui_lib_.obj.elf (function)
+0x0c25eb60	_kmiInitVGA	sdk-r9 ninja:video_kamui_lib_.obj.elf (function)
+0x0c25eca8	_ADXERR_Init	sdk-r9 cri_adxn:adx_errs.obj.elf
+0x0c25ecc2	_ADXERR_Finish	sdk-r9 cri_adxn:adx_errs.obj.elf
+0x0c25ecdc	_ADXERR_EntryErrFunc	sdk-r9 cri_adxn:adx_errs.obj.elf
+0x0c25ece6	_ADXERR_CallErrFunc	sdk-r9 cri_adxn:adx_errs.obj.elf
+0x0c25f01e	_ADXB_CheckAiff	sdk-r9 cri_adxn:adx_baif.obj.elf
+0x0c25f052	_ADX_DecodeInfoAiff	sdk-r9 cri_adxn:adx_baif.obj.elf
+0x0c25f0ea	_ADXB_DecodeHeaderAiff	sdk-r9 cri_adxn:adx_baif.obj.elf
+0x0c25f1e8	_ADXB_ExecOneAiff16	sdk-r9 cri_adxn:adx_baif.obj.elf
+0x0c25f306	_ADXB_ExecOneAiff8	sdk-r9 cri_adxn:adx_baif.obj.elf
+0x0c25f40e	_ADXB_ExecOneAiff	sdk-r9 cri_adxn:adx_baif.obj.elf
+0x0c25f64c	_ADXB_CheckAu	sdk-r9 cri_adxn:adx_bau.obj.elf
+0x0c25f67e	_ADX_DecodeInfoAu	sdk-r9 cri_adxn:adx_bau.obj.elf
+0x0c25f742	_ADXB_DecodeHeaderAu	sdk-r9 cri_adxn:adx_bau.obj.elf
+0x0c25f830	_ADXB_ExecOneAu16	sdk-r9 cri_adxn:adx_bau.obj.elf
+0x0c25f950	_ADXB_ExecOneAu8	sdk-r9 cri_adxn:adx_bau.obj.elf
+0x0c25fa58	_ADXB_ExecOneAuUlaw	sdk-r9 cri_adxn:adx_bau.obj.elf
+0x0c25fb5c	_ADXB_ExecOneAu	sdk-r9 cri_adxn:adx_bau.obj.elf
+0x0c25fbd0	_ADXB_Create	sdk-r9 cri_adxn:adx_bsc.obj.elf (function)
+0x0c25fc5c	_ADXB_Destroy	sdk-r9 cri_adxn:adx_bsc.obj.elf (function)
+0x0c25fca4	_ADXB_DecodeHeaderAdx	sdk-r9 cri_adxn:adx_bsc.obj.elf (function)
+0x0c25fdb2	_ADXB_DecodeHeader	sdk-r9 cri_adxn:adx_bsc.obj.elf (function)
+0x0c26002c	_ADXB_EvokeExpandSte	sdk-r9 cri_adxn:adx_bsc.obj.elf (function)
+0x0c260198	_ADXB_EndDecode	sdk-r9 cri_adxn:adx_bsc.obj.elf (function)
+0x0c2602f4	_ADXB_ExecHndl	sdk-r9 cri_adxn:adx_bsc.obj.elf (function)
+0x0c260336	_ADXB_ExecServer	sdk-r9 cri_adxn:adx_bsc.obj.elf (function)
+0x0c260390	_ADX_DecodeInfoSpsd	sdk-r9 cri_adxn:adx_bsps.obj.elf
+0x0c26045c	_ADXB_DecodeHeaderSpsd	sdk-r9 cri_adxn:adx_bsps.obj.elf
+0x0c260540	_ADXB_ExecOneSpsd	sdk-r9 cri_adxn:adx_bsps.obj.elf
+0x0c260636	_ADXB_CheckSpsd	sdk-r9 cri_adxn:adx_bsps.obj.elf
+0x0c260658	_ADX_DecodeInfoWav	sdk-r9 cri_adxn:adx_bwav.obj.elf
+0x0c260810	_ADXB_DecodeHeaderWav	sdk-r9 cri_adxn:adx_bwav.obj.elf
+0x0c2608f8	_ADXB_ExecOneWav16	sdk-r9 cri_adxn:adx_bwav.obj.elf
+0x0c2609f0	_ADXB_ExecOneWav8	sdk-r9 cri_adxn:adx_bwav.obj.elf
+0x0c260afc	_ADXB_ExecOneWav4	sdk-r9 cri_adxn:adx_bwav.obj.elf
+0x0c260c2c	_ADXB_CheckWav	sdk-r9 cri_adxn:adx_bwav.obj.elf
+0x0c260c60	_ADXB_ExecOneWav	sdk-r9 cri_adxn:adx_bwav.obj.elf
+0x0c260c98	_ADXCRS_Init	sdk-r9 cri_adxn:adx_crs.obj.elf
+0x0c260ca0	_ADXCRS_Lock	sdk-r9 cri_adxn:adx_crs.obj.elf
+0x0c260cc8	_ADXCRS_Unlock	sdk-r9 cri_adxn:adx_crs.obj.elf
+0x0c260cf8	_ADX_GetCoefficient	sdk-r9 cri_adxn:adx_dcd.obj.elf
+0x0c260d7c	_ADX_DecodeInfo	sdk-r9 cri_adxn:adx_dcd.obj.elf
+0x0c260e9c	_ADX_DecodeInfoExADPCM2	sdk-r9 cri_adxn:adx_dcd.obj.elf
+0x0c260f02	_ADX_DecodeInfoExLoop	sdk-r9 cri_adxn:adx_dcd.obj.elf
+0x0c261058	_ADX_DecodeMonoFloat	sdk-r9 cri_adxn:adx_dcd3.obj.elf
+0x0c261170	_ADX_DecodeSteFloat	sdk-r9 cri_adxn:adx_dcd3.obj.elf
+0x0c26136c	_ADXAMP_Init	sdk-r9 cri_adxn:adx_amp.obj.elf
+0x0c26138e	_ADXAMP_Finish	sdk-r9 cri_adxn:adx_amp.obj.elf
+0x0c2613aa	_ADXAMP_Create	sdk-r9 cri_adxn:adx_amp.obj.elf
+0x0c26145e	_ADXAMP_Destroy	sdk-r9 cri_adxn:adx_amp.obj.elf
+0x0c26148a	_ADXAMP_GetStat	sdk-r9 cri_adxn:adx_amp.obj.elf
+0x0c26148e	_ADXAMP_Start	sdk-r9 cri_adxn:adx_amp.obj.elf
+0x0c2614d0	_ADXAMP_Stop	sdk-r9 cri_adxn:adx_amp.obj.elf
+0x0c2614d6	_adxamp_extract	sdk-r9 cri_adxn:adx_amp.obj.elf
+0x0c261640	_ADXAMP_ExecHndl	sdk-r9 cri_adxn:adx_amp.obj.elf
+0x0c261654	_ADXAMP_ExecServer	sdk-r9 cri_adxn:adx_amp.obj.elf
+0x0c26167c	_ADXAMP_GetExtractNumSmpl	sdk-r9 cri_adxn:adx_amp.obj.elf
+0x0c261680	_ADXAMP_SetSfreq	sdk-r9 cri_adxn:adx_amp.obj.elf
+0x0c261684	_ADXAMP_GetSfreq	sdk-r9 cri_adxn:adx_amp.obj.elf
+0x0c261688	_ADXAMP_SetFrmLen	sdk-r9 cri_adxn:adx_amp.obj.elf
+0x0c26168e	_ADXAMP_GetFrmLen	sdk-r9 cri_adxn:adx_amp.obj.elf
+0x0c261694	_ADXAMP_SetFrmPrd	sdk-r9 cri_adxn:adx_amp.obj.elf
+0x0c26169a	_ADXAMP_GetFrmPrd	sdk-r9 cri_adxn:adx_amp.obj.elf
+0x0c2616a8	_adxf_purge_all	sdk-r9 cri_adxn:adx_fcch.obj.elf
+0x0c26175c	_ADXF_InitCache_P2_	sdk-r9 cri_adxn:adx_fcch.obj.elf
+0x0c261786	_ADXF_Ocbi	sdk-r9 cri_adxn:adx_fcch.obj.elf
+0x0c2619b4	_ADXF_Init	sdk-r9 cri_adxn:adx_fini.obj.elf
+0x0c2619ee	_ADXF_Finish	sdk-r9 cri_adxn:adx_fini.obj.elf
+0x0c261f22	_adxf_AllocAdxFs	sdk-r9 cri_adxn:adx_fs.obj.elf (function)
+0x0c261f48	_adxf_CreateAdxFs	sdk-r9 cri_adxn:adx_fs.obj.elf (function)
+0x0c262810	_ADXT_Init	sdk-r9 sofdecfx:adx_inis.obj.elf (function)
+0x0c2629a0	_ADXRNA_Init	sdk-r9 cri_adxn:adx_rnas.obj.elf
+0x0c2629a6	_ADXRNA_Finish	sdk-r9 cri_adxn:adx_rnas.obj.elf
+0x0c2629ac	_ADXRNA_Create	sdk-r9 cri_adxn:adx_rnas.obj.elf
+0x0c2629b2	_ADXRNA_Destroy	sdk-r9 cri_adxn:adx_rnas.obj.elf
+0x0c2629c4	_ADXRNA_Start	sdk-r9 cri_adxn:adx_rnas.obj.elf
+0x0c2629ca	_ADXRNA_Stop	sdk-r9 cri_adxn:adx_rnas.obj.elf
+0x0c2629d0	_ADXRNA_SetTransSw	sdk-r9 cri_adxn:adx_rnas.obj.elf
+0x0c2629d6	_ADXRNA_SetPlaySw	sdk-r9 cri_adxn:adx_rnas.obj.elf
+0x0c2629dc	_ADXRNA_GetTime	sdk-r9 cri_adxn:adx_rnas.obj.elf
+0x0c2629e2	_ADXRNA_GetNumData	sdk-r9 cri_adxn:adx_rnas.obj.elf
+0x0c2629e8	_ADXRNA_GetNumRoom	sdk-r9 cri_adxn:adx_rnas.obj.elf
+0x0c2629ee	_ADXRNA_GetStat	sdk-r9 cri_adxn:adx_rnas.obj.elf
+0x0c2629f4	_ADXRNA_ExecServer	sdk-r9 cri_adxn:adx_rnas.obj.elf
+0x0c2629fa	_ADXRNA_SetStartSmpl	sdk-r9 cri_adxn:adx_rnas.obj.elf
+0x0c262a00	_ADXRNA_SetNumChan	sdk-r9 cri_adxn:adx_rnas.obj.elf
+0x0c262a06	_ADXRNA_SetSfreq	sdk-r9 cri_adxn:adx_rnas.obj.elf
+0x0c262a0c	_ADXRNA_SetOutVol	sdk-r9 cri_adxn:adx_rnas.obj.elf
+0x0c262a12	_ADXRNA_SetOutPan	sdk-r9 cri_adxn:adx_rnas.obj.elf
+0x0c262a18	_ADXRNA_SetBitPerSmpl	sdk-r9 cri_adxn:adx_rnas.obj.elf
+0x0c262a1e	_ADXRNA_GetSfreq	sdk-r9 cri_adxn:adx_rnas.obj.elf
+0x0c262a24	_ADXRNA_GetOutVol	sdk-r9 cri_adxn:adx_rnas.obj.elf
+0x0c262a2a	_ADXRNA_GetOutPan	sdk-r9 cri_adxn:adx_rnas.obj.elf
+0x0c262a30	_ADXRNA_GetBitPerSmpl	sdk-r9 cri_adxn:adx_rnas.obj.elf
+0x0c262a36	_ADXRNA_DiscardData	sdk-r9 cri_adxn:adx_rnas.obj.elf
+0x0c262a3c	_ADXRNA_ClearBuf	sdk-r9 cri_adxn:adx_rnas.obj.elf
+0x0c262a40	_ADXRNA_SetPcmType	sdk-r9 cri_adxn:adx_rnas.obj.elf
+0x0c262a44	_ADXRNA_SetTotalNumSmpl	sdk-r9 cri_adxn:adx_rnas.obj.elf
+0x0c262a48	_ADXRNA_SetWavFname	sdk-r9 cri_adxn:adx_rnas.obj.elf
+0x0c262a4c	_ADXRNA_SetStmHdInfo	sdk-r9 cri_adxn:adx_rnas.obj.elf
+0x0c262d6c	_adxsjd_get_wr	sdk-r9 cri_adxn:adx_sjd.obj.elf (function)
+0x0c262e10	_adxsjd_decexec_start	sdk-r9 cri_adxn:adx_sjd.obj.elf (function)
+0x0c262f02	_adxsjd_decexec_end	sdk-r9 cri_adxn:adx_sjd.obj.elf (function)
+0x0c263044	_adxsjd_decode_exec	sdk-r9 cri_adxn:adx_sjd.obj.elf (function)
+0x0c26325e	_ADXSTMF_Create	sdk-r9 sofdecfx:adx_stms.obj.elf (function)
+0x0c2632ea	_ADXSTM_OpenFname	sdk-r9 sofdecfx:adx_stms.obj.elf (function)
+0x0c263388	_ADXSTM_OpenRange	sdk-r9 sofdecfx:adx_stms.obj.elf (function)
+0x0c2633e6	_ADXSTM_OpenFileRange	sdk-r9 sofdecfx:adx_stms.obj.elf (function)
+0x0c263446	_ADXSTM_Close	sdk-r9 sofdecfx:adx_stms.obj.elf (function)
+0x0c26346e	_ADXSTM_Start	sdk-r9 cri_adxn:adx_stmn.obj.elf (function)
+0x0c263498	_ADXSTM_Stop	sdk-r9 cri_adxn:adx_stmn.obj.elf (function)
+0x0c2634dc	_ADXSTM_Tell	sdk-r9 cri_adxn:adx_stmn.obj.elf (function)
+0x0c263534	_ADXSTM_Seek	sdk-r9 cri_adxn:adx_stmn.obj.elf (function)
+0x0c26357a	_ADXSTM_SetEos	sdk-r9 cri_adxn:adx_stmn.obj.elf (function)
+0x0c2637e8	_ADXSTM_GetFsizeSct	sdk-r9 cri_adxn:adx_stmn.obj.elf (function)
+0x0c263816	_ADXSTM_GetFsizeByte	sdk-r9 cri_adxn:adx_stmn.obj.elf (function)
+0x0c263fba	_ADXT_IsIbufSafety	sdk-r9 cri_adxn:adx_tlkn.obj.elf (function)
+0x0c264222	_ADXT_IsHeader	sdk-r9 cri_adxn:adx_tlkn.obj.elf (function)
+0x0c26429e	_ADXT_IsEndcode	sdk-r9 cri_adxn:adx_tlkn.obj.elf (function)
+0x0c264308	_ADXT_InsertSilence	sdk-r9 cri_adxn:adx_tlkn.obj.elf (function)
+0x0c264408	_ADXT_StartAfs	sdk-r9 cri_adxn:adx_tlk2.obj.elf
+0x0c26446c	_ADXT_StartFname	sdk-r9 cri_adxn:adx_tlk2.obj.elf
+0x0c2644b6	_ADXT_StartMem	sdk-r9 cri_adxn:adx_tlk2.obj.elf
+0x0c2644b8	_ADXT_StartMem2	sdk-r9 cri_adxn:adx_tlk2.obj.elf
+0x0c264504	_ADXT_StartMemIdx	sdk-r9 cri_adxn:adx_tlk2.obj.elf
+0x0c264ed0	_ADXPD_Init	sdk-r9 cri_adxn:adx_xpnd.obj.elf
+0x0c264eda	_ADXPD_Create	sdk-r9 cri_adxn:adx_xpnd.obj.elf
+0x0c264f52	_ADXPD_SetCoef	sdk-r9 cri_adxn:adx_xpnd.obj.elf
+0x0c264f6a	_ADXPD_Destroy	sdk-r9 cri_adxn:adx_xpnd.obj.elf
+0x0c264f7e	_ADXPD_SetMode	sdk-r9 cri_adxn:adx_xpnd.obj.elf
+0x0c264f82	_ADXPD_GetStat	sdk-r9 cri_adxn:adx_xpnd.obj.elf
+0x0c264f86	_ADXPD_EntryMono	sdk-r9 cri_adxn:adx_xpnd.obj.elf
+0x0c264fa4	_ADXPD_EntrySte	sdk-r9 cri_adxn:adx_xpnd.obj.elf
+0x0c264fc2	_ADXPD_Start	sdk-r9 cri_adxn:adx_xpnd.obj.elf
+0x0c264fd4	_ADXPD_Stop	sdk-r9 cri_adxn:adx_xpnd.obj.elf
+0x0c264fea	_ADXPD_Reset	sdk-r9 cri_adxn:adx_xpnd.obj.elf
+0x0c264ff8	_ADXPD_GetNumBlk	sdk-r9 cri_adxn:adx_xpnd.obj.elf
+0x0c264ffc	_adxpd_error	sdk-r9 cri_adxn:adx_xpnd.obj.elf
+0x0c26501c	_ADXPD_ExecHndl	sdk-r9 cri_adxn:adx_xpnd.obj.elf
+0x0c2650b6	_ADXPD_ExecServer	sdk-r9 cri_adxn:adx_xpnd.obj.elf
+0x0c2650ec	_sdSysWrkInit	sdk-r9 sg_sd:sd_sys_wrk_init_.obj.elf
+0x0c26518c	_sd2ndHostCmdSendList	sdk-r9 sg_sd:sd_2nd_host_cmd_send_lst_.obj.elf
+0x0c265278	_sdARM7ResetKeep	sdk-r9 sg_sd:sd_aica_reset_keep_.obj.elf
+0x0c2652f4	_sdARM7ResetRel	sdk-r9 sg_sd:sd_aica_reset_rel_.obj.elf
+0x0c265374	_sdBankDownload	sdk-r9 sg_sd:sd_bank_download_.obj.elf
+0x0c2653e0	_sdDrvGetInfo	sdk-r9 sg_sd:sd_drv_get_info_.obj.elf
+0x0c2654f4	_sdDrvInit	sdk-r9 sg_sd:sd_drv_init_.obj.elf
+0x0c2655f4	_sdLibInit	sdk-r9 sg_sd:sd_lib_init_.obj.elf
+0x0c265620	_sdMemBlkCpuTransfer	sdk-r9 sg_sd:sd_memblk_cpu_transfer_.obj.elf
+0x0c265704	_sdMemBlkCreate	sdk-r9 sg_sd:sd_memblk_create_.obj.elf
+0x0c265784	_sdMemBlkDestroy	sdk-r9 sg_sd:sd_memblk_destroy_.obj.elf
+0x0c2657ec	_sdMemBlkDmaTransfer	sdk-r9 sg_sd:sd_memblk_dma_transfer_.obj.elf
+0x0c2658de	_sdMemBlkWaitSync	sdk-r9 sg_sd:sd_memblk_dma_transfer_.obj.elf
+0x0c2658e2	_sdMemBlkG2DmaErrTrap	sdk-r9 sg_sd:sd_memblk_dma_transfer_.obj.elf
+0x0c2659dc	_sdMemBlkExecuteCallback	sdk-r9 sg_sd:sd_memblk_execute_callback_.obj.elf
+0x0c265ab0	_sdMemBlkGetTransferMode	sdk-r9 sg_sd:sd_memblk_get_transfer_mode_.obj.elf
+0x0c265ac8	_sdMemBlkInit	sdk-r9 sg_sd:sd_memblk_init_.obj.elf
+0x0c265b68	_sdMemBlkQueGetPushNum	sdk-r9 sg_sd:sd_memblk_que_get_push_num_.obj.elf
+0x0c265ba8	_sdMemBlkQueInit	sdk-r9 sg_sd:sd_memblk_que_init_.obj.elf
+0x0c265c50	_sdMemBlkQuePop	sdk-r9 sg_sd:sd_memblk_que_pop_.obj.elf
+0x0c265d38	_sdMemBlkQuePush	sdk-r9 sg_sd:sd_memblk_que_push_.obj.elf
+0x0c265e88	_sdMemBlkSetCallback	sdk-r9 sg_sd:sd_memblk_set_callback_.obj.elf
+0x0c266134	_sdMidiGetCurAdr	sdk-r9 sg_sd:sd_midi_get_cur_adr_.obj.elf
+0x0c2661a4	_sdMidiGetDrctLev	sdk-r9 sg_sd:sd_midi_get_drct_lev_.obj.elf
+0x0c266288	_sdMidiGetFlg	sdk-r9 sg_sd:sd_midi_get_flg_.obj.elf
+0x0c2662f8	_sdMidiGetFxLev	sdk-r9 sg_sd:sd_midi_get_fx_lev_.obj.elf
+0x0c266368	_sdMidiGetPan	sdk-r9 sg_sd:sd_midi_get_pan_.obj.elf
+0x0c2663d8	_sdMidiGetPitch	sdk-r9 sg_sd:sd_midi_get_pitch_.obj.elf
+0x0c266448	_sdMidiGetSpeed	sdk-r9 sg_sd:sd_midi_get_speed_.obj.elf
+0x0c2664c4	_sdMidiGetStat	sdk-r9 sg_sd:sd_midi_get_stat_.obj.elf
+0x0c2665b0	_sdMidiGetTotalBeatTime	sdk-r9 sg_sd:sd_midi_get_total_beat_time_.obj.elf
+0x0c266620	_sdMidiGetVol	sdk-r9 sg_sd:sd_midi_get_vol_.obj.elf
+0x0c266690	_sdModuleCheckPort	sdk-r9 sg_sd:sd_module_check_port_.obj.elf
+0x0c2666cc	_sdModuleClosePort	sdk-r9 sg_sd:sd_module_close_port_.obj.elf
+0x0c266708	_sdModuleOpenPort	sdk-r9 sg_sd:sd_module_open_port_.obj.elf
+0x0c2667cc	_sdModuleRefInit	sdk-r9 sg_sd:sd_module_port_.obj.elf
+0x0c26686a	_sdSetHostCmdRsvNum	sdk-r9 sg_sd:sd_module_port_.obj.elf
+0x0c266892	_sdSetHostCmdDelayTime	sdk-r9 sg_sd:sd_module_port_.obj.elf
+0x0c2668fc	_sdMoveSndMemToWrkMem	sdk-r9 sg_sd:sd_move_snd_mem_to_wrk_mem_.obj.elf
+0x0c266970	_sdMoveWrkMemToSndMem	sdk-r9 sg_sd:sd_move_wrk_mem_to_snd_mem_.obj.elf
+0x0c2669f4	_sdMultiUnitDownload	sdk-r9 sg_sd:sd_multi_unit_download_.obj.elf
+0x0c266b08	_sdPrimaryHostCmdFlush	sdk-r9 sg_sd:sd_prim_host_cmd_flush_.obj.elf
+0x0c266b70	_sdPrimaryHostCmdFlushCallback	sdk-r9 sg_sd:sd_prim_host_cmd_flush_.obj.elf
+0x0c266bd4	_sdPrimaryHostCmdInitList	sdk-r9 sg_sd:sd_prim_host_cmd_init_lst_.obj.elf
+0x0c266c48	_sdPrimaryHostCmdWrite	sdk-r9 sg_sd:sd_prim_host_cmd_write_.obj.elf
+0x0c266d28	_sdPstmGetCurAdr	sdk-r9 sg_sd:sd_pstm_get_cur_adr_.obj.elf
+0x0c266e2c	_sdPstmGetDrctLev	sdk-r9 sg_sd:sd_pstm_get_drct_lev_.obj.elf
+0x0c266ea8	_sdPstmGetErr	sdk-r9 sg_sd:sd_pstm_get_err_.obj.elf
+0x0c266f38	_sdPstmGetFlg	sdk-r9 sg_sd:sd_pstm_get_flg_.obj.elf
+0x0c266fc8	_sdPstmGetFxLev	sdk-r9 sg_sd:sd_pstm_get_fx_lev_.obj.elf
+0x0c267058	_sdPstmGetPan	sdk-r9 sg_sd:sd_pstm_get_pan_.obj.elf
+0x0c267130	_sdPstmGetPitch	sdk-r9 sg_sd:sd_pstm_get_pitch_.obj.elf
+0x0c2671c0	_sdPstmGetSpeed	sdk-r9 sg_sd:sd_pstm_get_speed_.obj.elf
+0x0c267250	_sdPstmGetStat	sdk-r9 sg_sd:sd_pstm_get_stat_.obj.elf
+0x0c267360	_sdPstmGetTotalSmpFrame	sdk-r9 sg_sd:sd_pstm_get_total_smp_frame_.obj.elf
+0x0c2673f0	_sdPstmGetVol	sdk-r9 sg_sd:sd_pstm_get_vol_.obj.elf
+0x0c267740	_sdPstmPlay	sdk-r9 sg_sd:sd_pstm_play_.obj.elf
+0x0c26784c	_sdPstmPlayMw	sdk-r9 sg_sd:sd_pstm_play_mw_.obj.elf
+0x0c2678a4	_sdPstmResetPrm	sdk-r9 sg_sd:sd_pstm_reset_prm_.obj.elf
+0x0c267924	_sdPstmSetBaseVol	sdk-r9 sg_sd:sd_pstm_set_base_vol_.obj.elf
+0x0c2679a0	_sdPstmSetDrctLev	sdk-r9 sg_sd:sd_pstm_set_drct_lev_.obj.elf
+0x0c267a20	_sdPstmSetFxCh	sdk-r9 sg_sd:sd_pstm_set_fx_ch_.obj.elf
+0x0c267a98	_sdPstmSetFxChMw	sdk-r9 sg_sd:sd_pstm_set_fx_ch_mw_.obj.elf
+0x0c267ab0	_sdPstmSetFxLev	sdk-r9 sg_sd:sd_pstm_set_fx_lev_.obj.elf
+0x0c267b30	_sdPstmSetPan	sdk-r9 sg_sd:sd_pstm_set_pan_.obj.elf
+0x0c267ccc	_sdPstmSetPitch	sdk-r9 sg_sd:sd_pstm_set_pitch_.obj.elf
+0x0c267d88	_sdPstmSetUseCh	sdk-r9 sg_sd:sd_pstm_set_use_ch_.obj.elf
+0x0c267e54	_sdPstmSetVol	sdk-r9 sg_sd:sd_pstm_set_vol_.obj.elf
+0x0c267f2c	_sdPstmStop	sdk-r9 sg_sd:sd_pstm_stop_.obj.elf
+0x0c267fe8	_sdSetHostCmd	sdk-r9 sg_sd:sd_set_host_cmd_.obj.elf
+0x0c2680ec	_sdShotOpenPort	sdk-r9 sg_sd:sd_shot_open_port_.obj.elf
+0x0c26813c	_sdShotPlay	sdk-r9 sg_sd:sd_shot_play_.obj.elf
+0x0c2681d0	_sdShotSetPan	sdk-r9 sg_sd:sd_shot_set_pan_.obj.elf
+0x0c268250	_sdShotSetVol	sdk-r9 sg_sd:sd_shot_set_vol_.obj.elf
+0x0c2682bc	_sdShotStop	sdk-r9 sg_sd:sd_shot_stop_.obj.elf
+0x0c268320	_sdSndMemAllocateBank	sdk-r9 sg_sd:sd_snd_mem_allocate_bank_.obj.elf
+0x0c2684b8	_sdSndMemClear	sdk-r9 sg_sd:sd_snd_mem_clear_.obj.elf
+0x0c26868c	_sdSndMemReadUint16	sdk-r9 sg_sd:sd_snd_mem_read_uint16_.obj.elf
+0x0c268818	_sdSndSetSpace	sdk-r9 sg_sd:sd_snd_set_space_.obj.elf
+0x0c268920	_sd2ndHostCmdInitList	sdk-r9 sg_sd:sd_2nd_host_cmd_init_lst_.obj.elf
+0x0c268afc	_mwlRnaSetInitMember	sdk-r9 cri_adxn:mw_rna.obj.elf (function)
+0x0c268b48	_mwlRnaAlloc	sdk-r9 cri_adxn:mw_rna.obj.elf (function)
+0x0c268c7e	_mwRnaDestroy	sdk-r9 cri_adxn:mw_rna.obj.elf (function)
+0x0c268ddc	_mwlRnaStartCopy	sdk-r9 cri_adxn:mw_rna.obj.elf (function)
+0x0c268e1a	_mwlRnaIsCopyEnd	sdk-r9 cri_adxn:mw_rna.obj.elf (function)
+0x0c2691b8	_mwRnaSetPlaySw	sdk-r9 sg_mw2:mw_rna.obj.elf (function)
+0x0c2695e4	_mwRnaExecServer	sdk-r9 cri_adxn:mw_rna.obj.elf (function)
+0x0c2696aa	_mwRnaContinue	sdk-r9 sg_mw2:mw_rna.obj.elf (function)
+0x0c269718	_mwRnaIsPause	sdk-r9 sg_mw2:mw_rna.obj.elf (function)
+0x0c269a10	_mwRnaGetStat	sdk-r9 sg_mw2:mw_rna.obj.elf (function)
+0x0c269a30	_mwRnaGetTransSw	sdk-r9 sg_mw2:mw_rna.obj.elf (function)
+0x0c269a56	_mwRnaGetPlaySw	sdk-r9 sg_mw2:mw_rna.obj.elf (function)
+0x0c269a7e	_mwRnaGetAutoSw	sdk-r9 sg_mw2:mw_rna.obj.elf (function)
+0x0c269ac6	_mwRnaGetNumRoom	sdk-r9 sg_mw2:mw_rna.obj.elf (function)
+0x0c269ae8	_mwRnaSetNumChan	sdk-r9 sg_mw2:mw_rna.obj.elf (function)
+0x0c269b6e	_mwRnaSetStartSmpl	sdk-r9 sg_mw2:mw_rna.obj.elf (function)
+0x0c269b8e	_mwRnaSetBitPerSmpl	sdk-r9 sg_mw2:mw_rna.obj.elf (function)
+0x0c269c04	_mwRnaSetSfreq	sdk-r9 sg_mw2:mw_rna.obj.elf (function)
+0x0c269c3e	_mwRnaSetOutVol	sdk-r9 sg_mw2:mw_rna.obj.elf (function)
+0x0c269c88	_mwRnaSetOutPan	sdk-r9 sg_mw2:mw_rna.obj.elf (function)
+0x0c269cec	_mwRnaSetFx	sdk-r9 sg_mw2:mw_rna.obj.elf (function)
+0x0c269d58	_mwRnaSetPitch	sdk-r9 sg_mw2:mw_rna.obj.elf (function)
+0x0c269db8	_mwRnaSetDrctLvl	sdk-r9 sg_mw2:mw_rna.obj.elf (function)
+0x0c269e54	_mwRnaGetOutVol	sdk-r9 sg_mw2:mw_rna.obj.elf (function)
+0x0c269e74	_mwRnaGetOutPan	sdk-r9 sg_mw2:mw_rna.obj.elf (function)
+0x0c269e9a	_mwRnaGetFx	sdk-r9 sg_mw2:mw_rna.obj.elf (function)
+0x0c269eda	_mwRnaGetPitch	sdk-r9 sg_mw2:mw_rna.obj.elf (function)
+0x0c269f1a	_mwRnaGetDrctLvl	sdk-r9 sg_mw2:mw_rna.obj.elf (function)
+0x0c269f50	_mwRnaSetFilter	sdk-r9 sg_mw2:mw_rna.obj.elf (function)
+0x0c269fa0	_mwRnaGetFilter	sdk-r9 sg_mw2:mw_rna.obj.elf (function)
+0x0c269fc8	_mwRnaSetStmHdInfo	sdk-r9 sg_mw2:mw_rna.obj.elf (function)
+0x0c26a0f8	_mwRnaInitCs	sdk-r9 cri_adxn:mw_rnacs.obj.elf
+0x0c26a0fc	_mwRnaFinishCs	sdk-r9 cri_adxn:mw_rnacs.obj.elf
+0x0c26a130	_mwRnaErrEntryFunc	sdk-r9 cri_adxn:mw_rnaer.obj.elf
+0x0c26a14e	_mwRnaErrCallFunc	sdk-r9 cri_adxn:mw_rnaer.obj.elf
+0x0c26a1a4	_mwSndBufInit	sdk-r9 cri_adxs:mw_sdbuf.obj.elf
+0x0c26a1ca	_mwSndBufCreate	sdk-r9 cri_adxs:mw_sdbuf.obj.elf
+0x0c26a1f2	_mwSndBufDestroy	sdk-r9 cri_adxs:mw_sdbuf.obj.elf
+0x0c26a1f8	_mwSndBufGetNo	sdk-r9 cri_adxs:mw_sdbuf.obj.elf
+0x0c26a204	_mwSbInit	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26a216	_mwSbFinish	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26a220	_mwlSbAlloc	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26a246	_mwSbOpenPort	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26a5d6	_mwSbClosePort	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26a6d8	_mwlSbFlushCmd	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26a6fc	_mwSbPlay	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26a74c	_mwSbStop	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26a772	_mwSbGetBufSize	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26a786	_mwSbSetNumChan	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26a7b4	_mwSbGetPlayPos	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26a80a	_mwSbSetSfreq	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26a80e	_mwSbGetSfreq	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26a812	_mwSbSetBitPerSmpl	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26a816	_mwSbGetBitPerSmpl	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26a860	_mwSbSetVol	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26a8e4	_mwSbGetVol	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26a914	_mwSbSetPan	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26a956	_mwSbGetPan	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26a9a8	_mwlSbSetFx	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26aa48	_mwlSbGetFx	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26aa50	_mwlSbSetPitch	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26aad4	_mwlSbGetPitch	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26aae2	_mwlSbSetDrctLvl	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26ab42	_mwlSbGetDrctLvl	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26ab46	_mwSbSetExPrm	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26ab7e	_mwSbGetExPrm	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26abf0	_mwlSbTrnsDat	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26aca8	_mwlSbTrnsEx	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26ad32	_mwSbTrns	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26ada4	_mwSbGetTrnsStat	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26ae04	_mwlSbCopySndToWrk	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26ae54	_mwlSbAlign256	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26af42	_mwlSbCalcNumTrans	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26af7a	_mwlSbReplaceDat	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26b092	_mwSbAdjstBufPause	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26b132	_mwSbAdjstBufDscrd	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26b1ca	_mwSndGetLibHn	sdk-r9 sg_mw2:mw_sdsb.obj.elf
+0x0c26b212	_SJMEM_Init	sdk-r9 cri_adxn:sj_mem.obj.elf (function)
+0x0c26b250	_SJMEM_Create	sdk-r9 cri_adxn:sj_mem.obj.elf (function)
+0x0c26b2e4	_SJMEM_GetNumData	sdk-r9 cri_adxn:sj_mem.obj.elf (function)
+0x0c26b32e	_SJMEM_GetChunk	sdk-r9 cri_adxn:sj_mem.obj.elf (function)
+0x0c26b526	_SJRBF_Init	sdk-r9 cri_adxn:sj_rbf.obj.elf (function)
+0x0c26b564	_SJRBF_Create	sdk-r9 cri_adxn:sj_rbf.obj.elf (function)
+0x0c26b5fc	_SJRBF_GetNumData	sdk-r9 cri_adxn:sj_rbf.obj.elf (function)
+0x0c26b960	_SJUNI_Lock	sdk-r9 cri_adxn:sj_uni.obj.elf
+0x0c26b978	_SJUNI_Unlock	sdk-r9 cri_adxn:sj_uni.obj.elf
+0x0c26b98e	_SJUNI_Error	sdk-r9 cri_adxn:sj_uni.obj.elf
+0x0c26b992	_SJUNI_Init	sdk-r9 cri_adxn:sj_uni.obj.elf
+0x0c26b9b4	_SJUNI_Finish	sdk-r9 cri_adxn:sj_uni.obj.elf
+0x0c26b9d0	_SJUNI_Create	sdk-r9 cri_adxn:sj_uni.obj.elf
+0x0c26ba3a	_SJUNI_Destroy	sdk-r9 cri_adxn:sj_uni.obj.elf
+0x0c26ba58	_SJUNI_GetUuid	sdk-r9 cri_adxn:sj_uni.obj.elf
+0x0c26ba5c	_SJUNI_EntryErrFunc	sdk-r9 cri_adxn:sj_uni.obj.elf
+0x0c26ba62	_SJUNI_Reset	sdk-r9 cri_adxn:sj_uni.obj.elf
+0x0c26bad0	_SJUNI_GetNumData	sdk-r9 cri_adxn:sj_uni.obj.elf
+0x0c26bb16	_SJUNI_GetChunk	sdk-r9 cri_adxn:sj_uni.obj.elf
+0x0c26bbe2	_SJUNI_PutChunk	sdk-r9 cri_adxn:sj_uni.obj.elf
+0x0c26bcaa	_SJUNI_UngetChunk	sdk-r9 cri_adxn:sj_uni.obj.elf
+0x0c26bd86	_SJUNI_IsGetChunk	sdk-r9 cri_adxn:sj_uni.obj.elf
+0x0c26bdf8	_SJUNI_GetNumChunk	sdk-r9 cri_adxn:sj_uni.obj.elf
+0x0c26be16	_SJUNI_GetNumChainPool	sdk-r9 cri_adxn:sj_uni.obj.elf

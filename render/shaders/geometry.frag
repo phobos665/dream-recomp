@@ -19,7 +19,7 @@ layout(push_constant) uniform Push {
     vec2 offset;
     int mode;         // bit 0-1 shading instruction, 2 textured, 3 ignore texture alpha,
                       // 4 offset colour, 5 alpha test, 6 use alpha, 7-8 fog control,
-                      // 9 colour clamp
+                      // 9 colour clamp, 10 keep only alpha 1, 11 keep only alpha below 1
     float alpha_ref;  // punch-through threshold, from the hardware's own register
     vec4 clip;        // user clip rectangle in guest pixels: x0, y0, x1, y1
     int clip_mode;    // 2: draw only inside it, 3: only outside, otherwise ignored
@@ -110,6 +110,14 @@ void main() {
     // a pixel outright rather than blending, so the list can be drawn with depth writes on and in
     // any order. Anything at or below the threshold is not drawn at all.
     if ((push.mode & 32) != 0 && colour.a < push.alpha_ref)
+        discard;
+    // The translucent list is drawn in two passes (renderer.cpp): its solid pixels first, as if
+    // opaque, then the see-through rest, sorted. Each pass keeps only its own share. Alpha arrives
+    // in 8-bit steps, and the perspective division can leave a full 255 a hair under 1.
+    const bool solid = colour.a >= 254.5 / 255.0;
+    if ((push.mode & 1024) != 0 && !solid)
+        discard;
+    if ((push.mode & 2048) != 0 && solid)
         discard;
 
     o_colour = clamp(colour, 0.0, 1.0);

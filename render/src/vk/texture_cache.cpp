@@ -218,8 +218,18 @@ VkDescriptorSet TextureCache::get(VkCommandBuffer cmd, std::uint32_t tcw, std::u
     const std::uint64_t key =
         (static_cast<std::uint64_t>(tcw) << 32) | (tsp & 0x3Fu) | (tiled ? 0x40u : 0u);
     if (auto it = entries_.find(key); it != entries_.end()) {
-        ++hits;
-        return it->second.set;
+        // The guest writes video memory without the cache being told, so check the bytes are
+        // still the ones decoded. An entry the decoder rejected has no size and stays rejected.
+        Entry& cached = it->second;
+        if (cached.info.size_bytes() == 0 || !cached.set ||
+            texture_content_hash(cached.info, vram_, vram_size_) == cached.content) {
+            ++hits;
+            return cached.set;
+        }
+        vkDeviceWaitIdle(ctx_->device());  // an earlier frame may still sample it
+        free_entry(cached);
+        entries_.erase(it);
+        ++reloaded;
     }
 
     Entry e;
@@ -265,6 +275,7 @@ VkDescriptorSet TextureCache::get(VkCommandBuffer cmd, std::uint32_t tcw, std::u
     vkUpdateDescriptorSets(ctx_->device(), 1, &write, 0, nullptr);
 
     ++decoded;
+    e.content = texture_content_hash(e.info, vram_, vram_size_);
     VkDescriptorSet set = e.set;
     entries_.emplace(key, std::move(e));
     return set;

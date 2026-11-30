@@ -196,12 +196,53 @@ word does not fail a build, it draws**, and it draws something plausible enough 
 something else; the test sets each field alone with every other bit set, so a reader that is off by
 one picks up a neighbour and the failure names the field.
 
-Translucent strips are sorted back to front by their nearest vertex. **This is the fallback, not
-what the hardware does.** A real PowerVR sorts per pixel, so two translucent surfaces that
-intersect come out right and a per-strip sort cannot. Per-pixel sorting needs fragment stores and
-atomics, which the development machine has (`dream_render_probe` reports them), and is the quality
-refinement to make once a title shows the difference; a per-strip sort is what most Dreamcast
-rendering used for years and is right for everything but intersecting transparency.
+Translucent strips are split into triangles and sorted back to front by each triangle's nearest
+vertex. **This is the fallback, not what the hardware does.** A real PowerVR sorts per pixel, so
+two translucent surfaces that intersect come out right and a per-triangle sort cannot. Per-pixel
+sorting needs fragment stores and atomics, which the development machine has (`dream_render_probe`
+reports them), and is the quality refinement still to make.
+
+Seaman is the title that showed per strip was not enough. Its tank floor and rocks are two
+translucent passes over identical vertices, cut into strips differently: a faint teal layer sent
+first, then the opaque gravel base. Sorted per strip, the two changed order from one strip to the
+next and the floor came out in brown and teal bands. Per triangle, each triangle of one pass ties
+exactly with its twin in the other.
+
+**Exact ties keep submission order, the later on top,** which is what Flycast's per-pixel renderer
+does. A title can supply its own rule (`Renderer::translucent_tie`) through its extension
+(`games/<id>/native/`), and only Seaman does: on the console its teal layer, sent first, is on top
+of the gravel, and both use the GEQUAL comparison, so its rule draws the later of two tied GEQUAL
+triangles first. The reading behind it is that the hardware's sort compares fragments with the
+polygon's own depth test, under which a later fragment at the same depth wins. That is inferred
+from reference frames of the real game, not from documentation, so it stays in Seaman's code until
+it is shown to hold for other titles. Since the solid-pixel split below, the rule no longer decides
+Seaman's floor at all: the gravel is solid and drawn first, the teal is see-through and drawn over
+it, and two surfaces in different passes never tie. It now decides only ties between two
+see-through or two solid triangles.
+
+Seaman also puts solid things in the translucent list: the gravel, the rocks and the tank's side
+walls are translucent polygons whose every pixel has alpha 1. Sorted per pixel, such a pixel hides
+what is behind it. Sorted per triangle, a big wall or floor triangle whose nearest corner is close to
+the camera sorts last and is painted over what stands in front of it: rocks sank into the gravel
+from a high angle, and the walls cut through the floor and the water. So the translucent list is
+split per pixel, not per polygon, in two passes:
+
+1. **Solid pixels first, as if opaque, with depth writes on.** A pixel is solid when its colour
+   replaces what is behind it outright: the source factor is ONE or source alpha (it does not read
+   the destination), and the destination factor is ZERO, or one minus source alpha with alpha 1.
+   The depth buffer orders these exactly; they are drawn in the sorted order, so exact ties still
+   follow the tie order above.
+2. **Then the see-through pixels, sorted back to front**, depth-tested against the solid ones and
+   not writing depth. Each polygon's shader keeps only its own share (`mode` bits 10 and 11 in
+   `geometry.frag`), so no polygon is ever compared against depth it wrote itself.
+
+What remains approximate is the order among see-through pixels alone. `dream_render_view
+--no-occlusion` draws the list in one sorted pass instead, to compare. A first attempt wrote the
+solid pixels' depth in a pre-pass and then drew everything sorted: water in front of a solid wall
+was still painted over by the wall, because the water was drawn first and never wrote depth, and a
+polygon could fail against its own pre-pass depth when its strip was drawn whole in one pass and per
+triangle in the other (the odd triangles' vertices come in another order, and the interpolated
+depth differs in the last bit).
 
 **Modifier volumes are decoded but not drawn.** They need a stencil pass, and no captured Crazy
 Taxi frame so far contains one, so the code would be unverifiable. It is listed in "Not done"
@@ -356,6 +397,16 @@ cache drops the textures whose pixels lie in the written region
 replace what was decoded from those bytes before. The count it reports is also the measurement that
 exposed the problem above: about six textures a frame were being dropped at addresses inside the
 buffer being written.
+
+**Noticing what the guest wrote.** Nothing tells the cache when the game writes video memory itself,
+by CPU, store queue or DMA, and the cache key is only the texture's control words. A title that
+loads a new texture where an old one was went on showing the old one: Seaman's inventory backdrop
+(the grid of blue frames on a gradient) takes the address its tank wall texture had and was drawn
+black. Each cached texture therefore keeps a hash of its bytes (`texture_content_hash`), and the
+cache compares it once per frame for every texture the frame uses, decoding again on a change. The
+capture note and the end-of-run report count these as `reloaded`. Hashing is a few megabytes a
+frame at most; write tracking on video memory pages would be cheaper and is the refinement if that
+ever shows up in a profile.
 
 **A render to texture is always written back.** Bit 24 of `FB_W_SOF1` sends a render through the
 64-bit path, where the texture unit reads. The display reads only the 32-bit path, so such a render

@@ -16,10 +16,10 @@ constexpr std::uint32_t kFramesInFlight = 2;
 // The keyboard layout, in Control order. Scancodes rather than key codes, so the physical key is
 // the same wherever the layout puts the letter on it.
 constexpr SDL_Scancode kScancodes[static_cast<unsigned>(Control::Count)] = {
-    SDL_SCANCODE_UP,     SDL_SCANCODE_DOWN, SDL_SCANCODE_LEFT, SDL_SCANCODE_RIGHT,
-    SDL_SCANCODE_Z,      SDL_SCANCODE_X,    SDL_SCANCODE_A,    SDL_SCANCODE_S,
-    SDL_SCANCODE_RETURN, SDL_SCANCODE_Q,    SDL_SCANCODE_W,    SDL_SCANCODE_F12,
-    SDL_SCANCODE_F11,    SDL_SCANCODE_F10,  SDL_SCANCODE_F1,   SDL_SCANCODE_ESCAPE,
+    SDL_SCANCODE_UP,     SDL_SCANCODE_DOWN, SDL_SCANCODE_LEFT, SDL_SCANCODE_RIGHT,  SDL_SCANCODE_Z,
+    SDL_SCANCODE_X,      SDL_SCANCODE_A,    SDL_SCANCODE_S,    SDL_SCANCODE_RETURN, SDL_SCANCODE_Q,
+    SDL_SCANCODE_W,      SDL_SCANCODE_F12,  SDL_SCANCODE_F11,  SDL_SCANCODE_F10,    SDL_SCANCODE_F1,
+    SDL_SCANCODE_ESCAPE, SDL_SCANCODE_F2,   SDL_SCANCODE_F5,
 };
 
 // The same controls on a pad, so somebody rebinding a pad does not have to reach for the keyboard
@@ -33,7 +33,7 @@ constexpr SDL_GamepadButton kNavButtons[static_cast<unsigned>(Control::Count)] =
     SDL_GAMEPAD_BUTTON_INVALID,    SDL_GAMEPAD_BUTTON_INVALID,   SDL_GAMEPAD_BUTTON_START,
     SDL_GAMEPAD_BUTTON_INVALID,    SDL_GAMEPAD_BUTTON_INVALID,   SDL_GAMEPAD_BUTTON_INVALID,
     SDL_GAMEPAD_BUTTON_INVALID,    SDL_GAMEPAD_BUTTON_INVALID,   SDL_GAMEPAD_BUTTON_BACK,
-    SDL_GAMEPAD_BUTTON_EAST,
+    SDL_GAMEPAD_BUTTON_EAST,       SDL_GAMEPAD_BUTTON_INVALID,   SDL_GAMEPAD_BUTTON_INVALID,
 };
 }  // namespace
 
@@ -453,6 +453,26 @@ bool Window::poll() {
         pressed_[i] = now && !was;
     }
 
+    // The pointer. SDL reports it in window coordinates, which on a high-density display are not
+    // pixels; it is converted here so that it is in the same units as extent().
+    {
+        const Pointer before = pointer_;
+        float mx = 0, my = 0;
+        const SDL_MouseButtonFlags buttons = SDL_GetMouseState(&mx, &my);
+        int ww = 0, wh = 0, pw = 0, ph = 0;
+        SDL_GetWindowSize(window_, &ww, &wh);
+        SDL_GetWindowSizeInPixels(window_, &pw, &ph);
+        pointer_.over = window_ && SDL_GetMouseFocus() == window_ && ww > 0 && wh > 0;
+        if (pointer_.over) {
+            pointer_.x = mx * static_cast<float>(pw) / static_cast<float>(ww);
+            pointer_.y = my * static_cast<float>(ph) / static_cast<float>(wh);
+        }
+        pointer_.left = pointer_.over && (buttons & SDL_BUTTON_LMASK) != 0;
+        pointer_.right = pointer_.over && (buttons & SDL_BUTTON_RMASK) != 0;
+        pointer_.middle = pointer_.over && (buttons & SDL_BUTTON_MMASK) != 0;
+        pointer_.moved = pointer_.over && (pointer_.x != before.x || pointer_.y != before.y);
+    }
+
     // Seconds since the last poll, for the trigger ramp. Measured rather than assumed, so the ramp
     // takes the same wall time on a fast host as on a slow one.
     const std::uint64_t now_ns = SDL_GetTicksNS();
@@ -701,6 +721,53 @@ std::string default_bindings_path() {
     std::string path = std::string(dir) + "bindings.txt";
     SDL_free(dir);
     return path;
+}
+
+std::string default_mic_path() {
+    char* dir = SDL_GetPrefPath("dream-recomp", "dream-recomp");
+    if (!dir)
+        return {};
+    std::string path = std::string(dir) + "microphone.txt";
+    SDL_free(dir);
+    return path;
+}
+
+std::string default_enhancements_path(const std::string& game_id) {
+    char* dir = SDL_GetPrefPath("dream-recomp", "dream-recomp");
+    if (!dir || game_id.empty()) {
+        SDL_free(dir);
+        return {};
+    }
+    std::string path = std::string(dir) + "enhancements-" + game_id + ".txt";
+    SDL_free(dir);
+    return path;
+}
+
+void Window::set_cursor_hidden(bool hidden) {
+    if (hidden == cursor_hidden_)
+        return;
+    cursor_hidden_ = hidden;
+    if (hidden)
+        SDL_HideCursor();
+    else
+        SDL_ShowCursor();
+}
+
+bool window_to_image(float wx, float wy, float window_w, float window_h, float image_w,
+                     float image_h, float& gx, float& gy) {
+    if (window_w <= 0 || window_h <= 0 || image_w <= 0 || image_h <= 0)
+        return false;
+    // The same fit as Presenter::draw: shrink whichever axis has room to spare, centred.
+    const float image_aspect = image_w / image_h, window_aspect = window_w / window_h;
+    float drawn_w = window_w, drawn_h = window_h;
+    if (window_aspect > image_aspect)
+        drawn_w = window_w * image_aspect / window_aspect;
+    else
+        drawn_h = window_h * window_aspect / image_aspect;
+    const float left = (window_w - drawn_w) / 2, top = (window_h - drawn_h) / 2;
+    gx = (wx - left) / drawn_w * image_w;
+    gy = (wy - top) / drawn_h * image_h;
+    return gx >= 0 && gy >= 0 && gx < image_w && gy < image_h;
 }
 
 }  // namespace dream::render::vk

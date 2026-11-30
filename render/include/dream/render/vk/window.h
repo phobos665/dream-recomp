@@ -46,8 +46,25 @@ enum class Control : unsigned {
     ToggleFps,
     Menu,
     Back,
+    MicMenu,       // F2: the microphone screen
+    Enhancements,  // F5: the game's enhancements screen
     Count
 };
+
+// The host's mouse or trackpad, as of the last poll. Nothing reaches the guest from here unless a
+// game's extension asks for it (runtime/boot/game_extension.h): the Dreamcast pad has no pointer.
+struct Pointer {
+    bool over = false;   // over the window, and the window has the mouse
+    float x = 0, y = 0;  // in window pixels, the same units as extent()
+    bool moved = false;  // since the previous poll
+    bool left = false, right = false, middle = false;  // held
+};
+
+// Where a window position falls on the picture the presenter draws: the guest's image keeps its
+// aspect ratio and is centred, with bars on the spare axis (Presenter::draw). Returns false over a
+// bar. `gx`, `gy` are in image pixels, 0 to image_w and image_h.
+bool window_to_image(float wx, float wy, float window_w, float window_h, float image_w,
+                     float image_h, float& gx, float& gy);
 
 class Window {
 public:
@@ -89,6 +106,10 @@ public:
     // that backing out of a capture is not also the end of the run; Control::Back still reports
     // the press either way.
     void set_escape_quits(bool yes) noexcept { escape_quits_ = yes; }
+
+    const Pointer& pointer() const noexcept { return pointer_; }
+    // Hides the host's arrow over the window, for a game that draws its own pointer.
+    void set_cursor_hidden(bool hidden);
 
     // --- the guest pad, through the player's bindings ------------------------------------------
     //
@@ -157,6 +178,8 @@ private:
     bool pressed_[static_cast<unsigned>(Control::Count)]{};
     bool running_ = true;
     std::string error_;
+    Pointer pointer_;
+    bool cursor_hidden_ = false;
 
     // One binding resolved to the codes SDL actually compares against.
     struct Resolved {
@@ -191,5 +214,9 @@ private:
 // beside whichever game happened to be running. Empty when SDL cannot name such a place, which the
 // caller should treat as "do not persist" rather than as a failure.
 std::string default_bindings_path();
+// The microphone choice from the F2 screen, beside the bindings and for the same reasons.
+std::string default_mic_path();
+// One title's switches from the F5 screen, beside the bindings: "enhancements-<id>.txt".
+std::string default_enhancements_path(const std::string& game_id);
 
 }  // namespace dream::render::vk

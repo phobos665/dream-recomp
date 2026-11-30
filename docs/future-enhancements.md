@@ -227,8 +227,10 @@ mechanism is part of this job.
 `games/crazytaxi/crazytaxi.toml` and they are tied to the dump `sha1_1st_read` already records. The
 hook mechanism (`translator/`, `runtime/`) and the wider render target and aspect handling
 (`render/`, `runtime/boot/boot_main.cpp`) are shared, so the second title's widescreen is a
-fraction of the first's. There are no hand-written per-game C++ files and this does not introduce
-any; emitted code stays generated.
+fraction of the first's. Emitted code stays generated. (Hand-written per-game C++ now exists, in
+`games/<id>/native/` behind the small `GameExtension` interface, added for Seaman's pointer
+enhancement in December 2026; see docs/game-config.md. A widescreen hook would still be shared
+machinery with per-game addresses, not a per-game file.)
 
 **A 3.5-day slice exists and should not be mistaken for the feature.** It ships the anamorphic
 version: world correct, HUD stretched by 4/3. Useful as a stepping stone to prove the projection
