@@ -17,6 +17,7 @@
 #endif
 #include <ctime>
 #include <fstream>
+#include <functional>
 #include <iterator>
 #include <string>
 #include <unordered_map>
@@ -41,6 +42,7 @@
 #endif
 #include "dream/translator/config/game_config.h"
 #ifdef DREAM_WITH_AUDIO
+#include "dream/audio/mic.h"
 #include "dream/audio/sink.h"
 #endif
 #ifdef DREAM_WITH_RENDERER
@@ -50,6 +52,7 @@
 #include "dream/render/display_list.h"
 #include "dream/render/framebuffer.h"
 #include "dream/render/input_menu.h"
+#include "dream/render/mic_menu.h"
 #include "dream/render/overlay.h"
 #include "dream/render/vk/offscreen.h"
 #include "dream/render/vk/present.h"
@@ -311,7 +314,7 @@ struct Live {
         // picture. Deliberately not into the buffers screenshot() and capture() read: F12 and F11
         // are meant to produce the game's own pixels, which is what makes one comparable with
         // another and usable as a reference image.
-        if (show_fps || menu.is_open())
+        if (show_fps || menu.is_open() || mic_menu.is_open())
             presenter.upload(cmd, source, shown.width, shown.height,
                              [this](std::uint32_t* px, std::uint32_t w, std::uint32_t h) {
                                  if (show_fps)
@@ -319,6 +322,9 @@ struct Live {
                                  // Last, so the screen sits over the counter rather than under it.
                                  if (menu.is_open())
                                      menu.draw(px, w, w, h, window.devices());
+                                 if (mic_menu.is_open())
+                                     mic_menu.draw(px, w, w, h, mic_level ? mic_level() : 0.0f,
+                                                   mic_status ? mic_status() : std::string());
                              });
         else
             presenter.upload(cmd, source, shown.width, shown.height);
@@ -412,6 +418,19 @@ struct Live {
             rearm_escape = false;
             window.set_escape_quits(true);
         }
+        // One screen at a time: F2 does nothing over the binding screen, and the binding screen's
+        // keys do nothing over this one.
+        if (!menu.is_open() && window.pressed(Control::MicMenu)) {
+            if (mic_menu.is_open())
+                close_mic_menu();
+            else
+                open_mic_menu();
+            return;
+        }
+        if (mic_menu.is_open()) {
+            pump_mic_menu();
+            return;
+        }
         if (window.pressed(Control::Menu)) {
             if (menu.is_open())
                 close_menu();
@@ -483,6 +502,66 @@ struct Live {
             std::printf("bindings saved to %s\n", bindings_path.c_str());
         else
             std::fprintf(stderr, "cannot write the bindings to %s\n", bindings_path.c_str());
+    }
+
+    // --- the microphone screen -----------------------------------------------------------------
+
+    void pump_mic_menu() {
+        using dream::render::vk::Control;
+        if (window.pressed(Control::Back)) {
+            close_mic_menu();
+            return;
+        }
+        if (window.pressed(Control::Up))
+            mic_menu.move(-1);
+        if (window.pressed(Control::Down))
+            mic_menu.move(1);
+        if (!window.pressed(Control::Start) && !window.pressed(Control::A))
+            return;
+        switch (mic_menu.activate()) {
+            case dream::render::MicMenu::Action::Close:
+                close_mic_menu();
+                return;
+            case dream::render::MicMenu::Action::Choose: {
+                // Applied at once, so the meter answers while the screen is still up, and saved
+                // at once: there is nothing to nudge here, so one choice is one write.
+                const dream::render::MicChoice c = mic_menu.chosen();
+                if (!mic_apply || !mic_apply(c))
+                    return;  // the status line says why; the old choice is still marked
+                mic_choice = c;
+                mic_menu.set_current(c);
+                save_mic_choice();
+                return;
+            }
+            case dream::render::MicMenu::Action::None:
+                return;
+        }
+    }
+
+    void open_mic_menu() {
+        mic_menu.open(mic_devices ? mic_devices() : std::vector<std::string>{}, mic_choice,
+                      mic_attached && mic_apply != nullptr);
+        rearm_escape = false;
+        window.set_escape_quits(false);  // escape backs out of the screen, as on F1
+    }
+
+    void close_mic_menu() {
+        mic_menu.close();
+        rearm_escape = true;  // not until escape is released; see pump_menu()
+    }
+
+    void save_mic_choice() const {
+        if (mic_path.empty()) {
+            std::printf("microphone changed for this run only: no file to save it in\n");
+            return;
+        }
+        std::ofstream out(mic_path, std::ios::binary);
+        const std::string text = mic_choice.to_text();
+        out.write(text.data(), static_cast<std::streamsize>(text.size()));
+        if (out)
+            std::printf("microphone choice saved to %s\n", mic_path.c_str());
+        else
+            std::fprintf(stderr, "cannot write the microphone choice to %s\n", mic_path.c_str());
     }
 
     // Applied live, so a rebound control works the moment it is bound rather than after a restart.
@@ -691,6 +770,17 @@ struct Live {
     bool bindings_dirty = false;  // changed since the screen was opened
     // Escape closes the screen and also quits: quit stays disarmed until the key comes back up.
     bool rearm_escape = false;
+    // The microphone screen (F2). Unlike the binding screen it does not stop the guest: the level
+    // meter shows what the game is being sent, and the game only asks while it runs. The window
+    // knows nothing about capture; the launcher fills these in when the run has a microphone.
+    dream::render::MicMenu mic_menu;
+    bool mic_attached = false;
+    dream::render::MicChoice mic_choice;  // what the microphone hears now
+    std::string mic_path;                 // where a choice is saved; empty means this run only
+    std::function<std::vector<std::string>()> mic_devices;
+    std::function<bool(const dream::render::MicChoice&)> mic_apply;  // false: could not open it
+    std::function<float()> mic_level;
+    std::function<std::string()> mic_status;
     // --screenshot-at N / --capture-at N: the same thing F12 and F11 do, at the Nth presented
     // frame, for a run with nobody at the keyboard. These were environment variables, which is
     // fine for a one-off and wrong for something the documentation tells people to use.
@@ -732,7 +822,8 @@ std::string report_text(dream::System& sys, dream::hle::Bios& bios, const dream:
                         const char* stop, double host_seconds, const std::vector<char>& image,
                         std::uint32_t image_base, const dream::maple::Bus& maple,
                         const dream::maple::Controller* pad_ptr,
-                        const dream::maple::MemoryCard* card_ptr, const dream::aica::Aica& aica,
+                        const dream::maple::MemoryCard* card_ptr,
+                        const dream::maple::Microphone* mic_ptr, const dream::aica::Aica& aica,
                         const dream::holly::G2Dma& g2, const dream::holly::SysBlock& sb,
                         const dream::sh4::Dmac& dmac) {
     std::string s;
@@ -796,6 +887,13 @@ std::string report_text(dream::System& sys, dream::hle::Bios& bios, const dream:
                       static_cast<unsigned long long>(card_ptr->block_writes),
                       static_cast<unsigned long long>(card_ptr->media_info_reads),
                       static_cast<unsigned long long>(card_ptr->screen_writes));
+        s += buf;
+    }
+    if (mic_ptr) {
+        std::snprintf(buf, sizeof buf, "microphone: %llu polls, %llu samples delivered, %s\n",
+                      static_cast<unsigned long long>(mic_ptr->polls),
+                      static_cast<unsigned long long>(mic_ptr->samples_delivered),
+                      mic_ptr->sampling() ? "sampling at the stop" : "not sampling at the stop");
         s += buf;
     }
     {
@@ -1124,12 +1222,18 @@ void usage(const char* argv0, std::FILE* out) {
         "file\n"
         "                         that is not a card is refused, never overwritten.\n"
         "  --no-create-vmu        fail instead of creating a missing card\n"
+        "  --mic                  a microphone in socket 2 of the port A controller, where Seaman\n"
+        "                         looks for one, hearing the host's default recording device\n"
+        "  --mic-device NAME      the same, hearing the recording device whose name contains NAME\n"
+        "  --mic-silent           the same, hearing nothing, for runs that must repeat exactly\n"
+        "  --list-mics            list the host's recording devices and exit\n"
         "  --unthrottled          run as fast as the host can rather than at the guest's clock\n"
         "  --no-audio / --audio   force sound off, or on for a headless run\n"
         "\n"
         "In the window: arrow keys are the d-pad, Z X A S are A B X Y, return is start, Q and W\n"
-        "are the triggers, F10 toggles the frame-rate counter, F11 captures the frame, F12 writes\n"
-        "a screenshot, escape quits.\n"
+        "are the triggers, F1 opens the controller bindings, F2 chooses the microphone (with\n"
+        "--mic), F10 toggles the frame-rate counter, F11 captures the frame, F12 writes a\n"
+        "screenshot, escape quits.\n"
         "\n"
         "How long to run:\n"
         "  --max-frames N         stop after N guest frames. Without it, and without\n"
@@ -1194,6 +1298,12 @@ int main(int argc, char** argv) {
     // --no-create-vmu: fail rather than make a card when --vmu names nothing. For a scripted run
     // that should not be quietly writing files.
     bool no_create_vmu = false;
+    // --mic: a microphone in the port A controller's second socket. Opt-in, because a title that
+    // expects a rumble pack or a second card there would see a device it never asked for. It hears
+    // the host's default recording device, or the one --mic-device names; --mic-silent keeps the
+    // device but feeds it nothing, for runs that must repeat exactly.
+    bool with_mic = false, mic_silent = false, list_mics = false;
+    std::string mic_device;
     // --screenshot-presented: capture what reached the screen rather than the game's own
     // pixels. For looking at the display path -- overlays, letterboxing, the resolve.
     bool shot_presented = false;
@@ -1297,10 +1407,22 @@ int main(int argc, char** argv) {
             dump_vram = argv[++i];
         else if (!std::strcmp(argv[i], "--no-create-vmu"))
             no_create_vmu = true;
+        else if (!std::strcmp(argv[i], "--mic"))
+            with_mic = true;
+        else if (!std::strcmp(argv[i], "--mic-device") && i + 1 < argc) {
+            mic_device = argv[++i];
+            with_mic = true;
+        } else if (!std::strcmp(argv[i], "--mic-silent"))
+            with_mic = mic_silent = true;
+        else if (!std::strcmp(argv[i], "--list-mics"))
+            list_mics = true;
         else if (!std::strcmp(argv[i], "--screenshot-presented"))
             shot_presented = true;
         else if (!std::strcmp(argv[i], "--present-mode") && i + 1 < argc) {
             const char* m = argv[++i];
+#ifndef DREAM_WITH_RENDERER
+            (void)m;  // a headless build presents nothing, so any mode is accepted and ignored
+#else
             using PM = dream::render::vk::Window::PresentMode;
             if (!std::strcmp(m, "mailbox"))
                 present_mode = PM::Mailbox;
@@ -1312,6 +1434,7 @@ int main(int argc, char** argv) {
                 std::fprintf(stderr, "unknown present mode %s: vsync, mailbox or immediate\n", m);
                 return 2;
             }
+#endif
         } else if (!std::strcmp(argv[i], "--bindings") && i + 1 < argc) {
             bindings_file = argv[++i];
             bindings_file_set = true;
@@ -1384,6 +1507,24 @@ int main(int argc, char** argv) {
             usage(argv[0], stderr);
             return 2;
         }
+    }
+    if (list_mics) {
+#ifdef DREAM_WITH_AUDIO
+        std::string error;
+        const auto names = dream::audio::Mic::devices(error);
+        if (!error.empty()) {
+            std::fprintf(stderr, "%s\n", error.c_str());
+            return 1;
+        }
+        std::printf("recording devices (--mic-device takes any part of a name):\n");
+        for (const auto& n : names) std::printf("  %s\n", n.c_str());
+        if (names.empty())
+            std::printf("  none\n");
+        return 0;
+#else
+        std::fprintf(stderr, "this build has no audio (SDL3 was not found), so no microphones\n");
+        return 1;
+#endif
     }
     if (config.empty()) {
         std::fprintf(stderr, "--config is required\n");
@@ -1628,6 +1769,43 @@ int main(int argc, char** argv) {
         card_ptr = card.get();
         maple.attach_expansion(0, 0, std::move(card));
     }
+    // A microphone in the second slot, where the hardware's mic is plugged in.
+    dream::maple::Microphone* mic_ptr = nullptr;
+#ifdef DREAM_WITH_AUDIO
+    // The host side: SDL capture behind the interface the Maple device asks for samples through.
+    struct HostMic final : dream::maple::MicSource {
+        dream::audio::Mic capture;
+        void start(bool eight_khz) override { capture.start(eight_khz); }
+        void stop() override { capture.stop(); }
+        unsigned read(std::int16_t* out, unsigned max) override { return capture.read(out, max); }
+    };
+    // Declared after the bus, so destroyed before it: the Maple device never calls its source on
+    // the way out, and the capture closes its own device.
+    std::unique_ptr<HostMic> host_mic;
+#endif
+    if (with_mic) {
+        auto mic = std::make_unique<dream::maple::Microphone>();
+        mic_ptr = mic.get();
+#ifdef DREAM_WITH_AUDIO
+        // Always a host source, even when silent, so the F2 screen can switch a silent run on.
+        host_mic = std::make_unique<HostMic>();
+        if (mic_silent)
+            host_mic->capture.choose_silence();
+        else if (!host_mic->capture.choose(mic_device)) {
+            std::fprintf(stderr, "microphone: %s\n", host_mic->capture.error().c_str());
+            return 2;
+        }
+        mic->source = host_mic.get();
+        // Printed once the window has had its say: a saved F2 choice may change it.
+        if (!window_mode)
+            std::printf("microphone: port A socket 2, hearing %s\n",
+                        host_mic->capture.device_name().c_str());
+#else
+        std::printf("microphone: port A socket 2, hearing silence%s\n",
+                    mic_silent ? "" : ": this build has no audio (SDL3 was not found)");
+#endif
+        maple.attach_expansion(0, 1, std::move(mic));
+    }
     maple.attach(0, std::move(pad));
     sys.memory.map_mmio(dream::maple::Bus::kBase, dream::maple::Bus::kEnd, &maple);
     // Scripted controller presses (--press start@120,a@300): each is held for 8 frames.
@@ -1752,6 +1930,64 @@ int main(int argc, char** argv) {
             bindings_file_set ? bindings_file : dream::render::vk::default_bindings_path();
         live->load_bindings();
         std::printf("F1 (or a pad's select button) opens the controller bindings\n");
+        live->mic_attached = mic_ptr != nullptr;
+#ifdef DREAM_WITH_AUDIO
+        if (host_mic) {
+            using dream::render::MicChoice;
+            auto& cap = host_mic->capture;
+            live->mic_path = dream::render::vk::default_mic_path();
+            live->mic_devices = [] {
+                std::string error;
+                return dream::audio::Mic::devices(error);
+            };
+            live->mic_apply = [&cap](const MicChoice& c) {
+                switch (c.mode) {
+                    case MicChoice::Mode::Silent:
+                        cap.choose_silence();
+                        return true;
+                    case MicChoice::Mode::Device:
+                        return cap.choose(c.device);
+                    case MicChoice::Mode::Default:
+                        return cap.choose("");
+                }
+                return false;
+            };
+            live->mic_level = [&cap] { return cap.level(); };
+            live->mic_status = [&cap]() -> std::string {
+                if (cap.silent())
+                    return "hearing nothing";
+                if (!cap.error().empty())
+                    return cap.error();
+                if (cap.capturing())
+                    return "listening: " + cap.device_name();
+                return "ready; the game is not listening yet";
+            };
+            // What it hears now. A flag on the command line wins; otherwise the choice saved from
+            // this screen last time, if that device is still here.
+            MicChoice now;
+            if (mic_silent)
+                now.mode = MicChoice::Mode::Silent;
+            else if (!mic_device.empty()) {
+                now.mode = MicChoice::Mode::Device;
+                now.device = cap.device_name();
+            } else if (std::ifstream saved_file(live->mic_path, std::ios::binary);
+                       !live->mic_path.empty() && saved_file) {
+                const MicChoice saved =
+                    MicChoice::from_text(std::string((std::istreambuf_iterator<char>(saved_file)),
+                                                     std::istreambuf_iterator<char>()));
+                if (live->mic_apply(saved))
+                    now = saved;
+                else
+                    std::fprintf(stderr,
+                                 "microphone: the saved device \"%s\" is not here; using the "
+                                 "default\n",
+                                 saved.device.c_str());
+            }
+            live->mic_choice = now;
+            std::printf("microphone: port A socket 2, hearing %s. F2 chooses another\n",
+                        cap.device_name().c_str());
+        }
+#endif
         auto previous_render = std::move(pvr.on_render);
         pvr.on_render = [&live, previous_render](const std::vector<std::uint32_t>& stream) {
             if (previous_render)
@@ -1787,7 +2023,11 @@ int main(int argc, char** argv) {
                 paused_for += std::chrono::steady_clock::now() - paused_at;
             }
             // Scripted presses win while they are held, so --press still works with a window open.
-            if (replayed.empty() && (scripted.empty() || pad_ptr->state.buttons == 0xFFFFu))
+            // The microphone screen leaves the game running but holds the controller at rest, so
+            // the arrows that move its cursor do not also move the game.
+            if (live->mic_menu.is_open())
+                pad_ptr->state = dream::maple::ControllerState{};
+            else if (replayed.empty() && (scripted.empty() || pad_ptr->state.buttons == 0xFFFFu))
                 live->read_controls(pad_ptr->state);
             if (unthrottled)
                 return;
@@ -2129,6 +2369,16 @@ int main(int argc, char** argv) {
                     static_cast<unsigned long long>(sink.blocks),
                     static_cast<unsigned long long>(sink.dropped), sink.queued_samples());
     }
+    if (host_mic) {
+        const auto& cap = host_mic->capture;
+        std::printf(
+            "microphone capture: %llu samples captured, %llu trimmed as stale, device "
+            "opened %llu times%s%s\n",
+            static_cast<unsigned long long>(cap.captured),
+            static_cast<unsigned long long>(cap.trimmed),
+            static_cast<unsigned long long>(cap.opens), cap.error().empty() ? "" : "; ",
+            cap.error().c_str());
+    }
 #endif
     if (hash_file) {
         std::fprintf(hash_file, "%llu %llu %016llx %llu\n",
@@ -2236,8 +2486,9 @@ int main(int argc, char** argv) {
                         static_cast<double>(pcm.size() / 2) / 44100.0);
         }
     }
-    const std::string text = report_text(sys, bios, pvr, stop, host_s, bytes, cfg.link_address,
-                                         maple, pad_ptr, card_ptr, aica, g2, sysblock, dmac);
+    const std::string text =
+        report_text(sys, bios, pvr, stop, host_s, bytes, cfg.link_address, maple, pad_ptr, card_ptr,
+                    mic_ptr, aica, g2, sysblock, dmac);
     std::fputs(text.c_str(), stdout);
     {
         const std::string rel = suggest_relocations(sys, bytes, cfg.link_address, cfg.load_address,

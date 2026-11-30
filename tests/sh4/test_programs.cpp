@@ -6,6 +6,7 @@
 
 #include "dream/runtime/fenv.h"
 #include "dream/runtime/memory.h"
+#include "dream/runtime/sh4/abi.h"
 #include "dream/runtime/sh4/ctx.h"
 #include "dream/runtime/sh4/ops.h"
 
@@ -231,4 +232,58 @@ TEST_CASE("p13_slotcase: a switch case in the slot of a bt/s runs the slot once"
         dream::gen::slotcase(c, m);
         CHECK_MESSAGE(c.r[0] == k.result, "case " << k.index << " flag " << k.flag);
     }
+}
+
+namespace {
+// Records the pc each poll reports, which is what an interrupt would save as SPC, and delivers
+// nothing.
+struct PollRecorder final : dream::sh4::Hooks {
+    std::vector<std::uint32_t> pcs;
+    void on_poll(Ctx& c, dream::Memory&) override {
+        pcs.push_back(c.pc);
+        c.next_event = ~std::uint64_t{0};  // one poll is enough
+    }
+    void on_trapa(Ctx&, dream::Memory&, std::uint32_t) override {}
+    void on_rte(Ctx&, dream::Memory&) override {}
+    void on_untranslated(Ctx&, dream::Memory&, std::uint32_t) override {}
+};
+}  // namespace
+
+TEST_CASE("p15_resume: a poll on re-entry reports where the function was resumed") {
+    dream::BareMemory m;
+    load_image(m, "p15_resume.bin", 0x8C060000);
+    PollRecorder hooks;
+    dream::sh4::set_hooks(&hooks);
+    struct Restore {
+        ~Restore() { dream::sh4::set_hooks(nullptr); }
+    } restore;
+
+    // From the entry: the poll says the entry, and the whole body runs.
+    Ctx c = fresh();
+    c.next_event = 0;
+    c.r[0] = 10;
+    dream::gen::resume_fn(c, m);
+    REQUIRE(hooks.pcs.size() == 1);
+    CHECK(hooks.pcs[0] == 0x8C060000u);
+    CHECK(c.r[0] == 13u);
+
+    // Re-entered at the label inside the body, as run_guest does after a non-local return: the
+    // guest is at the label, so that is the pc an interrupt taken here must save. Reporting the
+    // entry made a task switched out here restart at the entry, prologue and all.
+    hooks.pcs.clear();
+    Ctx r = fresh();
+    r.next_event = 0;
+    r.r[0] = 10;
+    dream::sh4::resume_at(r, m, 0x8C060008u);
+    REQUIRE(hooks.pcs.size() == 1);
+    CHECK(hooks.pcs[0] == 0x8C060008u);
+    CHECK(r.r[0] == 12u);  // only the label's add ran
+}
+
+TEST_CASE("p14_nop0: 0x0000 in a JMP's delay slot runs as a NOP") {
+    dream::BareMemory m;
+    load_image(m, "p14_nop0.bin", 0x8C050000);
+    Ctx c = fresh();
+    dream::gen::nop0(c, m);
+    CHECK(c.r[0] == 42);
 }

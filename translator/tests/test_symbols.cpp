@@ -15,6 +15,12 @@ TEST_CASE("symbols: identifiers are sanitised") {
     CHECK(identifier_for("9lives") == "f_9lives");
     CHECK(identifier_for("switch") == "f_switch");
     CHECK(identifier_for("c") == "f_c");  // the emitted functions' parameter names
+    // Names the C and C++ libraries may define as macros, which no namespace protects: Seaman
+    // links the SDK's own _setjmp, and MSVC and glibc both define setjmp as a macro.
+    CHECK(identifier_for("_setjmp") == "f_setjmp");
+    CHECK(identifier_for("errno") == "f_errno");
+    CHECK(identifier_for("_assert") == "f_assert");
+    CHECK(identifier_for("_longjmp") == "longjmp");  // a function everywhere, not a macro
     CHECK(identifier_for("___") == "fn");
 }
 

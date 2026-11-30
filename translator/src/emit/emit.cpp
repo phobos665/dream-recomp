@@ -246,10 +246,13 @@ public:
         out << "static void " << name << "__resume(Ctx& c, Memory& m, std::uint32_t resume_pc) {\n";
         out << "    [[maybe_unused]] const std::uint32_t entry_pr = c.pr;\n";
         // Poll points record the exact guest pc first: an interrupt handler that switches tasks
-        // returns through RTE to SPC, and run_guest re-enters this function there.
+        // returns through RTE to SPC, and run_guest re-enters this function there. Re-entered at
+        // resume_pc, the guest is there and not at the entry. Seaman's scheduler saves this pc as
+        // a task's resume point; recording the entry made the task restart at the entry, run its
+        // prologue again over a live frame, and return through an overwritten return address.
         if (opt_.irq_checks)
-            out << "    if (c.cycles >= c.next_event) { c.pc = " << hexu(spec_.entry)
-                << "; deliver_irq(c, m); }\n";
+            out << "    if (c.cycles >= c.next_event) { c.pc = resume_pc ? resume_pc : "
+                << hexu(spec_.entry) << "; deliver_irq(c, m); }\n";
         out << "    if (resume_pc) {\n        switch (resume_pc) {\n";
         for (std::uint32_t b : blocks_)
             out << "            case " << hexu(b) << ": goto " << label(b) << ";\n";
@@ -1635,6 +1638,13 @@ private:
             case Op::FMOV_STORE_R0:
                 return lower_fp(pc, ins);
             default:
+                // 0x0000 is undocumented, and the SH-4 executes it as a NOP. Flycast decodes it as
+                // "nop0" for the same reason. Seaman puts it in the delay slot of the JMP that ends
+                // its startup dispatcher (0x0C0101D2). The decoder keeps it Invalid because
+                // discovery uses that to stop at zero padding and literal pools, so only execution
+                // treats it as a NOP.
+                if (ins.raw == 0x0000)
+                    return "/* nop0 */";
                 ++result_.unlowered;
                 note(pc, ins, "not lowered yet");
                 return "unimplemented(c, " + hexu(ins.raw) + ", " + hexu(pc) + ");";

@@ -94,3 +94,32 @@ TEST_CASE("switch: the index check bounds the table") {
     REQUIRE(sw.targets.size() == 2);
     CHECK(sw.targets[1] == 0x8C010024u);
 }
+
+TEST_CASE("switch: a bounded table keeps its in-range cases when one entry leaves the range") {
+    // GCC's dispatch, as in Seaman's memory-card save at 0x0C1FCB84, whose first entry is the
+    // default just past where the function being emitted ends:
+    //   +00 mov #3,r1 / +02 cmp/hs r1,r0 / +04 bf +0A / +06 bra +28 / +08 nop
+    //   +0A shll r0 / +0C mov r0,r1 / +0E mova tbl,r0 / +10 mov.w @(r0,r1),r0 / +12 braf r0
+    //   +14 nop / +16 nop / +18 tbl: 3 words relative to +16 / +1E nop
+    //   +20 case 1: rts, nop / +24 case 2: rts, nop / +28 default: rts, nop (outside the range)
+    Image img;
+    img.base = 0x0C010000u;
+    auto put16 = [&](std::uint16_t v) {
+        img.bytes.push_back(static_cast<std::uint8_t>(v));
+        img.bytes.push_back(static_cast<std::uint8_t>(v >> 8));
+    };
+    for (std::uint16_t w : std::initializer_list<std::uint16_t>{
+             0xE103, 0x3012, 0x8B01, 0xA00F, 0x0009, 0x4000, 0x6103, 0xC702,
+             0x001D, 0x0023, 0x0009, 0x0009, 0x0012, 0x000A, 0x000E, 0x0009,
+             0x000B, 0x0009, 0x000B, 0x0009, 0x000B, 0x0009})
+        put16(w);
+    const std::uint32_t jump_pc = img.base + 0x12;
+    SwitchTable sw;
+    REQUIRE(recover_switch(img, img.base + 0x0A, jump_pc, dream::sh4::decode(img.read16(jump_pc)),
+                           img.base, img.base + 0x28, sw));
+    CHECK(sw.table == img.base + 0x18);
+    CHECK(sw.relative_to_pc);
+    REQUIRE(sw.targets.size() == 2);
+    CHECK(sw.targets[0] == img.base + 0x20);
+    CHECK(sw.targets[1] == img.base + 0x24);
+}

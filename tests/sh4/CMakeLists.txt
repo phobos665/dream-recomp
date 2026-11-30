@@ -72,14 +72,16 @@ target_include_directories(dream_emit_tests SYSTEM PRIVATE ${DREAM_ROOT}/third_p
 target_link_libraries(dream_emit_tests PRIVATE dream::runtime)
 dream_target_defaults(dream_emit_tests)
 # Generated code is checked with the project's warning set; -Wconversion noise on the casts the
-# emitter writes is intentional feedback, not something to silence.
+# emitter writes is intentional feedback, not something to silence. dream_generated_sources adds
+# only the MSVC exceptions every target of emitted code needs.
+dream_generated_sources(${_gen_sources})
 add_test(NAME translator.programs COMMAND dream_emit_tests)
 
 # Runner used by the differential harness (tools/oracle): same generated programs, JSON context dump.
 add_executable(dream_sh4_runner runner.cpp ${_gen_sources})
 target_include_directories(dream_sh4_runner PRIVATE ${_gen_dir})
 target_link_libraries(dream_sh4_runner PRIVATE dream::runtime)
-dream_target_defaults(dream_sh4_runner)
+dream_target_defaults(dream_sh4_runner)  # its ${_gen_sources} got dream_generated_sources above
 
 # Differential test against Flycast's interpreter (docs/differential-harness.md); opt-in because it
 # needs the locally built oracle core.

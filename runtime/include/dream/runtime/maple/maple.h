@@ -27,6 +27,7 @@ enum Command : std::uint8_t {
     kBlockWrite = 0x0C,
     kGetLastError = 0x0D,
     kSetCondition = 0x0E,
+    kMicControl = 0x0F,
 };
 enum Reply : std::uint8_t {
     kDeviceStatus = 0x05,
@@ -44,6 +45,7 @@ enum Function : std::uint32_t {
     kLcd = 0x04000000,
     kClock = 0x08000000,
     kVibration = 0x00010000,
+    kMicrophone = 0x10000000,
 };
 
 // Payload builder for reply frames (words after the header, little-endian bytes).
@@ -161,6 +163,47 @@ public:
 private:
     std::vector<std::uint8_t> flash_ = std::vector<std::uint8_t>(kImageSize, 0);
     std::string path_;
+};
+
+// Where a microphone's sound comes from. The device asks the host for samples only while the game
+// has sampling switched on, so a source can keep its capture device closed the rest of the time.
+// Samples are signed 16-bit mono at the rate start() names: 8 kHz, or 11.025 kHz otherwise.
+class MicSource {
+public:
+    virtual ~MicSource() = default;
+    virtual void start(bool eight_khz) = 0;
+    virtual void stop() = 0;
+    // Up to `max` samples captured since the last call; fewer, or none, is normal.
+    virtual unsigned read(std::int16_t* out, unsigned max) = 0;
+};
+
+// The Dreamcast microphone, which plugs into a controller's expansion socket. Seaman wants it in
+// socket 2 of port A and stops on a "not connected" screen without it. The game runs its own speech
+// recogniser on the samples, so the device only has to deliver sound the way the hardware does.
+//
+// Protocol from Flycast's maple_microphone (GPL-2.0, ADR 1). The game polls with the mic control
+// command, whose first byte is a sub-command: 1 fetches samples, 2 switches sampling on or off and
+// picks the rate, 3 sets the gain, 4 and 5 are acknowledged and ignored. Without a source it
+// samples silence by returning no samples, as Flycast does when it has no host microphone.
+class Microphone final : public Device {
+public:
+    static constexpr unsigned kMaxSamples = 240;  // per reply, the count byte's limit in practice
+
+    // Not owned; null means silence. Never touched on destruction: the owner of the source closes
+    // it, and may well be destroyed first.
+    MicSource* source = nullptr;
+
+    std::uint32_t functions() const noexcept override { return kMicrophone; }
+    Reply handle(std::uint8_t command, const std::uint32_t* args, std::size_t nwords,
+                 Payload& out) override;
+
+    bool sampling() const noexcept { return sampling_; }
+    std::uint64_t polls = 0, samples_delivered = 0;
+
+private:
+    void set_sampling(bool on);
+    std::uint8_t gain_ = 0x0F;
+    bool sampling_ = false, eight_khz_ = false;
 };
 
 class Bus final : public mem::MmioHandler {

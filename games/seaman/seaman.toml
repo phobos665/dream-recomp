@@ -1,0 +1,62 @@
+# Seaman, MK-51048
+# Written by `dcdisc new-game`. Everything here is read off the disc or is the standard Katana
+# layout; nothing from the disc itself is ever committed.
+
+[game]
+id = "seaman"
+title = "Seaman"
+region = "USA"
+product = "MK-51048"
+
+[disc]
+image = "disc/Seaman (USA).gdi"
+
+[binary]
+path = "extracted/fs/1ST_READ.BIN"
+load_address = 0x8C010000    # where the console's BIOS loads the file
+link_address = 0x0C010000    # the same RAM through a different address; what the code assumes
+entry = 0x8C010000           # the first instruction
+
+# Addresses discovery does not reach, and regions the program copies and runs elsewhere, both go
+# here. Run the launcher with --suggest-config FILE and it writes them for you.
+[functions]
+# Katana SDK names, from tools/symbols/match_libs.py against the R9 libraries.
+symbols = "symbols.tsv"
+extra = [
+    # Sixteen initialisers that the startup loop at 0x0C0100C2 calls through a table of cached
+    # (0x8C...) pointers, one call each before main. Found by --suggest-config, 2026-11-30.
+    0x0C039124, 0x0C05D2BC, 0x0C06D8E4, 0x0C084BCC,
+    0x0C08894C, 0x0C08D380, 0x0C09B210, 0x0C09D718,
+    0x0C09F060, 0x0C0A5C90, 0x0C0AF3C4, 0x0C0C4644,
+    0x0C0CFBCC, 0x0C0E8F54, 0x0C0E99E4, 0x0C0F74A4,
+]
+
+# Exception and interrupt vectors. The startup code sets VBR to 0x8C000000 and copies these
+# handlers there. Found by --suggest-config, 2026-11-30.
+[[relocations]]   # VBR+0x000, the handler the interrupt path chains to
+source = 0x0C1FB098
+size = 0x34
+dest = 0x8C000000
+entry = 0x8C000000
+
+[[relocations]]   # VBR+0x100, general exceptions
+source = 0x0C1FB004
+size = 0x3C
+dest = 0x8C000100
+entry = 0x8C000100
+
+[[relocations]]   # VBR+0x400, TLB miss, the same code as VBR+0x100
+source = 0x0C1FB004
+size = 0x3C
+dest = 0x8C000400
+entry = 0x8C000400
+
+[[relocations]]   # VBR+0x600, interrupts
+source = 0x0C1FB03C
+size = 0x60
+dest = 0x8C000600
+entry = 0x8C000600
+
+# --suggest-config also lists a 48-byte copy of 0x0C278598 to 0x8C00F3FC. The source is in the
+# data at the end of the image, and the destination is near the top of the stack, where nothing
+# calls. It is a table copied into a local array, as in Ikaruga. Do not add it.

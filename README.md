@@ -67,6 +67,7 @@ how the repository can carry configs without carrying games.
 | Charge 'N Blast | yes | yes | boots, reads the disc, renders |
 | Ikaruga | yes | yes | boots, renders, saves to the memory card |
 | Rez | yes | yes | boots, saves to the memory card, plays Area 1 with sound (its stage overlays run on the interpreter) |
+| Seaman | yes | yes | creates and loads a habitat, runs the tank with sound, hears the host microphone (`--mic`, F2 picks the device) |
 
 One title is playable up to a point. If you bring your own game, expect it to translate, build, and
 then stop somewhere. The tooling for finding out where and why is the mature part of this project,

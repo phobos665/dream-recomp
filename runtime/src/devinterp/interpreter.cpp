@@ -843,6 +843,9 @@ struct Machine {
                 break;
 
             default:
+                // 0x0000 executes as a NOP on the SH-4 ("nop0" in Flycast), as in the emitter.
+                if (ins.raw == 0x0000)
+                    break;
                 // Delayed branches never reach here; BT/BF are handled by run(); LDTLB, the SH-4A
                 // forms and undefined words are faults, as in the emitter.
                 sh4::unimplemented(c, ins.raw, pc);

@@ -196,12 +196,23 @@ word does not fail a build, it draws**, and it draws something plausible enough 
 something else; the test sets each field alone with every other bit set, so a reader that is off by
 one picks up a neighbour and the failure names the field.
 
-Translucent strips are sorted back to front by their nearest vertex. **This is the fallback, not
-what the hardware does.** A real PowerVR sorts per pixel, so two translucent surfaces that
-intersect come out right and a per-strip sort cannot. Per-pixel sorting needs fragment stores and
-atomics, which the development machine has (`dream_render_probe` reports them), and is the quality
-refinement to make once a title shows the difference; a per-strip sort is what most Dreamcast
-rendering used for years and is right for everything but intersecting transparency.
+Translucent strips are split into triangles and sorted back to front by each triangle's nearest
+vertex. **This is the fallback, not what the hardware does.** A real PowerVR sorts per pixel, so
+two translucent surfaces that intersect come out right and a per-triangle sort cannot. Per-pixel
+sorting needs fragment stores and atomics, which the development machine has (`dream_render_probe`
+reports them), and is the quality refinement still to make.
+
+Seaman is the title that showed per strip was not enough. Its tank floor and rocks are two
+translucent passes over identical vertices, cut into strips differently: a faint teal layer sent
+first, then the opaque gravel base. Sorted per strip, the two changed order from one strip to the
+next and the floor came out in brown and teal bands. Per triangle, each triangle of one pass ties
+exactly with its twin in the other, and a tie rule decides. On the console the teal is on top
+everywhere, the pass sent first, and both use the GEQUAL depth comparison, so a tie between two
+GEQUAL triangles draws the later one first. The reading behind it: the hardware's sort compares
+fragments with the polygon's own depth test, and under "greater or equal" a later fragment at the
+same depth wins that comparison. This is inferred from the console's output (a reference frame of
+the real game), not from documentation. Ties under any other comparison keep submission order, the
+later on top, which is what Flycast's per-pixel renderer does.
 
 **Modifier volumes are decoded but not drawn.** They need a stencil pass, and no captured Crazy
 Taxi frame so far contains one, so the code would be unverifiable. It is listed in "Not done"

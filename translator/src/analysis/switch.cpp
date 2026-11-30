@@ -279,8 +279,8 @@ bool recover_switch(const Image& img, std::uint32_t block_start, std::uint32_t j
     }
     if (!have_base)
         return false;
-    if (const unsigned bound = table_bound(img, def_pc, index_reg);
-        bound != 0 && bound < max_entries)
+    const unsigned bound = table_bound(img, def_pc, index_reg);
+    if (bound != 0 && bound < max_entries)
         max_entries = bound;
     if (table_relative && base_reg_for_add != def.m && base_reg_for_add != 0) {
         std::uint32_t b2;
@@ -311,8 +311,19 @@ bool recover_switch(const Image& img, std::uint32_t block_start, std::uint32_t j
             target = base + static_cast<std::uint32_t>(entry);
         else  // SHC writes P1 addresses into the table, whatever segment the image is linked at
             target = rebase_to_segment(static_cast<std::uint32_t>(entry), range_lo);
-        if (target < range_lo || target >= range_hi || (target & 1))
+        if (target & 1)
             break;
+        if (target < range_lo || target >= range_hi) {
+            // With a bound the table's length is known, so an entry outside the range is a case
+            // that leaves it: skip it, and the dispatch's default reaches it through the function
+            // table. Without one this is how the scan finds the table's end. Seaman's memory-card
+            // save switches at 0x0C1FCB98 on 21 cases, and its first entry is the default at
+            // 0x0C1FCD52, just past where one of the overlapping functions there ends; stopping
+            // on it lost the other twenty and sent every case to the interpreter.
+            if (bound != 0)
+                continue;
+            break;
+        }
         // A table entry that lands on the table itself is a data word, not a target.
         if (target >= base && target < base + (k + 1) * out.entry_size)
             break;

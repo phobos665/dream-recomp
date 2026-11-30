@@ -280,6 +280,102 @@ Reply Controller::handle(std::uint8_t command, const std::uint32_t* args, std::s
     }
 }
 
+// ---- Microphone --------------------------------------------------------------------------------
+
+void Microphone::set_sampling(bool on) {
+    if (on == sampling_)
+        return;
+    sampling_ = on;
+    if (source) {
+        if (on)
+            source->start(eight_khz_);
+        else
+            source->stop();
+    }
+}
+
+Reply Microphone::handle(std::uint8_t command, const std::uint32_t* args, std::size_t nwords,
+                         Payload& out) {
+    switch (command) {
+        case kDeviceRequest:
+        case kAllStatusReq:
+            out.u32(kMicrophone);
+            out.u32(0xF0000000u);  // function data, as Flycast reports it
+            out.u32(0);
+            out.u32(0);
+            out.u8(0xFF);  // area code: all regions
+            out.u8(0);     // connector direction
+            out.str("MicDevice for Dreameye", 30);
+            out.str("Produced By or Under License From SEGA ENTERPRISES,LTD.", 60);
+            out.u16(0x012C);  // standby current, 30 mA
+            out.u16(0x012C);  // maximum current, 30 mA
+            return command == kDeviceRequest ? kDeviceStatus : kDeviceStatusAll;
+        case kDeviceReset:
+            set_sampling(false);
+            gain_ = 0x0F;
+            eight_khz_ = false;
+            return kDeviceReply;
+        case kDeviceKill:
+            return kDeviceReply;
+        case kMicControl: {
+            if (nwords < 2 || args[0] != kMicrophone)
+                return kUnknownFunction;
+            // The argument word's bytes in frame order: sub-command, DT1, then two unused here.
+            const std::uint8_t sub = static_cast<std::uint8_t>(args[1]);
+            const std::uint8_t dt1 = static_cast<std::uint8_t>(args[1] >> 8);
+            switch (sub) {
+                case 0x01: {  // fetch samples; DT1 carries the gain
+                    gain_ = dt1;
+                    ++polls;
+                    std::int16_t samples[kMaxSamples];
+                    unsigned n = 0;
+                    if (sampling_ && source)
+                        n = std::min(source->read(samples, kMaxSamples), kMaxSamples);
+                    samples_delivered += n;
+                    out.u32(kMicrophone);
+                    // Status: bit 2 sampling, bit 0 the 8 kHz rate. The overflow and u-law bits
+                    // stay clear: samples are linear and the source never overruns the reply.
+                    out.u8(static_cast<std::uint8_t>((sampling_ ? 0x04u : 0u) |
+                                                     (eight_khz_ ? 0x01u : 0u)));
+                    out.u8(gain_);
+                    out.u8(0);
+                    out.u8(static_cast<std::uint8_t>(n));
+                    // Two samples a word, the last word padded when the count is odd. Byte order
+                    // follows Flycast, which copies host little-endian samples straight through;
+                    // to be confirmed against what Seaman's recogniser expects once real sound
+                    // reaches it.
+                    for (unsigned i = 0; i < n; ++i)
+                        out.u16(static_cast<std::uint16_t>(samples[i]));
+                    if (n & 1u)
+                        out.u16(0);
+                    return kDataTransfer;
+                }
+                case 0x02: {  // sampling on (DT1 bit 7) or off, rate in DT1 bits 3:2
+                    const bool eight = ((dt1 >> 2) & 3u) == 1u;
+                    const bool on = (dt1 & 0x80u) != 0;
+                    if (eight != eight_khz_ && sampling_ && on) {
+                        set_sampling(false);  // the source restarts at the new rate
+                    }
+                    eight_khz_ = eight;
+                    set_sampling(on);
+                    return kDeviceReply;
+                }
+                case 0x03:  // amplifier gain
+                    gain_ = dt1;
+                    return kDeviceReply;
+                case 0x04:  // EXTU bit
+                case 0x05:  // volume mode
+                case kTransmitAgain:
+                    return kDeviceReply;
+                default:
+                    return kUnknownFunction;
+            }
+        }
+        default:
+            return kUnknownCommand;
+    }
+}
+
 // ---- Bus -----------------------------------------------------------------------------------
 
 Bus::Bus(sched::Scheduler& sched, holly::Intc& holly, mem::DcMemory& memory)

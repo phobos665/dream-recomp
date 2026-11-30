@@ -16,10 +16,10 @@ constexpr std::uint32_t kFramesInFlight = 2;
 // The keyboard layout, in Control order. Scancodes rather than key codes, so the physical key is
 // the same wherever the layout puts the letter on it.
 constexpr SDL_Scancode kScancodes[static_cast<unsigned>(Control::Count)] = {
-    SDL_SCANCODE_UP,     SDL_SCANCODE_DOWN, SDL_SCANCODE_LEFT, SDL_SCANCODE_RIGHT,
-    SDL_SCANCODE_Z,      SDL_SCANCODE_X,    SDL_SCANCODE_A,    SDL_SCANCODE_S,
-    SDL_SCANCODE_RETURN, SDL_SCANCODE_Q,    SDL_SCANCODE_W,    SDL_SCANCODE_F12,
-    SDL_SCANCODE_F11,    SDL_SCANCODE_F10,  SDL_SCANCODE_F1,   SDL_SCANCODE_ESCAPE,
+    SDL_SCANCODE_UP,     SDL_SCANCODE_DOWN, SDL_SCANCODE_LEFT, SDL_SCANCODE_RIGHT,  SDL_SCANCODE_Z,
+    SDL_SCANCODE_X,      SDL_SCANCODE_A,    SDL_SCANCODE_S,    SDL_SCANCODE_RETURN, SDL_SCANCODE_Q,
+    SDL_SCANCODE_W,      SDL_SCANCODE_F12,  SDL_SCANCODE_F11,  SDL_SCANCODE_F10,    SDL_SCANCODE_F1,
+    SDL_SCANCODE_ESCAPE, SDL_SCANCODE_F2,
 };
 
 // The same controls on a pad, so somebody rebinding a pad does not have to reach for the keyboard
@@ -33,7 +33,7 @@ constexpr SDL_GamepadButton kNavButtons[static_cast<unsigned>(Control::Count)] =
     SDL_GAMEPAD_BUTTON_INVALID,    SDL_GAMEPAD_BUTTON_INVALID,   SDL_GAMEPAD_BUTTON_START,
     SDL_GAMEPAD_BUTTON_INVALID,    SDL_GAMEPAD_BUTTON_INVALID,   SDL_GAMEPAD_BUTTON_INVALID,
     SDL_GAMEPAD_BUTTON_INVALID,    SDL_GAMEPAD_BUTTON_INVALID,   SDL_GAMEPAD_BUTTON_BACK,
-    SDL_GAMEPAD_BUTTON_EAST,
+    SDL_GAMEPAD_BUTTON_EAST,       SDL_GAMEPAD_BUTTON_INVALID,
 };
 }  // namespace
 
@@ -699,6 +699,15 @@ std::string default_bindings_path() {
     if (!dir)
         return {};
     std::string path = std::string(dir) + "bindings.txt";
+    SDL_free(dir);
+    return path;
+}
+
+std::string default_mic_path() {
+    char* dir = SDL_GetPrefPath("dream-recomp", "dream-recomp");
+    if (!dir)
+        return {};
+    std::string path = std::string(dir) + "microphone.txt";
     SDL_free(dir);
     return path;
 }

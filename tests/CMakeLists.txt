@@ -16,6 +16,11 @@ if(Python3_FOUND)
   set_tests_properties(dcdisc.pytest PROPERTIES
     ENVIRONMENT "DCDISC_LIBCHDR=$<TARGET_FILE:chdr>;PYTHONPATH=${DREAM_ROOT}/tools/dcdisc"
     SKIP_REGULAR_EXPRESSION "No module named pytest")
+  # The SDK symbol matcher, against synthetic ELF objects: no SDK files are needed.
+  add_test(NAME symbols.pytest
+    COMMAND ${Python3_EXECUTABLE} -m pytest -q ${DREAM_ROOT}/tools/symbols/tests
+    WORKING_DIRECTORY ${DREAM_ROOT}/tools/symbols)
+  set_tests_properties(symbols.pytest PROPERTIES SKIP_REGULAR_EXPRESSION "No module named pytest")
 else()
   message(STATUS "Python3 not found: dcdisc tests not registered")
 endif()

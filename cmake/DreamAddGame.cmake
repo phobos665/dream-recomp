@@ -109,10 +109,11 @@ function(dream_add_game id)
     target_compile_definitions(${id}_boot PRIVATE DREAM_WITH_AUDIO)
   endif()
   dream_target_defaults(${id}_boot)
+  dream_generated_sources(${_units})
   if(NOT MSVC)
     # Tens of megabytes of generated C++: keep the optimiser modest so the edit-build-run loop
     # stays short.
-    set_source_files_properties(${_units} PROPERTIES COMPILE_OPTIONS "-O1")
+    set_property(SOURCE ${_units} APPEND PROPERTY COMPILE_OPTIONS -O1)
   endif()
 
   if(ARG_BOOT_TEST AND DREAM_DEV_INTERPRETER AND EXISTS ${_dir}/../${id}.chd)

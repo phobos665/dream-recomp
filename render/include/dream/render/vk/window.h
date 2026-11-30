@@ -46,6 +46,7 @@ enum class Control : unsigned {
     ToggleFps,
     Menu,
     Back,
+    MicMenu,  // F2: the microphone screen
     Count
 };
 
@@ -191,5 +192,7 @@ private:
 // beside whichever game happened to be running. Empty when SDL cannot name such a place, which the
 // caller should treat as "do not persist" rather than as a failure.
 std::string default_bindings_path();
+// The microphone choice from the F2 screen, beside the bindings and for the same reasons.
+std::string default_mic_path();
 
 }  // namespace dream::render::vk
