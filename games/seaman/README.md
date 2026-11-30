@@ -35,6 +35,8 @@ games/seaman/cache/      memory cards, screenshots and captures from your runs
   Kamui not at all; a later SDK added with a second `--sdk` fills the gaps
 - `checklist-report.md`: the disc verification report from `dcdisc inspect`
 - `CMakeLists.txt`: `dream_add_game(seaman TITLE "Seaman")`
+- `native/seaman_extension.cpp`: Seaman's own C++, compiled into this launcher only
+  (`docs/game-config.md`): the renderer's tie rule for this title, and the enhancements on F5
 
 ## Running
 
@@ -57,6 +59,17 @@ The microphone:
 - The game runs its own speech recogniser (`ASR16V2_AEV200_FLOAT_4B.LNG`) on what it is sent, so
   nothing in the game is replaced: the runtime only has to deliver sound the way the hardware did.
 
+Enhancements (**F5**), each off until switched on there and saved for later runs:
+
+- **Mouse or trackpad moves the hand.** The hand goes straight to the pointer, without the stick's
+  speed limit; the left button is A and the right is B, and the host's arrow hides over the
+  picture. The stick still works whenever the mouse is still. The hand is one object at
+  `0x0C2B4CC4` (X and Y floats at +0x12C, the state at +0x188 where 6 is hidden, the
+  frames-until-hidden counter at +0x18C), found by diffing `--dump-ram` from runs with the stick
+  still and held right, then `DREAM_WATCH_WRITE` on the position. The enhancement writes what the
+  game's own move code writes. It checks the object first and does nothing on a screen without it;
+  the inventory screen has not been checked.
+
 Seaman lives in real time: the creature ages between sessions by the console clock, which the
 launcher takes from the host. `--rtc-seed SECONDS` fixes it, which also fixes the game's random
 choices, since it seeds them from the clock.
@@ -70,5 +83,12 @@ choices, since it seeds them from the clock.
 - The tank draws as on the console: a teal floor with the gravel faint over it, and teal-tinted
   rocks. The floor and rocks are two translucent passes over identical vertices (a faint teal
   layer, then the opaque gravel), which a per-strip sort drew in bands; the renderer now sorts per
-  triangle with a tie rule for the GEQUAL comparison Seaman uses (`docs/runtime-render.md`). The
-  black slabs at the edges are the tank's side walls, dark on the console too.
+  triangle. Seaman's extension adds a tie rule for the GEQUAL comparison it uses, kept out of the
+  shared renderer until it is shown to hold elsewhere (`docs/runtime-render.md`).
+- Gravel, rocks and side walls are solid but sent as translucent. The renderer draws such solid
+  pixels first, as if opaque, so rocks no longer sink into the gravel and the walls no longer cut
+  the floor and the water.
+- The inventory backdrop reuses the tank wall texture's address in video memory; the texture cache
+  now notices the rewrite, where it used to keep drawing the old texture (black).
+- Not yet working: placing the egg from the inventory (right trigger and X). The game says it is
+  saving, then the egg is back in the inventory.

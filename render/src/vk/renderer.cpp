@@ -473,24 +473,38 @@ void Renderer::draw(VkCommandBuffer cmd, const Frame& frame, const FrameGeometry
     // first, then punch-through (opaque with holes, so it can also write depth), then translucent
     // blended over the result.
     //
-    // Translucent polygons are sorted back to front per strip. That is the fallback the hardware
-    // does not need: a real PowerVR sorts per pixel, so two translucent surfaces that intersect
-    // come out right and a per-strip sort cannot. Per-pixel sorting is a later refinement
-    // (docs/runtime-render.md); a per-strip sort is what most Dreamcast rendering used for years
-    // and is right for all but intersecting transparency.
+    // Translucent polygons are sorted back to front per triangle. The hardware sorts per pixel,
+    // which nothing short of order-independent transparency reproduces (docs/runtime-render.md);
+    // per triangle is the closest a sort gets, and Flycast's renderers without OIT offer the same.
+    // Per strip was not close enough: Seaman draws its tank floor twice over the same vertices, a
+    // faint teal layer and an opaque gravel base, cut into strips differently, so per strip the
+    // two passes changed order from strip to strip and the floor came out in bands. Per triangle,
+    // the two passes over one triangle tie exactly, and submission order or the title's own tie
+    // rule (translucent_tie) decides.
     struct Item {
         const Polygon* poly;
         float depth;  // 1/w: larger is nearer
         bool blended;
         bool alpha_test;
+        std::uint32_t first, count;  // the vertices to draw: the whole strip, or one triangle
+        bool flip_winding;           // an odd triangle of a strip, drawn on its own
     };
     std::vector<Item> items;
     const auto add_list = [&](ListType list, bool blended, bool alpha_test) {
         for (const Polygon& p : frame.lists[static_cast<unsigned>(list)]) {
-            float nearest = 0.0f;
-            for (std::uint32_t i = 0; i < p.count; ++i)
-                nearest = std::max(nearest, frame.vertices[p.first + i].z);
-            items.push_back({&p, nearest, blended, alpha_test});
+            if (!blended) {
+                float nearest = 0.0f;
+                for (std::uint32_t i = 0; i < p.count; ++i)
+                    nearest = std::max(nearest, frame.vertices[p.first + i].z);
+                items.push_back({&p, nearest, blended, alpha_test, p.first, p.count, false});
+                continue;
+            }
+            for (std::uint32_t i = 0; i + 2 < p.count; ++i) {
+                const float nearest =
+                    std::max({frame.vertices[p.first + i].z, frame.vertices[p.first + i + 1].z,
+                              frame.vertices[p.first + i + 2].z});
+                items.push_back({&p, nearest, blended, alpha_test, p.first + i, 3u, (i & 1u) != 0});
+            }
         }
     };
     add_list(ListType::Opaque, false, false);
@@ -500,23 +514,76 @@ void Renderer::draw(VkCommandBuffer cmd, const Frame& frame, const FrameGeometry
     // Back to front: the farthest surface has the smallest 1/w and must be drawn first.
     std::stable_sort(items.begin() + static_cast<std::ptrdiff_t>(translucent_start), items.end(),
                      [](const Item& a, const Item& b) { return a.depth < b.depth; });
+    // Exact ties. The stable sort leaves each run of equal depth in submission order, the later on
+    // top. A title's own rule (translucent_tie) may move a later triangle ahead of the earlier ones
+    // it ties with, which leaves the earlier on top instead.
+    if (translucent_tie) {
+        for (std::size_t run = translucent_start; run < items.size();) {
+            std::size_t end = run + 1;
+            while (end < items.size() && items[end].depth == items[run].depth) ++end;
+            for (std::size_t k = run + 1; k < end; ++k) {
+                const Item moving = items[k];
+                std::size_t j = k;
+                while (j > run && translucent_tie(*items[j - 1].poly, *moving.poly)) {
+                    items[j] = items[j - 1];
+                    --j;
+                }
+                items[j] = moving;
+            }
+            run = end;
+        }
+    }
+
+    // Solid pixels within the translucent list. Seaman puts solid things there too: its gravel,
+    // rocks and tank walls are translucent polygons whose every pixel has alpha 1. Sorted per
+    // pixel, as the hardware does, such a pixel hides whatever lies behind it and shows through
+    // whatever see-through surface lies in front; sorted per triangle, a large wall or floor
+    // triangle whose nearest corner is close sorts last and is painted over things standing in
+    // front of it, water included. So the list is split by pixel, not by polygon. Its solid
+    // pixels, those that replace the colour behind them outright, are drawn first, as if opaque:
+    // with depth writes on, the depth buffer orders them exactly, and the order they are drawn in
+    // decides only exact ties, where the sorted order with its tie rule stands. Then the rest, the
+    // pixels that really are see-through, blend back to front over them, tested against that
+    // depth. Only the order among see-through pixels still rests on the sort.
+    //
+    // A pixel is solid when the destination factor is zero for it: always for ZERO, and for one
+    // minus source alpha where alpha is 1. The source factor must not read the destination either,
+    // so only ONE and source alpha qualify; a multiplying blend (destination colour, ZERO) is a
+    // filter over what is behind it, not a surface.
+    enum class Share { Whole, Solid, SeeThrough };
+    const auto solid_kind = [](const Polygon& p) {
+        const std::uint32_t src = tsp_src_instr(p.tsp) & 7u;
+        const std::uint32_t dst = tsp_dst_instr(p.tsp) & 7u;
+        constexpr std::uint32_t kOne = 1, kSrcAlpha = 4, kZero = 0, kInverseSrcAlpha = 5;
+        if (src != kOne && src != kSrcAlpha)
+            return 0;  // never solid
+        if (dst == kZero)
+            return 2;                            // every pixel solid
+        return dst == kInverseSrcAlpha ? 1 : 0;  // solid where alpha is 1
+    };
 
     VkPipeline bound = VK_NULL_HANDLE;
-    for (const Item& item : items) {
+    const auto draw_item = [&](const Item& item, Share share) {
         const Polygon& p = *item.poly;
         PipelineKey key{};
         key.depth_mode = isp_depth_mode(p.isp) & 7u;
-        // A translucent surface tests depth but does not write it: writing would hide surfaces
-        // behind it that still have to be blended in.
-        key.depth_write = (item.blended || isp_z_write_disable(p.isp)) ? 0u : 1u;
+        // A see-through surface tests depth but does not write it: writing would hide surfaces
+        // behind it that still have to be blended in. Solid pixels write it, as opaque ones do.
+        key.depth_write = isp_z_write_disable(p.isp) ? 0u : 1u;
+        if (item.blended)
+            key.depth_write = share == Share::Solid ? 1u : 0u;
         key.cull_mode = isp_cull_mode(p.isp) & 3u;
+        // A strip alternates winding, so its odd triangles drawn alone wind the other way: the
+        // face that counts as the back swaps with them. Modes 0 and 1 do not cull.
+        if (item.flip_winding && key.cull_mode >= 2)
+            key.cull_mode ^= 1u;
         key.blend = item.blended ? 1u : 0u;
         key.src_blend = tsp_src_instr(p.tsp) & 7u;
         key.dst_blend = tsp_dst_instr(p.tsp) & 7u;
         key.padding = 0;
         VkPipeline pipeline = pipeline_for(key);
         if (!pipeline)
-            continue;
+            return;
         if (pipeline != bound) {
             vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, pipeline);
             bound = pipeline;
@@ -552,6 +619,10 @@ void Renderer::draw(VkCommandBuffer cmd, const Frame& frame, const FrameGeometry
         push.mode |= static_cast<std::int32_t>(tsp_fog_control(p.tsp) << 7);
         if (tsp_colour_clamp(p.tsp))
             push.mode |= 512;
+        if (share == Share::Solid && solid_kind(p) == 1)
+            push.mode |= 1024;  // keep only the pixels with alpha 1
+        if (share == Share::SeeThrough)
+            push.mode |= 2048;  // keep only the pixels the solid pass left
         if (item.blended)
             ++blended_polygons;
         push.alpha_ref = geometry.alpha_ref;
@@ -562,9 +633,26 @@ void Renderer::draw(VkCommandBuffer cmd, const Frame& frame, const FrameGeometry
         push.clip[3] = p.clip_y1;
         vkCmdPushConstants(cmd, layout_, VK_SHADER_STAGE_VERTEX_BIT | VK_SHADER_STAGE_FRAGMENT_BIT,
                            0, sizeof push, &push);
-        vkCmdDraw(cmd, p.count, 1, p.first, 0);
+        vkCmdDraw(cmd, item.count, 1, item.first, 0);
         ++drawn_polygons;
-        drawn_vertices += p.count;
+        drawn_vertices += item.count;
+    };
+
+    for (std::size_t i = 0; i < translucent_start; ++i) draw_item(items[i], Share::Whole);
+    if (disable_translucent_occlusion) {
+        for (std::size_t i = translucent_start; i < items.size(); ++i)
+            draw_item(items[i], Share::Whole);
+        return;
+    }
+    for (std::size_t i = translucent_start; i < items.size(); ++i)
+        if (solid_kind(*items[i].poly) != 0)
+            draw_item(items[i], Share::Solid);
+    for (std::size_t i = translucent_start; i < items.size(); ++i) {
+        const int kind = solid_kind(*items[i].poly);
+        if (kind == 0)
+            draw_item(items[i], Share::Whole);
+        else if (kind == 1)
+            draw_item(items[i], Share::SeeThrough);
     }
 }
 

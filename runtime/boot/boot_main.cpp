@@ -41,6 +41,8 @@
 #include "dream/runtime/devinterp/replay.h"
 #endif
 #include "dream/translator/config/game_config.h"
+
+#include "game_extension.h"
 #ifdef DREAM_WITH_AUDIO
 #include "dream/audio/mic.h"
 #include "dream/audio/sink.h"
@@ -50,6 +52,7 @@
 
 #include "dream/render/background.h"
 #include "dream/render/display_list.h"
+#include "dream/render/enhancement_menu.h"
 #include "dream/render/framebuffer.h"
 #include "dream/render/input_menu.h"
 #include "dream/render/mic_menu.h"
@@ -314,7 +317,7 @@ struct Live {
         // picture. Deliberately not into the buffers screenshot() and capture() read: F12 and F11
         // are meant to produce the game's own pixels, which is what makes one comparable with
         // another and usable as a reference image.
-        if (show_fps || menu.is_open() || mic_menu.is_open())
+        if (show_fps || menu.is_open() || mic_menu.is_open() || enh_menu.is_open())
             presenter.upload(cmd, source, shown.width, shown.height,
                              [this](std::uint32_t* px, std::uint32_t w, std::uint32_t h) {
                                  if (show_fps)
@@ -325,6 +328,8 @@ struct Live {
                                  if (mic_menu.is_open())
                                      mic_menu.draw(px, w, w, h, mic_level ? mic_level() : 0.0f,
                                                    mic_status ? mic_status() : std::string());
+                                 if (enh_menu.is_open())
+                                     enh_menu.draw(px, w, w, h);
                              });
         else
             presenter.upload(cmd, source, shown.width, shown.height);
@@ -418,8 +423,19 @@ struct Live {
             rearm_escape = false;
             window.set_escape_quits(true);
         }
-        // One screen at a time: F2 does nothing over the binding screen, and the binding screen's
-        // keys do nothing over this one.
+        // One screen at a time: F2 and F5 do nothing over the binding screen or each other, and the
+        // binding screen's keys do nothing over them.
+        if (!menu.is_open() && !mic_menu.is_open() && window.pressed(Control::Enhancements)) {
+            if (enh_menu.is_open())
+                close_enhancement_menu();
+            else
+                open_enhancement_menu();
+            return;
+        }
+        if (enh_menu.is_open()) {
+            pump_enhancement_menu();
+            return;
+        }
         if (!menu.is_open() && window.pressed(Control::MicMenu)) {
             if (mic_menu.is_open())
                 close_mic_menu();
@@ -548,6 +564,105 @@ struct Live {
     void close_mic_menu() {
         mic_menu.close();
         rearm_escape = true;  // not until escape is released; see pump_menu()
+    }
+
+    // --- the enhancements screen (F5) ----------------------------------------------------------
+    //
+    // The title's own switches (game_extension.h). Like the microphone screen it leaves the game
+    // running with the controller at rest, so a switch can be tried while watching what it does.
+
+    void pump_enhancement_menu() {
+        using dream::render::vk::Control;
+        if (window.pressed(Control::Back)) {
+            close_enhancement_menu();
+            return;
+        }
+        if (window.pressed(Control::Up))
+            enh_menu.move(-1);
+        if (window.pressed(Control::Down))
+            enh_menu.move(1);
+        if (!window.pressed(Control::Start) && !window.pressed(Control::A))
+            return;
+        switch (enh_menu.activate()) {
+            case dream::render::EnhancementMenu::Action::Close:
+                close_enhancement_menu();
+                return;
+            case dream::render::EnhancementMenu::Action::Toggled: {
+                const auto& e = enh_menu.items()[static_cast<std::size_t>(enh_menu.toggled())];
+                if (extension)
+                    extension->set_enhancement(e.key, e.on);
+                enhancements = enh_menu.items();
+                save_enhancements();
+                return;
+            }
+            case dream::render::EnhancementMenu::Action::None:
+                return;
+        }
+    }
+
+    void open_enhancement_menu() {
+        enh_menu.open(game_title, enhancements);
+        rearm_escape = false;
+        window.set_escape_quits(false);  // escape backs out of the screen, as on F1
+    }
+
+    void close_enhancement_menu() {
+        enh_menu.close();
+        rearm_escape = true;  // not until escape is released; see pump_menu()
+    }
+
+    // The title's switches as last saved, applied to the extension. A missing file is the first
+    // run: everything stays off.
+    void load_enhancements() {
+        enhancements.clear();
+        if (!extension)
+            return;
+        for (const dream::boot::EnhancementInfo& i : extension->enhancements())
+            enhancements.push_back({i.key, i.label, i.note, false});
+        if (std::ifstream in(enhancements_path, std::ios::binary); !enhancements_path.empty() && in)
+            dream::render::enhancements_from_text(
+                std::string((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>()),
+                enhancements);
+        for (const dream::render::Enhancement& e : enhancements)
+            if (e.on) {
+                extension->set_enhancement(e.key, true);
+                std::printf("enhancement on: %s\n", e.key.c_str());
+            }
+    }
+
+    void save_enhancements() const {
+        if (enhancements_path.empty()) {
+            std::printf("enhancements changed for this run only: no file to save them in\n");
+            return;
+        }
+        std::ofstream out(enhancements_path, std::ios::binary);
+        const std::string text = dream::render::enhancements_to_text(enhancements);
+        out.write(text.data(), static_cast<std::streamsize>(text.size()));
+        if (out)
+            std::printf("enhancements saved to %s\n", enhancements_path.c_str());
+        else
+            std::fprintf(stderr, "cannot write the enhancements to %s\n",
+                         enhancements_path.c_str());
+    }
+
+    // The pointer as the title sees it: over the picture, in guest pixels. Nothing while one of
+    // the launcher's screens is up, so clicking about in a menu does not also play.
+    dream::boot::GuestPointer guest_pointer() const {
+        dream::boot::GuestPointer g;
+        const dream::render::vk::Pointer& p = window.pointer();
+        if (!p.over || menu.is_open() || mic_menu.is_open() || enh_menu.is_open())
+            return g;
+        const VkExtent2D e = window.extent();
+        g.over = dream::render::vk::window_to_image(
+            p.x, p.y, static_cast<float>(e.width), static_cast<float>(e.height),
+            static_cast<float>(kGuestWidth), static_cast<float>(kGuestHeight), g.x, g.y);
+        if (!g.over)
+            return dream::boot::GuestPointer{};
+        g.moved = p.moved;
+        g.left = p.left;
+        g.right = p.right;
+        g.middle = p.middle;
+        return g;
     }
 
     void save_mic_choice() const {
@@ -711,9 +826,9 @@ struct Live {
                          static_cast<unsigned long long>(rendered),
                          static_cast<unsigned long long>(backgrounds),
                          static_cast<unsigned long long>(written_back));
-            std::fprintf(f, "textures: %u decoded, %u failed, %u overwritten\n",
+            std::fprintf(f, "textures: %u decoded, %u failed, %u overwritten, %u reloaded\n",
                          renderer.textures().decoded, renderer.textures().failed,
-                         renderer.textures().overwritten);
+                         renderer.textures().overwritten, renderer.textures().reloaded);
             std::fprintf(f, "display: %s\n", shown.describe().c_str());
             std::fprintf(f, "source: %s\n", from_renderer ? "the renderer" : "video memory");
             std::fprintf(f, "parameter words: %zu\n", last_stream.size());
@@ -781,6 +896,12 @@ struct Live {
     std::function<bool(const dream::render::MicChoice&)> mic_apply;  // false: could not open it
     std::function<float()> mic_level;
     std::function<std::string()> mic_status;
+    // The enhancements screen (F5) and the title's extension it switches. The game keeps running.
+    dream::render::EnhancementMenu enh_menu;
+    dream::boot::GameExtension* extension = nullptr;
+    std::vector<dream::render::Enhancement> enhancements;  // as last saved, with labels
+    std::string enhancements_path;                         // empty means this run only
+    std::string game_title;
     // --screenshot-at N / --capture-at N: the same thing F12 and F11 do, at the Nth presented
     // frame, for a run with nobody at the keyboard. These were environment variables, which is
     // fine for a one-off and wrong for something the documentation tells people to use.
@@ -1232,8 +1353,8 @@ void usage(const char* argv0, std::FILE* out) {
         "\n"
         "In the window: arrow keys are the d-pad, Z X A S are A B X Y, return is start, Q and W\n"
         "are the triggers, F1 opens the controller bindings, F2 chooses the microphone (with\n"
-        "--mic), F10 toggles the frame-rate counter, F11 captures the frame, F12 writes a\n"
-        "screenshot, escape quits.\n"
+        "--mic), F5 lists this title's enhancements, F10 toggles the frame-rate counter, F11\n"
+        "captures the frame, F12 writes a screenshot, escape quits.\n"
         "\n"
         "How long to run:\n"
         "  --max-frames N         stop after N guest frames. Without it, and without\n"
@@ -1262,6 +1383,7 @@ void usage(const char* argv0, std::FILE* out) {
         "  --dump-ta-at-frame N   capture the first render at or after guest frame N\n"
         "  --dump-vram FILE       video memory and the PVR registers from the same instant\n"
         "  --dump-aram FILE       the 2 MB of sound RAM at the stop\n"
+        "  --dump-ram FILE        the 16 MB of main RAM at the stop, from 0x0C000000\n"
         "  --dump FILE            a memory range at the stop\n"
         "  --screenshot-at N      write a screenshot at the Nth presented frame (F12 by hand)\n"
         "  --capture-at N         write a full frame capture at the Nth (F11 by hand)\n"
@@ -1294,6 +1416,7 @@ int main(int argc, char** argv) {
     bool interpret_all = false;  // dev builds: run everything through the interpreter
     std::string wav;             // --wav FILE: record the AICA output (16-bit stereo 44.1 kHz)
     std::string dump_aram;       // --dump-aram FILE: write the 2 MB of sound RAM at the stop
+    std::string dump_ram;        // --dump-ram FILE: write the 16 MB of main RAM at the stop
     std::string dump_ta;         // --dump-ta FILE: write one render's TA parameter stream
     // --no-create-vmu: fail rather than make a card when --vmu names nothing. For a scripted run
     // that should not be quietly writing files.
@@ -1401,6 +1524,8 @@ int main(int argc, char** argv) {
             wav = argv[++i];
         else if (!std::strcmp(argv[i], "--dump-aram") && i + 1 < argc)
             dump_aram = argv[++i];
+        else if (!std::strcmp(argv[i], "--dump-ram") && i + 1 < argc)
+            dump_ram = argv[++i];
         else if (!std::strcmp(argv[i], "--dump-ta") && i + 1 < argc)
             dump_ta = argv[++i];
         else if (!std::strcmp(argv[i], "--dump-vram") && i + 1 < argc)
@@ -1908,6 +2033,10 @@ int main(int argc, char** argv) {
     // --window: the renderer, the offscreen target and the window, hung off the same two hooks the
     // headless run uses. Both hooks may already be taken (--dump-ta captures renders, the scripted
     // presses run at vblank), so each is chained rather than replaced.
+    // The title's own native code, if it has any (game_extension.h). Before the window, which
+    // keeps a pointer to it.
+    const std::unique_ptr<dream::boot::GameExtension> extension =
+        dream::boot::make_game_extension();
     std::unique_ptr<Live> live;
     if (window_mode) {
         live = std::make_unique<Live>(sys.memory, pvr);
@@ -1930,6 +2059,13 @@ int main(int argc, char** argv) {
             bindings_file_set ? bindings_file : dream::render::vk::default_bindings_path();
         live->load_bindings();
         std::printf("F1 (or a pad's select button) opens the controller bindings\n");
+        live->extension = extension.get();
+        live->game_title = cfg.title.empty() ? cfg.id : cfg.title;
+        live->enhancements_path = dream::render::vk::default_enhancements_path(cfg.id);
+        live->load_enhancements();
+        extension->configure_renderer(live->renderer);
+        if (!live->enhancements.empty())
+            std::printf("F5 opens this title's enhancements\n");
         live->mic_attached = mic_ptr != nullptr;
 #ifdef DREAM_WITH_AUDIO
         if (host_mic) {
@@ -2025,10 +2161,15 @@ int main(int argc, char** argv) {
             // Scripted presses win while they are held, so --press still works with a window open.
             // The microphone screen leaves the game running but holds the controller at rest, so
             // the arrows that move its cursor do not also move the game.
-            if (live->mic_menu.is_open())
+            if (live->mic_menu.is_open() || live->enh_menu.is_open())
                 pad_ptr->state = dream::maple::ControllerState{};
             else if (replayed.empty() && (scripted.empty() || pad_ptr->state.buttons == 0xFFFFu))
                 live->read_controls(pad_ptr->state);
+            // The title's own code last, so it sees what the player is doing and has the final
+            // word on what the game is sent.
+            const dream::boot::GuestPointer pointer = live->guest_pointer();
+            live->window.set_cursor_hidden(pointer.over && extension->hides_host_cursor());
+            extension->vblank(sys.memory, pointer, pad_ptr->state);
             if (unthrottled)
                 return;
             const auto guest =
@@ -2405,7 +2546,8 @@ int main(int argc, char** argv) {
         std::printf(
             "window: %llu frames drawn (%llu with a background plane), %llu presented (%llu "
             "decoded from video memory), %llu written back, %llu rendered to texture; textures %u "
-            "decoded, %u failed, %u overwritten by a render, %llu palette changes\n",
+            "decoded, %u failed, %u overwritten by a render, %u reloaded after the guest rewrote "
+            "them, %llu palette changes\n",
             static_cast<unsigned long long>(live->rendered),
             static_cast<unsigned long long>(live->backgrounds),
             static_cast<unsigned long long>(live->presented),
@@ -2413,7 +2555,7 @@ int main(int argc, char** argv) {
             static_cast<unsigned long long>(live->written_back),
             static_cast<unsigned long long>(live->texture_renders),
             live->renderer.textures().decoded, live->renderer.textures().failed,
-            live->renderer.textures().overwritten,
+            live->renderer.textures().overwritten, live->renderer.textures().reloaded,
             static_cast<unsigned long long>(live->palette_changes));
         if (live->have_frame)
             std::printf("window: last shown %s\n", live->shown.describe().c_str());
@@ -2442,6 +2584,14 @@ int main(int argc, char** argv) {
     if (!dump_aram.empty()) {
         if (FILE* f = std::fopen(dump_aram.c_str(), "wb")) {
             std::fwrite(sys.memory.aram(), 1, dream::mem::DcMemory::kAramSize, f);
+            std::fclose(f);
+        }
+    }
+    // Two of these from runs that differ in one input are how a game variable is found: what
+    // changed between them, and changed the way the input did.
+    if (!dump_ram.empty()) {
+        if (FILE* f = std::fopen(dump_ram.c_str(), "wb")) {
+            std::fwrite(sys.memory.ram(), 1, dream::mem::DcMemory::kRamSize, f);
             std::fclose(f);
         }
     }

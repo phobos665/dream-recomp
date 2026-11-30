@@ -37,6 +37,25 @@ u32 make_tsp(unsigned u_shift, unsigned v_shift) {
 
 }  // namespace
 
+TEST_CASE("texture: the content hash sees any byte of the texture change, and nothing else") {
+    auto v = vram();
+    TextureInfo info;
+    REQUIRE(describe_texture(make_tcw(0x1000, 1, true, true), make_tsp(0, 0), 0, info));  // VQ
+    const std::uint32_t bytes = info.size_bytes();
+    const std::uint64_t before = texture_content_hash(info, v.data(), v.size());
+    v[0x1000 - 1] = 0xAA;      // just before: not part of it
+    v[0x1000 + bytes] = 0xAA;  // just after
+    CHECK(texture_content_hash(info, v.data(), v.size()) == before);
+    v[0x1000] = 1;  // the codebook
+    const std::uint64_t codebook = texture_content_hash(info, v.data(), v.size());
+    CHECK(codebook != before);
+    v[0x1000 + bytes - 1] = 1;  // the last index byte
+    CHECK(texture_content_hash(info, v.data(), v.size()) != codebook);
+    // A texture running past the end of memory hashes what there is rather than reading beyond.
+    info.address = static_cast<std::uint32_t>(v.size() - 4);
+    CHECK(texture_content_hash(info, v.data(), v.size()) != 0);
+}
+
 TEST_CASE("texture: the twiddled order interleaves y and x, y first") {
     // On a square texture this is the usual Morton order.
     CHECK(twiddle_index(0, 0, 8, 8) == 0);

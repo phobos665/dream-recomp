@@ -67,6 +67,13 @@ bool describe_texture(std::uint32_t tcw, std::uint32_t tsp, std::uint32_t stride
 bool decode_texture(const TextureInfo& info, const std::uint8_t* vram, std::size_t vram_size,
                     const std::uint32_t* palette, std::vector<std::uint32_t>& out);
 
+// A hash of the bytes the texture occupies in video memory (size_bytes() from its address, cut
+// short at the end of memory). Nothing tells the cache when the guest writes video memory, by CPU,
+// store queue or DMA, and a title may load a new texture where an old one was: Seaman's inventory
+// backdrop takes the address its tank wall texture had. Comparing this per frame catches that.
+std::uint64_t texture_content_hash(const TextureInfo& info, const std::uint8_t* vram,
+                                   std::size_t vram_size);
+
 // Unpacks the 1024 words of palette memory into RGBA8888.
 void unpack_palette(const std::uint32_t* palette_ram, PaletteFormat format, std::uint32_t* out);
 

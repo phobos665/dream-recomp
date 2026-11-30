@@ -91,7 +91,7 @@ int main(int argc, char** argv) {
     int frames = 0;
     bool validation = false;
     const char* screenshot = nullptr;
-    bool fit = false, all_lists = false, show_framebuffer = false;
+    bool fit = false, all_lists = false, show_framebuffer = false, no_occlusion = false;
     const char* vram_path = nullptr;
     bool stats = false, polygons = false;
     const char* regs_path = nullptr;
@@ -113,6 +113,8 @@ int main(int argc, char** argv) {
             show_framebuffer = true;
         else if (!std::strcmp(argv[i], "--all"))
             all_lists = true;
+        else if (!std::strcmp(argv[i], "--no-occlusion"))
+            no_occlusion = true;
         else if (!std::strcmp(argv[i], "--vram") && i + 1 < argc)
             vram_path = argv[++i];
         else if (!std::strcmp(argv[i], "--stats"))
@@ -193,6 +195,7 @@ int main(int argc, char** argv) {
     }
     dream::render::vk::Renderer renderer;
     renderer.draw_all_lists = all_lists;
+    renderer.disable_translucent_occlusion = no_occlusion;
     if (!renderer.create(window.context(), window.render_pass())) {
         std::fprintf(stderr, "view: %s\n", renderer.error().c_str());
         return 1;

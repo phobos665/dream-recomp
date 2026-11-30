@@ -5,6 +5,7 @@
 #pragma once
 
 #include <cstdint>
+#include <functional>
 #include <unordered_map>
 #include <vector>
 
@@ -56,6 +57,15 @@ public:
     // Bring-up aid: draw every list with blending off, to see the geometry a frame contains
     // without transparency hiding any of it.
     bool draw_all_lists = false;
+    // Diagnostic: draw the translucent list in one sorted pass, without first drawing its solid
+    // pixels as opaque (renderer.cpp), to compare.
+    bool disable_translucent_occlusion = false;
+    // Exact depth ties in the translucent sort. With none set, two triangles at the same depth are
+    // drawn in the order the game sent them, the later on top, which is what Flycast's per-pixel
+    // renderer does. A title whose console output shows otherwise supplies a rule through its own
+    // extension (games/<id>/native/): return true to draw `later` before `earlier`, which puts the
+    // earlier one on top. Not a general rule until it is shown to hold beyond that title.
+    std::function<bool(const Polygon& earlier, const Polygon& later)> translucent_tie;
 
     const std::string& error() const noexcept { return error_; }
     // Diagnostics from the last draw.

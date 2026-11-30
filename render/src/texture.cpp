@@ -112,6 +112,26 @@ std::uint32_t twiddle_index(std::uint32_t x, std::uint32_t y, std::uint32_t widt
     return rv;
 }
 
+std::uint64_t texture_content_hash(const TextureInfo& info, const std::uint8_t* vram,
+                                   std::size_t vram_size) {
+    if (!vram || info.address >= vram_size)
+        return 0;
+    const std::size_t bytes = std::min<std::size_t>(info.size_bytes(), vram_size - info.address);
+    const u8* p = vram + info.address;
+    // Eight bytes at a time, each word mixed in by a multiply: fast enough to run over every
+    // texture a frame uses, and any changed byte changes the result.
+    std::uint64_t h = 0x9E3779B97F4A7C15ull ^ bytes;
+    std::size_t i = 0;
+    for (; i + 8 <= bytes; i += 8) {
+        std::uint64_t w;
+        std::memcpy(&w, p + i, 8);
+        h = (h ^ w) * 0x100000001B3ull;
+        h ^= h >> 29;
+    }
+    for (; i < bytes; ++i) h = (h ^ p[i]) * 0x100000001B3ull;
+    return h;
+}
+
 std::uint32_t TextureInfo::size_bytes() const noexcept {
     u32 texels = width * height;
     // A mipmapped texture is followed by its whole chain, each level a quarter of the last, which
